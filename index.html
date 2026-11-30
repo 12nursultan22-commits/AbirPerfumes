@@ -38,12 +38,12 @@
       <img src="assets/img/logo-wordmark.png" alt="abir perfumes">
     </a>
     <nav class="header__nav">
+      <a href="#about" data-i18n="navAbout">О нас</a>
       <a href="#catalog" data-i18n="navCatalog">Каталог</a>
       <a href="#hits" data-i18n="navHits">Хиты</a>
       <a href="#new" data-i18n="navNew">Новинки</a>
-      <a href="#pay" data-i18n="navPay">Оплата</a>
       <a href="#sets" data-i18n="navSets">Наборы</a>
-      <a href="#about" data-i18n="navAbout">О нас</a>
+      <a href="#pay" data-i18n="navPay">Оплата</a>
       <a href="#how" data-i18n="navHow">Как заказать</a>
     </nav>
     <div class="lang" role="group" aria-label="Язык / Тіл">
@@ -80,6 +80,29 @@
     <button class="gcard gcard--m" data-nav-gender="m"><span data-i18n="men">Мужские</span><small id="countM"></small></button>
     <button class="gcard gcard--w" data-nav-gender="w"><span data-i18n="women">Женские</span><small id="countW"></small></button>
     <button class="gcard gcard--u" data-nav-gender="u"><span>Унисекс</span><small id="countU"></small></button>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about__inner">
+      <div class="about__text">
+        <p class="eyebrow" data-i18n="aboutEyebrow">О нас</p>
+        <h2 data-i18n="aboutTitle">Abir — значит «аромат»</h2>
+        <p class="about__lead" data-i18n="aboutLead">Abir Perfumes — магазин оригинальной парфюмерии в Актобе. Мы распиваем ароматы из оригинальных флаконов в аккуратные атомайзеры по 5 и 10 мл, чтобы вы могли познакомиться с ароматом, прежде чем покупать полный флакон, или собрать коллекцию на каждый день.</p>
+        <ul class="about__features">
+          <li><h3 data-i18n="f1t">Только оригиналы</h3><p data-i18n="f1p">Распиваем из оригинальных флаконов — никаких копий и подделок.</p></li>
+          <li><h3 data-i18n="f2t">Удобный объём</h3><p data-i18n="f2p">5 и 10 мл: попробовать аромат, взять в поездку или в подарок.</p></li>
+          <li><h3 data-i18n="f3t">Полные флаконы</h3><p data-i18n="f3p">Привозим полный флакон под предзаказ — сообщим срок и цену.</p></li>
+        </ul>
+      </div>
+      <div class="about__stores">
+        <h3 data-i18n="storesTitle">Наши магазины</h3>
+        <div class="stores" id="stores"></div>
+        <a class="btn btn--insta" id="aboutInsta" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span id="aboutInstaText">Instagram</span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <section class="catalog" id="catalog">
@@ -139,6 +162,16 @@
     </div>
   </section>
 
+  <section class="sets" id="sets">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow" data-i18n="setsEyebrow">Выгоднее, чем по отдельности</p><h2 data-i18n="setsTitle">Сет-наборы</h2></div>
+        <a class="btn btn--ghost" id="customSet" href="#" target="_blank" rel="noopener" data-i18n="customSet">Собрать свой набор</a>
+      </div>
+      <div class="sets__grid" id="setsGrid"></div>
+    </div>
+  </section>
+
   <section class="extras" id="pay">
     <div class="container extras__grid">
       <div class="pack" id="pack">
@@ -161,39 +194,6 @@
           <li class="pay__item"><img class="pay__logo pay__logo--banner" src="assets/img/kaspi-red.png" alt="Kaspi Red" width="76" height="52"><div><b>Kaspi Red</b><span data-i18n="payRed">Покупка с Kaspi Red</span></div></li>
           <li class="pay__item"><img class="pay__logo" src="assets/img/kaspi-installment.png" alt="Kaspi Рассрочка" width="76" height="52"><div><b data-i18n="payInstName">Kaspi Рассрочка</b><span data-i18n="payInst">Оформление рассрочки через Kaspi.kz</span></div></li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sets" id="sets">
-    <div class="container">
-      <div class="section-head">
-        <div><p class="eyebrow" data-i18n="setsEyebrow">Выгоднее, чем по отдельности</p><h2 data-i18n="setsTitle">Сет-наборы</h2></div>
-        <a class="btn btn--ghost" id="customSet" href="#" target="_blank" rel="noopener" data-i18n="customSet">Собрать свой набор</a>
-      </div>
-      <div class="sets__grid" id="setsGrid"></div>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="container about__inner">
-      <div class="about__text">
-        <p class="eyebrow" data-i18n="aboutEyebrow">О нас</p>
-        <h2 data-i18n="aboutTitle">Abir — значит «аромат»</h2>
-        <p class="about__lead" data-i18n="aboutLead">Abir Perfumes — магазин оригинальной парфюмерии в Актобе. Мы распиваем ароматы из оригинальных флаконов в аккуратные атомайзеры по 5 и 10 мл, чтобы вы могли познакомиться с ароматом, прежде чем покупать полный флакон, или собрать коллекцию на каждый день.</p>
-        <ul class="about__features">
-          <li><h3 data-i18n="f1t">Только оригиналы</h3><p data-i18n="f1p">Распиваем из оригинальных флаконов — никаких копий и подделок.</p></li>
-          <li><h3 data-i18n="f2t">Удобный объём</h3><p data-i18n="f2p">5 и 10 мл: попробовать аромат, взять в поездку или в подарок.</p></li>
-          <li><h3 data-i18n="f3t">Полные флаконы</h3><p data-i18n="f3p">Привозим полный флакон под предзаказ — сообщим срок и цену.</p></li>
-        </ul>
-      </div>
-      <div class="about__stores">
-        <h3 data-i18n="storesTitle">Наши магазины</h3>
-        <div class="stores" id="stores"></div>
-        <a class="btn btn--insta" id="aboutInsta" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          <span id="aboutInstaText">Instagram</span>
-        </a>
       </div>
     </div>
   </section>
