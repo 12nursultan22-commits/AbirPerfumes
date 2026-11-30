@@ -36,7 +36,6 @@ window.PRODUCTS = [
   {"id":58,"brand":"Lattafa","name":"Khamrah Qahwa","gender":"m","notes":"кофе, корица, пралине","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":28000},
   {"id":59,"brand":"Afnan","name":"9PM","gender":"m","notes":"яблоко, корица, ваниль","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":60,"brand":"Rasasi","name":"Hawas ice","gender":"m","notes":"яблоко, корица, амбра","tier":1,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":30000},
-  {"id":181,"brand":"Dior","name":"Dior Homme Parfum","gender":"m","notes":"ирис, кожа, сандал","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":182,"brand":"Chanel","name":"Bleu de Chanel Parfum","gender":"m","notes":"грейпфрут, сандал, кедр","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":183,"brand":"Hermès","name":"Terre d'Hermès","gender":"m","notes":"апельсин, перец, ветивер","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":184,"brand":"Yves Saint Laurent","name":"L'Homme","gender":"m","notes":"имбирь, бергамот, кедр","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
