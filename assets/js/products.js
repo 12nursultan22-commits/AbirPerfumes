@@ -21,7 +21,6 @@ window.PRODUCTS = [
   {"id":20,"brand":"Jean Paul Gaultier","name":"Le Beau le Parfum","gender":"m","notes":"груша, лаванда, ваниль","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
   {"id":21,"brand":"Jean Paul Gaultier","name":"Le Beau Paradise Garden","gender":"m","notes":"кокос, бергамот, тонка","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
   {"id":30,"brand":"Valentino","name":"Uomo Born in Roma intense","gender":"m","notes":"ветивер, шалфей, ваниль","tier":2,"p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":80000},
-  {"id":36,"brand":"Azzaro","name":"The Most Wanted","gender":"m","notes":"кардамон, тоффи, амбра","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":37,"brand":"Azzaro","name":"Chrome","gender":"m","notes":"лимон, нероли, мускус","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":39,"brand":"Creed","name":"Green Irish Tweed","gender":"m","notes":"ирис, вербена, сандал","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":40,"brand":"Creed","name":"Silver Mountain Water","gender":"m","notes":"мандарин, чай, мускус","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
