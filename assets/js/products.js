@@ -28,7 +28,7 @@ window.PRODUCTS = [
   {"id":47,"brand":"Xerjoff","name":"Naxos","gender":"u","notes":"мёд, табак, лаванда","tier":3,"p5":8500,"p10":16500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":130000},
   {"id":48,"brand":"Amouage","name":"Interlude Man","gender":"m","notes":"ладан, орегано, амбра","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000},
   {"id":49,"brand":"Amouage","name":"Reflection Man","gender":"m","notes":"нероли, жасмин, сандал","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000},
-  {"id":50,"brand":"Initio","name":"Side Effect","gender":"m","notes":"ром, табак, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
+  {"id":50,"brand":"Initio","name":"Side Effect","gender":"u","notes":"ром, табак, ваниль","tier":3,"p5":13500,"p10":26500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":140000},
   {"id":51,"brand":"Initio","name":"Oud for Greatness","gender":"m","notes":"уд, шафран, мускатный орех","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":52,"brand":"Montblanc","name":"Explorer","gender":"m","notes":"бергамот, ветивер, пачули","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":53,"brand":"Montblanc","name":"Legend","gender":"m","notes":"лаванда, ананас, тонка","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
