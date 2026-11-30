@@ -302,7 +302,7 @@ h2{font-size:clamp(2rem,3.5vw,2.8rem)}
 .header__logo img,.footer__logo{filter:var(--logo-filter)}
 .cart-btn{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 .cart-btn__count{background:var(--accent);color:var(--on-accent)}
-.btn{border-radius:2px;text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;padding:1.05em 2em}
+.btn{border-radius:10px;text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;padding:1.05em 2em}
 .btn--dark{background:var(--btn-bg);color:var(--btn-text)}
 .btn--dark:hover{background:var(--accent);color:var(--on-accent)}
 .btn--ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
@@ -324,18 +324,18 @@ h2{font-size:clamp(2rem,3.5vw,2.8rem)}
 .bottle__neck{background:var(--accent)}
 .bottle__body{box-shadow:inset 0 -26px 0 var(--liquid2),0 14px 24px -12px rgba(0,0,0,.6);border-color:var(--glass-line)}
 .bottle__label{background:var(--surface);color:var(--accent);font-family:var(--display);letter-spacing:.15em}
-.badge{background:var(--surface-2);color:var(--text-soft);border:1px solid var(--line);border-radius:2px;letter-spacing:.08em}
+.badge{background:var(--surface-2);color:var(--text-soft);border:1px solid var(--line);border-radius:6px;letter-spacing:.08em}
 .badge--in{color:var(--accent)}
 .badge--pre{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.vol button{background:transparent;border-color:var(--line-strong);border-radius:2px;color:var(--text)}
+.vol button{background:transparent;border-color:var(--line-strong);border-radius:10px;color:var(--text)}
 .vol button span{color:var(--text-soft)}
 .vol button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .vol button.is-active span{color:var(--on-accent);opacity:.75}
-.qty{border-color:var(--line-strong);border-radius:2px}
+.qty{border-color:var(--line-strong);border-radius:10px}
 .qty button,.qty span{color:var(--text)}
-.tab{background:transparent;border-color:var(--line-strong);color:var(--text-soft);border-radius:2px;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem}
+.tab{background:transparent;border-color:var(--line-strong);color:var(--text-soft);border-radius:10px;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem}
 .tab.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.search,select{background:var(--surface-2)!important;border-color:var(--line)!important;color:var(--text)!important;border-radius:2px!important}
+.search,select{background:var(--surface-2)!important;border-color:var(--line)!important;color:var(--text)!important;border-radius:10px!important}
 .search input{color:var(--text)}
 .how{background:var(--how-bg);border-top:1px solid var(--line)}
 .steps b{background:transparent;border:1px solid var(--accent);color:var(--accent);font-family:var(--display)}
@@ -350,7 +350,7 @@ h2{font-size:clamp(2rem,3.5vw,2.8rem)}
 
 /* ---------- Значки «Хит» / «Новинка» ---------- */
 .card__flags { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 6px; }
-.flag { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; padding: .3em .7em; border-radius: 2px; }
+.flag { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; padding: .3em .7em; border-radius: 6px; }
 .flag--hit { background: var(--text); color: var(--surface); }
 .flag--new { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
 
@@ -389,7 +389,7 @@ h2{font-size:clamp(2rem,3.5vw,2.8rem)}
 .set__box .bottle__body { top: 17px; border-radius: 6px; box-shadow: inset 0 -16px 0 var(--liquid2), 0 10px 14px -10px rgba(0,0,0,.5); }
 .set__save {
   position: absolute; top: 14px; right: 14px; z-index: 1; background: var(--accent); color: var(--on-accent);
-  font-size: .72rem; letter-spacing: .1em; padding: .35em .8em; border-radius: 2px;
+  font-size: .72rem; letter-spacing: .1em; padding: .35em .8em; border-radius: 6px;
 }
 .set__count { font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); }
 .set h3 { font-family: var(--display); font-size: 1.6rem; margin: .2em 0 .2em; }
