@@ -72,18 +72,49 @@
       b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
     });
     var h = hello();
-    $("#headerOrder").href = waLink(h + t("msgHeader"));
     $("#waFloat").href = waLink(h);
     $("#waAsk").href = waLink(h + t("msgAsk"));
     $("#customSet").href = waLink(h + t("msgCustomSet"));
-    var links = '<a href="' + waLink(h) + '" target="_blank" rel="noopener">WhatsApp</a>';
-    if (CFG.instagram) links += '<a href="' + esc(CFG.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
-    if (CFG.city) links += "<span>" + esc(CFG.city) + "</span>";
+    var phone = String(CFG.whatsapp || "").replace(/\D/g, "");
+    var phoneText = phone.length === 11 ? "+" + phone[0] + " " + phone.slice(1, 4) + " " + phone.slice(4, 7) + " " + phone.slice(7, 9) + " " + phone.slice(9) : "+" + phone;
+    var links = '<a class="flink" href="' + waLink(h) + '" target="_blank" rel="noopener">' + ICON.wa + "<span>WhatsApp<small>" + phoneText + "</small></span></a>";
+    if (CFG.instagram) links += '<a class="flink" href="' + esc(CFG.instagram) + '" target="_blank" rel="noopener">' + ICON.insta +
+      "<span>Instagram<small>@" + esc(instaName()) + "</small></span></a>";
     $("#footerLinks").innerHTML = links;
+    var insta = $("#aboutInsta");
+    if (CFG.instagram) { insta.href = CFG.instagram; $("#aboutInstaText").textContent = t("instaText") + " · @" + instaName(); }
+    else insta.hidden = true;
+    renderStores();
     ["m", "w", "u"].forEach(function (g) {
       var n = PRODUCTS.filter(function (p) { return p.gender === g; }).length;
       $("#count" + g.toUpperCase()).textContent = n + t("aromasCount");
     });
+  }
+
+  // ---------- Магазины ----------
+  var ICON = {
+    wa: '<svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Z"/></svg>',
+    insta: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+  };
+  function instaName() {
+    var m = String(CFG.instagram || "").match(/instagram\.com\/([^/?#]+)/);
+    return m ? m[1] : "";
+  }
+  function tr(v) { return v && typeof v === "object" ? (v[lang] || v.ru) : (v || ""); }
+  function renderStores() {
+    var stores = CFG.stores || [];
+    var city = lang === "kk" ? "Ақтөбе" : (CFG.city || "");
+    $("#stores").innerHTML = stores.map(function (st) {
+      return '<div class="store">' + ICON.pin +
+        '<div class="store__text"><b>' + esc(tr(st.name)) + "</b><span>" + esc(tr(st.address)) + (city ? ", " + esc(city) : "") + "</span></div>" +
+        (st.gis ? '<a class="btn btn--gis" href="' + esc(st.gis) + '" target="_blank" rel="noopener">' + t("open2gis") + "</a>" : "") +
+        "</div>";
+    }).join("");
+    $("#footerStores").innerHTML = stores.map(function (st) {
+      return '<a class="flink" href="' + esc(st.gis || "#") + '" target="_blank" rel="noopener">' + ICON.pin +
+        "<span>" + esc(tr(st.name)) + "<small>" + esc(tr(st.address)) + "</small></span></a>";
+    }).join("");
   }
 
   function setLang(l) {

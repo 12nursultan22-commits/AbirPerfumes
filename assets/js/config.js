@@ -7,9 +7,22 @@ window.SHOP_CONFIG = {
   // Название магазина в сообщении
   shopName: "Abir Perfumes",
   // Instagram (необязательно, оставьте пустым, чтобы скрыть)
-  instagram: "",
+  instagram: "https://www.instagram.com/abir__perfume/",
   // Город / адрес для подвала сайта
-  city: "",
+  city: "Актобе",
+  // Магазины: название и адрес на двух языках, ссылка на 2GIS
+  stores: [
+    {
+      name: { ru: "ТД «Алтай», бутик 7", kk: "«Алтай» СҮ, 7-бутик" },
+      address: { ru: "ул. Братьев Жубановых, 285А", kk: "Ағайынды Жұбановтар көшесі, 285А" },
+      gis: "https://2gis.kz/aktobe/search/%D0%91%D1%80%D0%B0%D1%82%D1%8C%D0%B5%D0%B2%20%D0%96%D1%83%D0%B1%D0%B0%D0%BD%D0%BE%D0%B2%D1%8B%D1%85%20285%D0%90"
+    },
+    {
+      name: { ru: "ТД «Жилгородок»", kk: "«Жилгородок» СҮ" },
+      address: { ru: "пр. Мира", kk: "Мира даңғылы" },
+      gis: "https://2gis.kz/aktobe/search/%D0%A2%D0%94%20%D0%96%D0%B8%D0%BB%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BE%D0%BA"
+    }
+  ],
   // Сколько товаров показывать за раз
   pageSize: 24
 };
