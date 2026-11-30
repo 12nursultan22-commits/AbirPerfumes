@@ -8,7 +8,6 @@
 window.PRODUCTS = [
   {"id":1,"brand":"Dior","name":"Sauvage","gender":"m","notes":"бергамот, амброксан, перец","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":90000,"photo":"assets/img/products/1-mx36paft.jpg"},
   {"id":2,"brand":"Dior","name":"Sauvage Elixir","gender":"m","notes":"лаванда, специи, лакрица","tier":2,"p5":10500,"p10":20000,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":120000},
-  {"id":3,"brand":"Dior","name":"Homme Intense","gender":"m","notes":"ирис, амбра, кедр","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":4,"brand":"Dior","name":"Fahrenheit","gender":"m","notes":"фиалка, кожа, мускатный орех","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":5,"brand":"Chanel","name":"Bleu de Chanel EDP","gender":"m","notes":"грейпфрут, ладан, сандал","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":6,"brand":"Chanel","name":"Allure Homme Sport","gender":"m","notes":"апельсин, морские ноты, тонка","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
