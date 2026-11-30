@@ -39,7 +39,6 @@ window.PRODUCTS = [
   {"id":183,"brand":"Hermès","name":"Terre d'Hermès","gender":"m","notes":"апельсин, перец, ветивер","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":185,"brand":"Parfums de Marly","name":"Althaïr","gender":"m","notes":"ваниль, кардамон, пралине","tier":3,"p5":10500,"p10":20500,"inStock":true,"hit":true,"isNew":false,"fullMl":125,"fullPrice":140000},
   {"id":187,"brand":"Armaf","name":"Club de Nuit Sillage","gender":"u","notes":"бергамот, имбирь, мускус","tier":1,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":105,"fullPrice":45000},
-  {"id":61,"brand":"Chanel","name":"Coco Mademoiselle","gender":"w","notes":"апельсин, роза, пачули","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":62,"brand":"Chanel","name":"Chance Eau Tendre","gender":"w","notes":"грейпфрут, айва, жасмин","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":63,"brand":"Chanel","name":"N°5","gender":"w","notes":"альдегиды, роза, иланг-иланг","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":64,"brand":"Chanel","name":"Gabrielle","gender":"w","notes":"тубероза, жасмин, апельсиновый цвет","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
@@ -179,7 +178,7 @@ window.PRODUCTS = [
  * show: true — набор показывается на сайте, false — скрыт. titleKk / descKk — название и описание на казахском. */
 window.SETS = [
   {"id":"s1","title":"Мужской топ-3","desc":"Самые популярные мужские ароматы для знакомства","vol":5,"items":[1,5,38],"price":7600,"oldPrice":9000,"show":true},
-  {"id":"s2","title":"Женский топ-3","desc":"Три бестселлера, которые любят все","vol":5,"items":[61,69,72],"price":6400,"oldPrice":7500,"show":false},
+  {"id":"s2","title":"Женский топ-3","desc":"Три бестселлера, которые любят все","vol":5,"items":[69,72],"price":6400,"oldPrice":7500,"show":false},
   {"id":"s3","title":"Нишевый","desc":"Знаменитая ниша в мини-формате","vol":5,"items":[121,125,137],"price":10200,"oldPrice":12000,"show":false},
   {"id":"s4","title":"Восточная сказка","desc":"Уд, специи и сладкая амбра","vol":5,"items":[174,46,180],"price":6000,"oldPrice":7000,"show":false},
   {"id":"s5","title":"Для пары","desc":"Два аромата, которые звучат вместе","vol":5,"items":[19,102],"price":4500,"oldPrice":5000,"show":false},
