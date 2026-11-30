@@ -623,3 +623,6 @@ select { padding: .45em .7em; font-size: .9rem; }
   .footer__grid { grid-template-columns: 1fr; }
 }
 .preorder-info .eyebrow { color: var(--accent) !important; }
+
+/* «О нас» теперь сразу после карточек Мужские/Женские/Унисекс */
+.about { padding: 30px 0 50px; }
