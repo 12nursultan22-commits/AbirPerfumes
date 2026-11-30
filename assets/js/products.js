@@ -31,7 +31,6 @@ window.PRODUCTS = [
   {"id":50,"brand":"Initio","name":"Side Effect","gender":"u","notes":"ром, табак, ваниль","tier":3,"p5":13500,"p10":26500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":140000},
   {"id":51,"brand":"Initio","name":"Oud for Greatness","gender":"m","notes":"уд, шафран, мускатный орех","tier":3,"p5":13000,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":140000},
   {"id":52,"brand":"Montblanc","name":"Explorer","gender":"m","notes":"бергамот, ветивер, пачули","tier":1,"p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":40000},
-  {"id":54,"brand":"Lacoste","name":"L.12.12 Blanc","gender":"m","notes":"грейпфрут, кардамон, кедр","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":55,"brand":"Davidoff","name":"Cool Water","gender":"m","notes":"мята, лаванда, амбра","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":56,"brand":"Armaf","name":"Club de Nuit Intense Man","gender":"m","notes":"ананас, берёза, мускус","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":57,"brand":"Lattafa","name":"Asad","gender":"m","notes":"перец, табак, ваниль","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
