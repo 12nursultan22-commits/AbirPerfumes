@@ -330,9 +330,12 @@
       "</div></article>";
   }
   function renderSets() {
-    $("#setsGrid").innerHTML = SETS.filter(function (s) {
-      return s.items.every(function (id) { return byId[id]; });
-    }).map(setHTML).join("");
+    var visible = SETS.filter(function (s) {
+      return s.show !== false && s.items.every(function (id) { return byId[id]; });
+    });
+    $("#setsGrid").innerHTML = visible.map(setHTML).join("");
+    $("#setsGrid").classList.toggle("sets__grid--single", visible.length === 1);
+    $("#sets").hidden = visible.length === 0;
   }
 
   function renderAll() {

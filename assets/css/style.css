@@ -693,3 +693,20 @@ select { padding: .45em .7em; font-size: .9rem; }
   .pay__item { grid-template-columns: 64px 1fr; gap: 12px; }
   .pay__logo { width: 64px; height: 44px; }
 }
+
+/* Один набор — широкая карточка: коробка слева, состав и цена справа */
+.sets__grid--single { grid-template-columns: 1fr; }
+.sets__grid--single .set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 32px; align-items: start; }
+.sets__grid--single .set__box { grid-row: 1 / span 7; height: 100%; min-height: 260px; margin: 0; }
+.sets__grid--single .set__box .bottle { transform: scale(1.4); transform-origin: bottom; }
+.sets__grid--single .set__box { gap: 28px; padding-bottom: 40px; }
+@media (max-width: 760px) {
+  .sets__grid--single .set { grid-template-columns: 1fr; }
+  .sets__grid--single .set__box { grid-row: auto; min-height: 170px; margin-bottom: 18px; }
+}
+@media (max-width: 760px) {
+  .sets__grid--single .set > .set__box { margin: 0 0 18px; }
+}
+@media (max-width: 760px) {
+  .sets__grid--single .set > .set__box { height: auto; min-height: 190px; }
+}
