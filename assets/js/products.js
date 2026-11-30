@@ -11,7 +11,6 @@ window.PRODUCTS = [
   {"id":5,"brand":"Chanel","name":"Bleu de Chanel EDT","gender":"m","notes":"грейпфрут, ладан, сандал","tier":2,"p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":80000},
   {"id":6,"brand":"Chanel","name":"Allure Homme Sport","gender":"m","notes":"апельсин, морские ноты, тонка","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":8,"brand":"Yves Saint Laurent","name":"Y EDP","gender":"m","notes":"яблоко, шалфей, амбровое дерево","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
-  {"id":9,"brand":"Yves Saint Laurent","name":"La Nuit de L'Homme","gender":"m","notes":"кардамон, лаванда, кедр","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":10,"brand":"Yves Saint Laurent","name":"MYSLF","gender":"m","notes":"флердоранж, бергамот, пачули","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":65000},
   {"id":11,"brand":"Giorgio Armani","name":"Acqua di Gio Profumo","gender":"m","notes":"морские ноты, ладан, пачули","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":12,"brand":"Giorgio Armani","name":"Acqua di Gio Parfum","gender":"m","notes":"бергамот, розмарин, пачули","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
