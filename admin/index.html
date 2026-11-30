@@ -90,9 +90,13 @@
         <option value="photo">С фото</option>
         <option value="nophoto">Без фото</option>
       </select>
+      <button class="btn btn--ghost" type="button" id="orderMode" aria-pressed="false">↕ Порядок</button>
       <button class="btn btn--dark" type="button" id="addProduct">+ Добавить аромат</button>
     </div>
     <p class="muted small" id="pInfo"></p>
+    <p class="order-hint" id="orderHint" hidden>Режим порядка: так ароматы стоят на сайте — в каталоге, «Хитах» и «Новинках».
+      Стрелки ↑ ↓ двигают на одно место, ⤒ ⤓ — в начало и конец списка (с учётом фильтра), а в поле с номером можно вписать нужное место.
+      Когда закончите, нажмите «Опубликовать на сайте».</p>
     <div class="list" id="pList"></div>
   </div>
 
@@ -178,6 +182,7 @@
         <label>Бренд<input id="fBrand" required></label>
         <label>Название<input id="fName" required></label>
       </div>
+      <label>Место в каталоге (1 — первым)<input id="fPos" type="number" min="1" inputmode="numeric"></label>
       <label>Тип
         <select id="fGender">
           <option value="m">Мужской</option>

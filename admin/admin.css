@@ -190,3 +190,21 @@ textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .pk-photo button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(59,42,32,.85); color: #fff; cursor: pointer; }
 .pk-photo .tag { position: absolute; left: 4px; bottom: 4px; background: #fff; }
 #pkAddLabel { justify-self: start; color: var(--text); }
+
+/* режим порядка */
+#orderMode[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.order-hint { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px dashed var(--accent); font-size: .88rem; color: var(--text); }
+.row--order { cursor: default; grid-template-columns: 54px 48px 1fr auto; }
+.row--order:hover { border-color: var(--line); }
+.row--order.is-moved { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(168,117,74,.25); }
+.pos { width: 54px; text-align: center; padding: .45em .2em; font-weight: 600; }
+.order-btns { display: grid; grid-template-columns: repeat(2, 36px); gap: 4px; }
+.order-btns button { width: 36px; height: 32px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; font-size: 1rem; cursor: pointer; color: var(--text); }
+.order-btns button:hover { border-color: var(--accent); color: var(--accent); }
+.order-btns button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 700px) {
+  .toolbar #orderMode { grid-column: auto; }
+  .toolbar #addProduct { grid-column: auto; }
+  .row--order { grid-template-columns: 48px 1fr auto; gap: 8px; }
+  .row--order .row__thumb { display: none; }
+}

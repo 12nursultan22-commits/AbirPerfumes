@@ -402,9 +402,10 @@
     return '<span class="row__thumb">' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : '<span class="mini-bottle"></span>') + "</span>";
   }
 
-  function renderProducts() {
+  var orderMode = false, movedId = null;
+  function visibleProducts() {
     var q = $("#pSearch").value.trim().toLowerCase(), g = $("#pGender").value, f = $("#pFilter").value;
-    var list = state.products.filter(function (p) {
+    return state.products.filter(function (p) {
       if (g && p.gender !== g) return false;
       if (f === "hit" && !p.hit) return false;
       if (f === "new" && !p.isNew) return false;
@@ -414,6 +415,28 @@
       if (q && (p.brand + " " + p.name).toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
+  }
+  function indexOfId(id) { for (var i = 0; i < state.products.length; i++) if (state.products[i].id === id) return i; return -1; }
+  // поставить аромат на место pos (1…N) во всём каталоге
+  function moveTo(id, pos) {
+    var from = indexOfId(id); if (from < 0) return;
+    var item = state.products.splice(from, 1)[0];
+    pos = Math.max(1, Math.min(state.products.length + 1, pos | 0));
+    state.products.splice(pos - 1, 0, item);
+    movedId = id; markDirty("catalog");
+  }
+  // на одно место вверх/вниз среди видимых (с учётом фильтра)
+  function moveStep(id, dir) {
+    var vis = visibleProducts(), i = -1;
+    for (var k = 0; k < vis.length; k++) if (vis[k].id === id) i = k;
+    var j = i + dir; if (i < 0 || j < 0 || j >= vis.length) return;
+    var a = indexOfId(id), b = indexOfId(vis[j].id), tmp = state.products[a];
+    state.products[a] = state.products[b]; state.products[b] = tmp;
+    movedId = id; markDirty("catalog");
+  }
+  function renderProducts() {
+    var list = visibleProducts();
+    if (orderMode) return renderOrder(list);
     $("#countProducts").textContent = "(" + state.products.length + ")";
     $("#pInfo").textContent = "Показано: " + list.length + " из " + state.products.length + ". Нажмите на аромат, чтобы изменить.";
     $("#pList").innerHTML = list.map(function (p) {
@@ -429,9 +452,56 @@
         '<span class="row__price"><b>' + fmt(p.p5) + "</b>5 мл · " + fmt(p.p10) + "</span></button>";
     }).join("") || '<p class="muted">Ничего не найдено.</p>';
   }
+  function renderOrder(list) {
+    $("#countProducts").textContent = "(" + state.products.length + ")";
+    $("#pInfo").textContent = "Показано: " + list.length + " из " + state.products.length + ". Номер — место аромата на сайте.";
+    $("#pList").innerHTML = list.map(function (p, i) {
+      return '<div class="row row--order' + (p.id === movedId ? " is-moved" : "") + '" data-oid="' + p.id + '">' +
+        '<input class="pos" type="number" min="1" max="' + state.products.length + '" value="' + (indexOfId(p.id) + 1) + '" aria-label="Место" inputmode="numeric">' +
+        thumbHTML(p) +
+        '<span class="row__main"><span class="row__brand">' + esc(p.brand) + "</span>" +
+        '<span class="row__name">' + esc(p.name) + "</span>" +
+        '<span class="row__meta">' + GENDER[p.gender] + (p.hit ? " · Хит" : "") + (p.isNew ? " · Новинка" : "") + "</span></span>" +
+        '<span class="order-btns">' +
+          '<button type="button" data-mv="top" title="В начало"' + (i === 0 ? " disabled" : "") + ">⤒</button>" +
+          '<button type="button" data-mv="up" title="Выше"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
+          '<button type="button" data-mv="bottom" title="В конец"' + (i === list.length - 1 ? " disabled" : "") + ">⤓</button>" +
+          '<button type="button" data-mv="down" title="Ниже"' + (i === list.length - 1 ? " disabled" : "") + ">↓</button>" +
+        "</span></div>";
+    }).join("") || '<p class="muted">Ничего не найдено.</p>';
+  }
+  function afterMove(id) {
+    renderProducts();
+    var row = document.querySelector('[data-oid="' + id + '"]');
+    if (row) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  $("#orderMode").addEventListener("click", function () {
+    orderMode = !orderMode; movedId = null;
+    this.setAttribute("aria-pressed", orderMode ? "true" : "false");
+    $("#orderHint").hidden = !orderMode;
+    $("#addProduct").hidden = orderMode;
+    renderProducts();
+  });
   ["#pSearch", "#pGender", "#pFilter"].forEach(function (s) { $(s).addEventListener("input", renderProducts); });
   $("#pList").addEventListener("click", function (e) {
+    if (orderMode) {
+      var b = e.target.closest("[data-mv]"); if (!b || b.disabled) return;
+      var id = +b.closest("[data-oid]").dataset.oid, vis = visibleProducts(), mv = b.dataset.mv;
+      if (mv === "up") moveStep(id, -1);
+      else if (mv === "down") moveStep(id, 1);
+      else if (mv === "top") moveTo(id, indexOfId(vis[0].id) + 1);
+      else if (mv === "bottom") moveTo(id, indexOfId(vis[vis.length - 1].id) + 1);
+      afterMove(id);
+      return;
+    }
     var r = e.target.closest("[data-id]"); if (r) openProduct(findProduct(+r.dataset.id));
+  });
+  $("#pList").addEventListener("change", function (e) {
+    var inp = e.target.closest(".pos"); if (!inp || !orderMode) return;
+    var id = +inp.closest("[data-oid]").dataset.oid;
+    moveTo(id, num(inp.value));
+    afterMove(id);
+    toast("Аромат поставлен на место " + (indexOfId(id) + 1) + ".");
   });
   $("#addProduct").addEventListener("click", function () { openProduct(null); });
 
@@ -443,6 +513,9 @@
     $("#fBrand").value = p ? p.brand : "";
     $("#fName").value = p ? p.name : "";
     $("#fGender").value = p ? p.gender : "u";
+    $("#fPos").value = p ? indexOfId(p.id) + 1 : "";
+    $("#fPos").placeholder = p ? "" : "пусто — в конец своей группы";
+    $("#fPos").max = state.products.length + (p ? 0 : 1);
     $("#fNotes").value = p ? (p.notes || "") : "";
     $("#fNotesKk").value = p ? (p.notesKk || "") : "";
     $("#fP5").value = p ? p.p5 : "";
@@ -519,6 +592,8 @@
     }
     Object.keys(data).forEach(function (k) { p[k] = data[k]; });
     if (!p.notesKk) delete p.notesKk;
+    var wantPos = num($("#fPos").value);
+    if (wantPos && wantPos !== indexOfId(p.id) + 1) moveTo(p.id, wantPos);
     if (editPhoto === "") { delete p.photo; delete state.photos[p.id]; }
     else if (editPhoto) { state.photos[p.id] = editPhoto; }
     markDirty("catalog");
