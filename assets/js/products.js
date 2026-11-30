@@ -20,8 +20,6 @@ window.PRODUCTS = [
   {"id":19,"brand":"Jean Paul Gaultier","name":"Le Male Elixir","gender":"m","notes":"лаванда, бензоин, мёд","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
   {"id":20,"brand":"Jean Paul Gaultier","name":"Le Beau le Parfum","gender":"m","notes":"груша, лаванда, ваниль","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
   {"id":21,"brand":"Jean Paul Gaultier","name":"Le Beau Paradise Garden","gender":"m","notes":"кокос, бергамот, тонка","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
-  {"id":25,"brand":"Versace","name":"Pour Homme","gender":"m","notes":"нероли, лимон, кедр","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
-  {"id":28,"brand":"Prada","name":"Luna Rossa Carbon","gender":"m","notes":"лаванда, бергамот, амброксан","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":29,"brand":"Prada","name":"L'Homme","gender":"m","notes":"ирис, нероли, амбра","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":30,"brand":"Valentino","name":"Uomo Born in Roma","gender":"m","notes":"ветивер, шалфей, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":31,"brand":"Valentino","name":"Uomo Born in Roma Intense","gender":"m","notes":"ваниль, лаванда, ветивер","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":65000},
