@@ -138,12 +138,15 @@
 
   <section class="extras" id="pay">
     <div class="container extras__grid">
-      <div class="pack">
-        <div class="pack__box" aria-hidden="true"><span class="pack__ribbon"></span><span class="pack__bow"></span></div>
+      <div class="pack" id="pack">
+        <div class="pack__media" id="packMedia">
+          <div class="pack__box" aria-hidden="true"><span class="pack__ribbon"></span><span class="pack__bow"></span></div>
+        </div>
         <div class="pack__body">
           <p class="eyebrow" data-i18n="packEyebrow">Для подарка</p>
-          <h2 data-i18n="packTitle">Упаковка в наличии</h2>
-          <p class="pack__text" data-i18n="packText">Красиво упакуем аромат или набор — готовый подарок к празднику. Варианты упаковки уточняйте в WhatsApp.</p>
+          <h2 id="packTitle" data-i18n="packTitle">Упаковка в наличии</h2>
+          <p class="pack__text" id="packText" data-i18n="packText">Красиво упакуем аромат или набор — готовый подарок к празднику. Варианты упаковки уточняйте в WhatsApp.</p>
+          <p class="pack__price" id="packPrice" hidden></p>
           <a class="btn btn--dark" id="packAsk" href="#" target="_blank" rel="noopener" data-i18n="packAsk">Спросить про упаковку</a>
         </div>
       </div>

@@ -89,6 +89,7 @@
     if (CFG.instagram) { insta.href = CFG.instagram; $("#aboutInstaText").textContent = t("instaText") + " · @" + instaName(); }
     else insta.hidden = true;
     renderStores();
+    renderPack();
     ["m", "w", "u"].forEach(function (g) {
       var n = PRODUCTS.filter(function (p) { return p.gender === g; }).length;
       $("#count" + g.toUpperCase()).textContent = n + t("aromasCount");
@@ -122,6 +123,33 @@
         : '<div class="flink">' + inner + "</div>";
     }).join("");
   }
+
+  // ---------- Упаковка (настраивается в админке) ----------
+  var packPhoto = 0;
+  function renderPack() {
+    var pk = CFG.packaging; if (!pk) return;
+    var pack = $("#pack"), extras = $("#pay");
+    pack.hidden = pk.show === false;
+    if (extras) extras.classList.toggle("extras--no-pack", pk.show === false);
+    if (pk.title && tr(pk.title)) $("#packTitle").textContent = tr(pk.title);
+    if (pk.text && tr(pk.text)) $("#packText").textContent = tr(pk.text);
+    var price = $("#packPrice");
+    price.hidden = !pk.priceFrom;
+    if (pk.priceFrom) price.textContent = t("packPriceFrom").replace("{price}", fmt(pk.priceFrom));
+    var photos = pk.photos || [], media = $("#packMedia");
+    if (!photos.length) return;
+    if (packPhoto >= photos.length) packPhoto = 0;
+    media.innerHTML = '<img class="pack__photo" src="' + esc(photos[packPhoto]) + '" alt="' + esc(tr(pk.title) || "") + '">' +
+      (photos.length > 1 ? '<div class="pack__thumbs">' + photos.map(function (src, i) {
+        return '<button type="button" class="' + (i === packPhoto ? "is-active" : "") + '" data-pack-photo="' + i + '" aria-label="Фото ' + (i + 1) + '">' +
+          '<img src="' + esc(src) + '" alt="" loading="lazy"></button>';
+      }).join("") + "</div>" : "");
+    media.classList.add("pack__media--photo");
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pack-photo]"); if (!b) return;
+    packPhoto = +b.dataset.packPhoto; renderPack();
+  });
 
   function setLang(l) {
     if (l === lang) return;

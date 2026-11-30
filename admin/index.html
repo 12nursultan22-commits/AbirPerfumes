@@ -67,6 +67,7 @@
     <nav class="tabs" id="tabs">
       <button type="button" data-tab="products" class="is-active">Ароматы <span id="countProducts"></span></button>
       <button type="button" data-tab="sets">Наборы <span id="countSets"></span></button>
+      <button type="button" data-tab="packaging">Упаковка</button>
       <button type="button" data-tab="settings">Настройки</button>
     </nav>
   </header>
@@ -102,6 +103,29 @@
       <button class="btn btn--dark" type="button" id="addSet">+ Добавить набор</button>
     </div>
     <div class="list" id="sList"></div>
+  </div>
+
+  <!-- Упаковка -->
+  <div class="tab" id="tabPackaging" hidden>
+    <form class="card form" id="packForm">
+      <h2>Блок «Упаковка в наличии»</h2>
+      <p class="muted small">Этот блок на сайте стоит рядом со «Способами оплаты». Можно поменять текст, указать цену и загрузить фото вариантов упаковки.</p>
+      <label class="check"><input type="checkbox" id="pkShow"> Показывать блок на сайте</label>
+      <div class="grid2">
+        <label>Заголовок<input id="pkTitle" placeholder="Упаковка в наличии"></label>
+        <label>Заголовок на казахском<input id="pkTitleKk" placeholder="Қаптама бар"></label>
+      </div>
+      <label>Текст<textarea id="pkText" rows="3"></textarea></label>
+      <label>Текст на казахском<textarea id="pkTextKk" rows="3"></textarea></label>
+      <label>Цена упаковки «от», ₸ (0 — не показывать)<input id="pkPrice" type="number" min="0" step="100" inputmode="numeric"></label>
+      <fieldset>
+        <legend>Фото упаковки</legend>
+        <p class="muted small">Можно загрузить несколько фото (до 6) — на сайте их можно будет листать. Без фото показывается нарисованная подарочная коробка.</p>
+        <div class="pk-photos" id="pkPhotos"></div>
+        <label class="btn btn--ghost btn--sm" id="pkAddLabel">+ Добавить фото<input type="file" id="pkFile" accept="image/*" multiple hidden></label>
+      </fieldset>
+      <button class="btn btn--dark" type="submit">Сохранить</button>
+    </form>
   </div>
 
   <!-- Настройки -->

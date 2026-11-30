@@ -28,6 +28,7 @@
     config: {},
     sha: { catalog: null, config: null },
     photos: {},          // id аромата -> новое фото (data URL), ещё не загруженное
+    packPhotos: [],      // фото упаковки: путь в репозитории или data URL нового фото
     dirty: { catalog: false, config: false }
   };
 
@@ -177,6 +178,7 @@
     state.sha.catalog = files[0].sha;
     state.sha.config = files[1].sha;
     state.photos = {};
+    state.packPhotos = ((state.config.packaging || {}).photos || []).slice();
     state.dirty = { catalog: false, config: false };
   }
 
@@ -260,6 +262,8 @@
     $("#tabProducts").hidden = b.dataset.tab !== "products";
     $("#tabSets").hidden = b.dataset.tab !== "sets";
     $("#tabSettings").hidden = b.dataset.tab !== "settings";
+    $("#tabPackaging").hidden = b.dataset.tab !== "packaging";
+    if (b.dataset.tab === "packaging") renderPackaging();
     if (b.dataset.tab === "settings") renderSettings();
   });
 
@@ -267,6 +271,7 @@
     renderProducts();
     renderSets();
     renderSettings();
+    renderPackaging();
     renderPublishBar();
   }
 
@@ -301,7 +306,20 @@
         state.sha.catalog = await putFile(FILES.catalog, textToB64(buildCatalogJs()), "Админка: обновлён каталог", state.sha.catalog);
         state.dirty.catalog = false;
       }
-      // 3) настройки
+      // 3) новые фото упаковки
+      var pk = state.config.packaging;
+      if (pk) {
+        for (var j = 0; j < state.packPhotos.length; j++) {
+          var pm = String(state.packPhotos[j]).match(/^data:image\/(png|jpeg);base64,(.+)$/);
+          if (!pm) continue;
+          var ppath = "assets/img/packaging/pack-" + Date.now().toString(36) + j + (pm[1] === "png" ? ".png" : ".jpg");
+          await putFile(ppath, pm[2], "Фото упаковки");
+          state.packPhotos[j] = ppath;
+          state.dirty.config = true;
+        }
+        pk.photos = state.packPhotos.slice();
+      }
+      // 4) настройки
       if (state.dirty.config) {
         state.sha.config = await putFile(FILES.config, textToB64(buildConfigJs()), "Админка: обновлены настройки", state.sha.config);
         state.dirty.config = false;
@@ -348,7 +366,7 @@
       "window.SETS = [\n" + state.sets.map(function (s) { return "  " + JSON.stringify(cleanSet(s)); }).join(",\n") + "\n];\n";
   }
   function buildConfigJs() {
-    var c = state.config, known = ["whatsapp", "currency", "shopName", "instagram", "city", "stores", "pageSize"];
+    var c = state.config, known = ["whatsapp", "currency", "shopName", "instagram", "city", "stores", "packaging", "pageSize"];
     var stores = JSON.stringify(c.stores || [], null, 2).replace(/\n/g, "\n  ");
     var out = "/* Настройки магазина. Обновляются из админки (/admin/) — можно править и вручную. */\n" +
       "window.SHOP_CONFIG = {\n" +
@@ -364,6 +382,11 @@
       "  city: " + JSON.stringify(c.city || "") + ",\n" +
       "  // Магазины: название и адрес на двух языках, ссылка на 2GIS (пусто — кнопки 2GIS не будет)\n" +
       "  stores: " + stores + ",\n";
+    if (c.packaging) {
+      out += "  // Блок «Упаковка в наличии»: show — показывать ли, тексты на двух языках,\n" +
+        "  // priceFrom — цена «от» (0 — не показывать), photos — фото вариантов упаковки\n" +
+        "  packaging: " + JSON.stringify(c.packaging, null, 2).replace(/\n/g, "\n  ") + ",\n";
+    }
     Object.keys(c).forEach(function (k) {
       if (known.indexOf(k) === -1) out += "  " + k + ": " + JSON.stringify(c[k]) + ",\n";
     });
@@ -628,6 +651,65 @@
   // закрытие диалогов
   $$("[data-close]").forEach(function (b) {
     b.addEventListener("click", function () { b.closest("dialog").close(); });
+  });
+
+  // ---------- упаковка ----------
+  var PACK_DEFAULT = {
+    show: true,
+    title: { ru: "Упаковка в наличии", kk: "Қаптама бар" },
+    text: {
+      ru: "Красиво упакуем аромат или набор — готовый подарок к празднику. Варианты упаковки уточняйте в WhatsApp.",
+      kk: "Хош иісті немесе жиынтықты әдемі қаптап береміз — мерекеге дайын сыйлық. Қаптама түрлерін WhatsApp-та нақтылаңыз."
+    },
+    priceFrom: 0, photos: []
+  };
+  function renderPackaging() {
+    var pk = state.config.packaging || PACK_DEFAULT;
+    $("#pkShow").checked = pk.show !== false;
+    $("#pkTitle").value = (pk.title || {}).ru || "";
+    $("#pkTitleKk").value = (pk.title || {}).kk || "";
+    $("#pkText").value = (pk.text || {}).ru || "";
+    $("#pkTextKk").value = (pk.text || {}).kk || "";
+    $("#pkPrice").value = pk.priceFrom || 0;
+    renderPackPhotos();
+  }
+  function renderPackPhotos() {
+    $("#pkPhotos").innerHTML = state.packPhotos.map(function (src, i) {
+      var isNew = /^data:/.test(src);
+      return '<div class="pk-photo"><img src="' + esc(isNew ? src : "../" + src) + '" alt="">' +
+        '<button type="button" data-pk-del="' + i + '" aria-label="Убрать фото">×</button>' +
+        (isNew ? '<span class="tag tag--edit">Новое</span>' : "") + "</div>";
+    }).join("") || '<span class="muted small">Фото пока нет.</span>';
+    $("#pkAddLabel").hidden = state.packPhotos.length >= 6;
+  }
+  $("#pkPhotos").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pk-del]"); if (!b) return;
+    state.packPhotos.splice(+b.dataset.pkDel, 1);
+    ensurePackaging().photos = state.packPhotos.filter(function (x) { return !/^data:/.test(x); });
+    markDirty("config"); renderPackPhotos();
+  });
+  $("#pkFile").addEventListener("change", async function () {
+    var files = Array.prototype.slice.call(this.files || []);
+    for (var i = 0; i < files.length && state.packPhotos.length < 6; i++) {
+      try { state.packPhotos.push(await resizeImage(files[i], 1000)); }
+      catch (e) { toast("Не удалось открыть одно из фото. Попробуйте JPG или PNG.", true); }
+    }
+    this.value = "";
+    markDirty("config"); renderPackPhotos();
+  });
+  function ensurePackaging() {
+    if (!state.config.packaging) state.config.packaging = JSON.parse(JSON.stringify(PACK_DEFAULT));
+    return state.config.packaging;
+  }
+  $("#packForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pk = ensurePackaging();
+    pk.show = $("#pkShow").checked;
+    pk.title = { ru: $("#pkTitle").value.trim(), kk: $("#pkTitleKk").value.trim() };
+    pk.text = { ru: $("#pkText").value.trim(), kk: $("#pkTextKk").value.trim() };
+    pk.priceFrom = num($("#pkPrice").value);
+    markDirty("config");
+    toast("Упаковка сохранена. Нажмите «Опубликовать на сайте».");
   });
 
   // ---------- настройки ----------
