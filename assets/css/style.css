@@ -742,3 +742,7 @@ select { padding: .45em .7em; font-size: .9rem; }
 
 /* Оплата и упаковка — после каталога */
 .extras { padding: 10px 0 60px; }
+
+/* вкладки «Хиты» и «Новинки» в каталоге */
+.tab--hit::before { content: "★ "; color: var(--accent); }
+.tab--hit.is-active::before { color: inherit; }

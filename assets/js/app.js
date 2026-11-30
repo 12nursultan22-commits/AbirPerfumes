@@ -271,7 +271,9 @@
   function filtered() {
     var q = state.q.trim().toLowerCase();
     var list = PRODUCTS.filter(function (p) {
-      if (state.gender !== "all" && p.gender !== state.gender) return false;
+      if (state.gender === "hit") { if (!p.hit) return false; }
+      else if (state.gender === "new") { if (!p.isNew) return false; }
+      else if (state.gender !== "all" && p.gender !== state.gender) return false;
       if (state.brand && p.brand !== state.brand) return false;
       if (q) {
         var kk = (p.notesKk || "") + " " + (p.notes || "").split(", ").map(function (n) { return NOTES_KK[n] || ""; }).join(" ");
