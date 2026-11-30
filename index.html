@@ -8,10 +8,21 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="is-loading">
+
+<!-- Анимация логотипа при входе -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__mark">
+    <svg class="intro__ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/></svg>
+    <img class="intro__abir" src="assets/img/logo-wordmark.png" alt="">
+    <img class="intro__perf" src="assets/img/logo-wordmark.png" alt="">
+    <span class="intro__shine"></span>
+  </div>
+  <p class="intro__tag">парфюмерия на распив</p>
+</div>
 
 <header class="header">
   <div class="container header__inner">
@@ -19,9 +30,10 @@
       <img src="assets/img/logo-wordmark.png" alt="abir perfumes">
     </a>
     <nav class="header__nav">
-      <a href="#catalog" data-nav-gender="m">Мужские</a>
-      <a href="#catalog" data-nav-gender="w">Женские</a>
-      <a href="#catalog" data-nav-gender="u">Унисекс</a>
+      <a href="#hits">Хиты</a>
+      <a href="#new">Новинки</a>
+      <a href="#sets">Наборы</a>
+      <a href="#catalog">Каталог</a>
       <a href="#how">Как заказать</a>
     </nav>
     <button class="cart-btn" id="cartOpen" aria-label="Открыть корзину">
@@ -49,7 +61,7 @@
         </ul>
       </div>
       <div class="hero__logo">
-        <img src="assets/img/logo-circle.png" alt="Логотип Abir Perfumes">
+        <img src="assets/img/logo-wordmark.png" alt="Логотип Abir Perfumes">
       </div>
     </div>
   </section>
@@ -58,6 +70,37 @@
     <button class="gcard gcard--m" data-nav-gender="m"><span>Мужские</span><small id="countM"></small></button>
     <button class="gcard gcard--w" data-nav-gender="w"><span>Женские</span><small id="countW"></small></button>
     <button class="gcard gcard--u" data-nav-gender="u"><span>Унисекс</span><small id="countU"></small></button>
+  </section>
+
+
+  <section class="showcase" id="hits">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow">Выбор покупателей</p><h2>Хиты продаж</h2></div>
+        <div class="row-nav"><button class="row-btn" data-row="hitsRow" data-dir="-1" aria-label="Назад">‹</button><button class="row-btn" data-row="hitsRow" data-dir="1" aria-label="Вперёд">›</button></div>
+      </div>
+      <div class="row" id="hitsRow"></div>
+    </div>
+  </section>
+
+  <section class="showcase" id="new">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow">Только что привезли</p><h2>Новинки</h2></div>
+        <div class="row-nav"><button class="row-btn" data-row="newRow" data-dir="-1" aria-label="Назад">‹</button><button class="row-btn" data-row="newRow" data-dir="1" aria-label="Вперёд">›</button></div>
+      </div>
+      <div class="row" id="newRow"></div>
+    </div>
+  </section>
+
+  <section class="sets" id="sets">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow">Выгоднее, чем по отдельности</p><h2>Сет-наборы</h2></div>
+        <a class="btn btn--ghost" id="customSet" href="#" target="_blank" rel="noopener">Собрать свой набор</a>
+      </div>
+      <div class="sets__grid" id="setsGrid"></div>
+    </div>
   </section>
 
   <section class="catalog" id="catalog">
