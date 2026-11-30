@@ -626,3 +626,60 @@ select { padding: .45em .7em; font-size: .9rem; }
 
 /* «О нас» теперь сразу после карточек Мужские/Женские/Унисекс */
 .about { padding: 30px 0 50px; }
+
+/* ---------- Упаковка в наличии + Способы оплаты ---------- */
+.extras { padding: 20px 0 50px; }
+.extras__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: stretch; }
+.extras h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 .4rem; }
+.extras .eyebrow { margin: 0 0 .4rem; }
+.pack, .pay {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 30px;
+  box-shadow: var(--shadow-c);
+}
+.pack { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; border-color: var(--accent); }
+.pack__text { color: var(--text-soft); margin: 0 0 18px; max-width: 30em; }
+/* подарочная коробка из CSS */
+.pack__box {
+  position: relative; width: 130px; height: 110px; margin-top: 26px; border-radius: 6px;
+  background: linear-gradient(160deg, #c9935f, #8c5b35);
+  box-shadow: 0 20px 30px -18px rgba(60,35,15,.7);
+}
+.pack__box::before { /* крышка */
+  content: ""; position: absolute; left: -8px; right: -8px; top: -18px; height: 26px; border-radius: 5px;
+  background: linear-gradient(160deg, #d6a571, #9a6640);
+}
+.pack__ribbon { position: absolute; top: -18px; bottom: 0; left: 50%; width: 16px; transform: translateX(-50%); background: #f6efe6; opacity: .9; }
+.pack__bow {
+  position: absolute; left: 50%; top: -40px; width: 56px; height: 26px; transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse 13px 11px at 13px 13px, #f6efe6 98%, transparent) ,
+    radial-gradient(ellipse 13px 11px at 43px 13px, #f6efe6 98%, transparent);
+}
+.pay__list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.pay__item {
+  display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+}
+.pay__item b { display: block; font-weight: 600; }
+.pay__item span:not(.pay__mark) { color: var(--text-soft); font-size: .88rem; }
+.pay__mark {
+  width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+  font: 700 1.1rem var(--font); color: #fff;
+}
+.pay__mark--gold { background: linear-gradient(135deg, #e9b949, #c08a1f); }
+.pay__mark--red { background: #e5322d; }
+.pay__mark--inst { background: linear-gradient(135deg, #e5322d, #9e1d19); }
+.footer__pay { margin: 14px 0 0; font-size: .85rem; color: var(--text-soft); }
+
+@media (max-width: 900px) { .extras__grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .pack { grid-template-columns: 1fr; padding: 22px; gap: 14px; justify-items: start; }
+  .pack__box { width: 100px; height: 84px; margin: 34px 0 0 10px; }
+  .pay { padding: 22px; }
+}
+.pack__bow {
+  background:
+    radial-gradient(ellipse 13px 11px at 13px 13px, #7d522f 98%, transparent),
+    radial-gradient(ellipse 13px 11px at 43px 13px, #7d522f 98%, transparent);
+}
+.pack__ribbon { background: #7d522f; opacity: 1; }

@@ -75,6 +75,7 @@
     $("#waFloat").href = waLink(h);
     $("#waAsk").href = waLink(h + t("msgAsk"));
     $("#customSet").href = waLink(h + t("msgCustomSet"));
+    $("#packAsk").href = waLink(h + t("msgPack"));
     var phone = String(CFG.whatsapp || "").replace(/\D/g, "");
     var phoneText = phone.length === 11 ? "+" + phone[0] + " " + phone.slice(1, 4) + " " + phone.slice(4, 7) + " " + phone.slice(7, 9) + " " + phone.slice(9) : "+" + phone;
     var links = '<a class="flink" href="' + waLink(h) + '" target="_blank" rel="noopener">' + ICON.wa + "<span>WhatsApp<small>" + phoneText + "</small></span></a>";
@@ -149,7 +150,8 @@
   })();
 
   $("#year").textContent = new Date().getFullYear();
-  $("#statTotal").textContent = PRODUCTS.length;
+  // «200+»: число ароматов, округлённое вниз до сотни
+  $("#statTotal").textContent = (PRODUCTS.length >= 100 ? Math.floor(PRODUCTS.length / 100) * 100 : PRODUCTS.length) + "+";
   var brands = Array.from(new Set(PRODUCTS.map(function (p) { return p.brand; }))).sort(function (a, b) { return a.localeCompare(b); });
   $("#brandSelect").insertAdjacentHTML("beforeend", brands.map(function (b) {
     return '<option value="' + esc(b) + '">' + esc(b) + "</option>";
