@@ -38,7 +38,7 @@ window.PRODUCTS = [
   {"id":60,"brand":"Rasasi","name":"Hawas ice","gender":"m","notes":"яблоко, корица, амбра","tier":1,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":30000},
   {"id":183,"brand":"Hermès","name":"Terre d'Hermès","gender":"m","notes":"апельсин, перец, ветивер","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":185,"brand":"Parfums de Marly","name":"Althaïr","gender":"m","notes":"ваниль, кардамон, пралине","tier":3,"p5":10500,"p10":20500,"inStock":true,"hit":true,"isNew":false,"fullMl":125,"fullPrice":140000},
-  {"id":187,"brand":"Armaf","name":"Club de Nuit Sillage","gender":"m","notes":"бергамот, имбирь, мускус","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
+  {"id":187,"brand":"Armaf","name":"Club de Nuit Sillage","gender":"u","notes":"бергамот, имбирь, мускус","tier":1,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":105,"fullPrice":45000},
   {"id":61,"brand":"Chanel","name":"Coco Mademoiselle","gender":"w","notes":"апельсин, роза, пачули","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":62,"brand":"Chanel","name":"Chance Eau Tendre","gender":"w","notes":"грейпфрут, айва, жасмин","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":63,"brand":"Chanel","name":"N°5","gender":"w","notes":"альдегиды, роза, иланг-иланг","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
