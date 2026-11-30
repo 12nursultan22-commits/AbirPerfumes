@@ -520,3 +520,28 @@ select { padding: .45em .7em; font-size: .9rem; }
 /* Подстраховка: заставка исчезает сама, даже если скрипт не запустился */
 .intro { animation: introAuto .8s ease 3.4s forwards; }
 @keyframes introAuto { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+/* ---------- Переключатель языка ---------- */
+.header__nav { flex: 1; justify-content: center; }
+.lang {
+  display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line-strong); border-radius: 10px;
+  background: var(--surface-2);
+}
+.lang button {
+  border: 0; background: transparent; color: var(--text-soft); cursor: pointer;
+  font: 500 .7rem var(--font); letter-spacing: .12em; padding: .5em .75em; border-radius: 7px;
+}
+.lang button.is-active { background: var(--text); color: var(--surface); }
+.lang button:focus-visible, .btn:focus-visible, .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) { .lang { margin-left: auto; } }
+@media (max-width: 560px) {
+  .header__inner { gap: 8px; }
+  .header__logo img { height: 36px; }
+  .lang button { padding: .5em .55em; font-size: .64rem; }
+  .header__order { padding: .65em .8em; }
+}
+
+/* Полный флакон: цена в строку, кнопка на всю ширину (подходит для длинного казахского текста) */
+.full { grid-template-columns: 1fr; gap: 8px; }
+.full__info { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.full .btn { width: 100%; }

@@ -4,14 +4,14 @@
   var CFG = window.SHOP_CONFIG || {};
   var PRODUCTS = window.PRODUCTS || [];
   var SETS = window.SETS || [];
+  var I18N = window.I18N || { ru: {}, kk: {} };
+  var NOTES_KK = window.NOTES_KK || {};
   var CUR = CFG.currency || "₸";
   var PAGE = CFG.pageSize || 24;
   var SHOP = CFG.shopName || "Abir Perfumes";
-  var GENDER = { m: "Мужской", w: "Женский", u: "Унисекс" };
   var LIQUID = { m: "#b9c3c7", w: "#e8c1b7", u: "#d9c7a3" };
-  var byId = {}, setById = {};
+  var byId = {};
   PRODUCTS.forEach(function (p) { byId[p.id] = p; });
-  SETS.forEach(function (s) { setById[s.id] = s; });
 
   var $ = function (s) { return document.querySelector(s); };
   var fmt = function (n) { return n.toLocaleString("ru-RU").replace(/,/g, " ") + " " + CUR; };
@@ -23,7 +23,78 @@
   var waLink = function (text) {
     return "https://wa.me/" + String(CFG.whatsapp || "").replace(/\D/g, "") + (text ? "?text=" + encodeURIComponent(text) : "");
   };
-  var hello = "Здравствуйте! Пишу с сайта " + SHOP + ".";
+
+  // ---------- Язык ----------
+  var lang = "ru";
+  try { lang = localStorage.getItem("abir-lang") || ""; } catch (e) {}
+  if (lang !== "ru" && lang !== "kk") {
+    lang = /^kk/i.test(navigator.language || "") ? "kk" : "ru";
+  }
+  // строка для текущего языка; если перевода нет — русская
+  function t(key) {
+    var v = I18N[lang] && I18N[lang][key];
+    return v !== undefined ? v : I18N.ru[key];
+  }
+  function hello() { return t("hello").replace("{shop}", SHOP); }
+  function notes(p) {
+    if (lang !== "kk") return p.notes;
+    return p.notes.split(", ").map(function (n) { return NOTES_KK[n] || n; }).join(", ");
+  }
+  function setInfo(s) {
+    var tr = lang === "kk" && I18N.kk.sets && I18N.kk.sets[s.id];
+    return { title: tr ? tr[0] : s.title, desc: tr ? tr[1] : s.desc };
+  }
+
+  // запоминаем русский текст страницы, чтобы вернуться к нему
+  var staticEls = document.querySelectorAll("[data-i18n]");
+  staticEls.forEach(function (el) { el.dataset.ru = el.innerHTML; });
+  var phEls = document.querySelectorAll("[data-i18n-ph]");
+  phEls.forEach(function (el) { el.dataset.ruPh = el.getAttribute("placeholder"); });
+  var ariaEls = document.querySelectorAll("[data-i18n-aria]");
+  ariaEls.forEach(function (el) { el.dataset.ruAria = el.getAttribute("aria-label"); });
+
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    staticEls.forEach(function (el) {
+      var v = lang === "kk" ? I18N.kk[el.dataset.i18n] : null;
+      el.innerHTML = v || el.dataset.ru;
+    });
+    phEls.forEach(function (el) {
+      var v = lang === "kk" ? I18N.kk[el.dataset.i18nPh] : null;
+      el.setAttribute("placeholder", v || el.dataset.ruPh);
+    });
+    ariaEls.forEach(function (el) {
+      var v = lang === "kk" ? I18N.kk[el.dataset.i18nAria] : null;
+      el.setAttribute("aria-label", v || el.dataset.ruAria);
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.classList.toggle("is-active", b.dataset.lang === lang);
+      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+    });
+    var h = hello();
+    $("#headerOrder").href = waLink(h + t("msgHeader"));
+    $("#waFloat").href = waLink(h);
+    $("#waAsk").href = waLink(h + t("msgAsk"));
+    $("#customSet").href = waLink(h + t("msgCustomSet"));
+    var links = '<a href="' + waLink(h) + '" target="_blank" rel="noopener">WhatsApp</a>';
+    if (CFG.instagram) links += '<a href="' + esc(CFG.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
+    if (CFG.city) links += "<span>" + esc(CFG.city) + "</span>";
+    $("#footerLinks").innerHTML = links;
+    ["m", "w", "u"].forEach(function (g) {
+      var n = PRODUCTS.filter(function (p) { return p.gender === g; }).length;
+      $("#count" + g.toUpperCase()).textContent = n + t("aromasCount");
+    });
+  }
+
+  function setLang(l) {
+    if (l === lang) return;
+    lang = l;
+    try { localStorage.setItem("abir-lang", l); } catch (e) {}
+    renderAll();
+  }
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
 
   // ---------- Анимация логотипа при входе ----------
   (function intro() {
@@ -44,22 +115,8 @@
     setTimeout(done, 2900);
   })();
 
-  // ---------- Ссылки WhatsApp ----------
   $("#year").textContent = new Date().getFullYear();
   $("#statTotal").textContent = PRODUCTS.length;
-  $("#headerOrder").href = waLink(hello + " Хочу сделать заказ: ");
-  $("#waFloat").href = waLink(hello);
-  $("#waAsk").href = waLink(hello + " Хочу уточнить наличие / предзаказ аромата: ");
-  $("#customSet").href = waLink(hello + " Хочу собрать свой набор из ароматов: ");
-  var links = '<a href="' + waLink(hello) + '" target="_blank" rel="noopener">WhatsApp</a>';
-  if (CFG.instagram) links += '<a href="' + esc(CFG.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
-  if (CFG.city) links += "<span>" + esc(CFG.city) + "</span>";
-  $("#footerLinks").innerHTML = links;
-
-  ["m", "w", "u"].forEach(function (g) {
-    var n = PRODUCTS.filter(function (p) { return p.gender === g; }).length;
-    $("#count" + g.toUpperCase()).textContent = n + " ароматов";
-  });
   var brands = Array.from(new Set(PRODUCTS.map(function (p) { return p.brand; }))).sort(function (a, b) { return a.localeCompare(b); });
   $("#brandSelect").insertAdjacentHTML("beforeend", brands.map(function (b) {
     return '<option value="' + esc(b) + '">' + esc(b) + "</option>";
@@ -69,50 +126,53 @@
   var cardUI = {}; // id -> {vol, qty}
   function ui(id) { return cardUI[id] || (cardUI[id] = { vol: 5, qty: 1 }); }
   function total(p, u) { return (u.vol === 10 ? p.p10 : p.p5) * u.qty; }
+  function gname(p) { return t("gender")[p.gender]; }
 
   function orderText(p, u) {
-    return hello + "\nХочу заказать (распив):\n" +
-      p.brand + " — " + p.name + " (" + GENDER[p.gender].toLowerCase() + ")\n" +
-      "Объём: " + u.vol + " мл\n" +
-      "Количество: " + u.qty + "\n" +
-      "Сумма: " + fmt(total(p, u));
+    return hello() + "\n" + t("msgOrder") + "\n" +
+      p.brand + " — " + p.name + " (" + gname(p).toLowerCase() + ")\n" +
+      t("volume") + ": " + u.vol + " " + t("ml") + "\n" +
+      t("qty") + ": " + u.qty + "\n" +
+      t("sum") + ": " + fmt(total(p, u));
   }
-  function fullPriceText(p) { return p.fullPrice ? fmt(p.fullPrice) : "цена по запросу"; }
+  function fullPriceText(p) { return p.fullPrice ? fmt(p.fullPrice) : t("priceOnRequest"); }
   function preorderText(p) {
-    return hello + "\nХочу оформить ПРЕДЗАКАЗ полного флакона:\n" +
-      p.brand + " — " + p.name + " (" + GENDER[p.gender].toLowerCase() + ")\n" +
-      "Объём: " + (p.fullMl || 100) + " мл\n" +
-      "Цена: " + fullPriceText(p);
+    return hello() + "\n" + t("msgPre") + "\n" +
+      p.brand + " — " + p.name + " (" + gname(p).toLowerCase() + ")\n" +
+      t("volume") + ": " + (p.fullMl || 100) + " " + t("ml") + "\n" +
+      t("price") + ": " + fullPriceText(p);
   }
 
   function cardHTML(p) {
-    var u = ui(p.id);
-    var flags = (p.hit ? '<span class="flag flag--hit">Хит</span>' : "") + (p.isNew ? '<span class="flag flag--new">Новинка</span>' : "");
-    var stockBadge = p.inStock ? '<span class="badge badge--in">В наличии</span>' : '<span class="badge badge--out">Нет в наличии</span>';
+    var u = ui(p.id), ml = " " + t("ml");
+    var flags = (p.hit ? '<span class="flag flag--hit">' + t("hit") + "</span>" : "") +
+      (p.isNew ? '<span class="flag flag--new">' + t("isNew") + "</span>" : "");
+    var stockBadge = p.inStock ? '<span class="badge badge--in">' + t("inStock") + "</span>" : '<span class="badge badge--out">' + t("outStock") + "</span>";
     var sum = fmt(total(p, u));
     return '<article class="card" data-id="' + p.id + '" data-g="' + p.gender + '">' +
       '<div class="card__visual">' +
-        '<div class="card__badges"><span class="badge">' + GENDER[p.gender] + "</span>" + stockBadge + "</div>" +
+        '<div class="card__badges"><span class="badge">' + gname(p) + "</span>" + stockBadge + "</div>" +
         '<div class="bottle" style="--liquid:' + LIQUID[p.gender] + '"><div class="bottle__cap"></div><div class="bottle__neck"></div>' +
         '<div class="bottle__body"><span class="bottle__label">' + esc(p.brand.split(" ")[0]) + "</span></div></div>" +
         (flags ? '<div class="card__flags">' + flags + "</div>" : "") +
       "</div>" +
       '<div class="card__brand">' + esc(p.brand) + "</div>" +
       '<h3 class="card__name">' + esc(p.name) + "</h3>" +
-      '<p class="card__notes">' + esc(p.notes) + "</p>" +
+      '<p class="card__notes">' + esc(notes(p)) + "</p>" +
       '<div class="vol">' +
-        '<button type="button" data-vol="5" class="' + (u.vol === 5 ? "is-active" : "") + '"><span>5 мл</span><b>' + fmt(p.p5) + "</b></button>" +
-        '<button type="button" data-vol="10" class="' + (u.vol === 10 ? "is-active" : "") + '"><span>10 мл</span><b>' + fmt(p.p10) + "</b></button>" +
+        '<button type="button" data-vol="5" class="' + (u.vol === 5 ? "is-active" : "") + '"><span>5' + ml + "</span><b>" + fmt(p.p5) + "</b></button>" +
+        '<button type="button" data-vol="10" class="' + (u.vol === 10 ? "is-active" : "") + '"><span>10' + ml + "</span><b>" + fmt(p.p10) + "</b></button>" +
       "</div>" +
-      '<div class="qty"><button type="button" data-q="-1" aria-label="Меньше">−</button><span>' + u.qty + '</span><button type="button" data-q="1" aria-label="Больше">+</button></div>' +
+      '<div class="qty"><button type="button" data-q="-1" aria-label="' + t("less") + '">−</button><span>' + u.qty +
+      '</span><button type="button" data-q="1" aria-label="' + t("more") + '">+</button></div>' +
       '<div class="card__order">' +
         (p.inStock
-          ? '<a class="btn btn--dark" data-order target="_blank" rel="noopener" href="' + esc(waLink(orderText(p, u))) + '">Заказать · <span data-sum>' + sum + "</span></a>"
-          : '<span class="btn btn--disabled">Распива нет в наличии</span>') +
+          ? '<a class="btn btn--dark" data-order target="_blank" rel="noopener" href="' + esc(waLink(orderText(p, u))) + '">' + t("order") + ' · <span data-sum>' + sum + "</span></a>"
+          : '<span class="btn btn--disabled">' + t("noDecant") + "</span>") +
       "</div>" +
       '<div class="full">' +
-        '<div class="full__info"><span>Полный флакон ' + (p.fullMl || 100) + ' мл</span><b>' + fullPriceText(p) + "</b></div>" +
-        '<a class="btn btn--pre" target="_blank" rel="noopener" href="' + esc(waLink(preorderText(p))) + '">Предзаказ</a>' +
+        '<div class="full__info"><span>' + t("fullBottle") + " " + (p.fullMl || 100) + ml + "</span><b>" + fullPriceText(p) + "</b></div>" +
+        '<a class="btn btn--pre" target="_blank" rel="noopener" href="' + esc(waLink(preorderText(p))) + '">' + t("preorder") + "</a>" +
       "</div></article>";
   }
 
@@ -145,7 +205,10 @@
     var list = PRODUCTS.filter(function (p) {
       if (state.gender !== "all" && p.gender !== state.gender) return false;
       if (state.brand && p.brand !== state.brand) return false;
-      if (q && (p.brand + " " + p.name + " " + p.notes).toLowerCase().indexOf(q) === -1) return false;
+      if (q) {
+        var kk = p.notes.split(", ").map(function (n) { return NOTES_KK[n] || ""; }).join(" ");
+        if ((p.brand + " " + p.name + " " + p.notes + " " + kk).toLowerCase().indexOf(q) === -1) return false;
+      }
       return true;
     });
     if (state.sort === "price-asc") list.sort(function (a, b) { return a.p5 - b.p5 || a.id - b.id; });
@@ -159,20 +222,20 @@
     $("#grid").innerHTML = list.slice(0, state.shown).map(cardHTML).join("");
     $("#empty").hidden = list.length > 0;
     $("#moreBtn").parentElement.hidden = list.length <= state.shown;
-    $("#resultInfo").textContent = "Найдено: " + list.length;
+    $("#resultInfo").textContent = t("found") + list.length;
   }
   function resetPage() { state.shown = PAGE; render(); }
 
   function setGender(g) {
     state.gender = g;
-    document.querySelectorAll("#genderTabs .tab").forEach(function (t) {
-      t.classList.toggle("is-active", t.dataset.gender === g);
+    document.querySelectorAll("#genderTabs .tab").forEach(function (tab) {
+      tab.classList.toggle("is-active", tab.dataset.gender === g);
     });
     resetPage();
   }
 
   $("#genderTabs").addEventListener("click", function (e) {
-    var t = e.target.closest(".tab"); if (t) setGender(t.dataset.gender);
+    var tab = e.target.closest(".tab"); if (tab) setGender(tab.dataset.gender);
   });
   document.querySelectorAll("[data-nav-gender]").forEach(function (el) {
     el.addEventListener("click", function (e) {
@@ -191,8 +254,10 @@
   $("#moreBtn").addEventListener("click", function () { state.shown += PAGE; render(); });
 
   // ---------- Хиты и Новинки ----------
-  $("#hitsRow").innerHTML = PRODUCTS.filter(function (p) { return p.hit; }).map(cardHTML).join("");
-  $("#newRow").innerHTML = PRODUCTS.filter(function (p) { return p.isNew; }).map(cardHTML).join("");
+  function renderRows() {
+    $("#hitsRow").innerHTML = PRODUCTS.filter(function (p) { return p.hit; }).map(cardHTML).join("");
+    $("#newRow").innerHTML = PRODUCTS.filter(function (p) { return p.isNew; }).map(cardHTML).join("");
+  }
   document.querySelectorAll(".row-btn").forEach(function (b) {
     b.addEventListener("click", function () {
       var row = document.getElementById(b.dataset.row);
@@ -203,34 +268,43 @@
   // ---------- Сет-наборы ----------
   var LIQ = ["#c9935f", "#e8c1b7", "#b9c3c7", "#d9b98a", "#a8754a"];
   function setText(s) {
-    return hello + "\nХочу заказать набор «" + s.title + "»:\n" +
-      s.items.map(function (id) { var p = byId[id]; return "— " + p.brand + " " + p.name + ", " + s.vol + " мл"; }).join("\n") +
-      "\nЦена набора: " + fmt(s.price);
+    return hello() + "\n" + t("msgSet").replace("{title}", setInfo(s).title) + "\n" +
+      s.items.map(function (id) { var p = byId[id]; return "— " + p.brand + " " + p.name + ", " + s.vol + " " + t("ml"); }).join("\n") +
+      "\n" + t("setPrice") + ": " + fmt(s.price);
   }
   function setHTML(s) {
+    var info = setInfo(s), ml = " " + t("ml");
     var bottles = s.items.map(function (id, i) {
       return '<div class="bottle" style="--liquid2:' + LIQ[i % LIQ.length] + '"><div class="bottle__cap"></div><div class="bottle__neck"></div><div class="bottle__body"></div></div>';
     }).join("");
-    var inStock = s.items.every(function (id) { return byId[id] && byId[id].inStock; });
+    var inStock = s.items.every(function (id) { return byId[id].inStock; });
     var save = s.oldPrice > s.price ? '<span class="set__save">−' + Math.round((1 - s.price / s.oldPrice) * 100) + "%</span>" : "";
     return '<article class="set" data-set="' + s.id + '">' + save +
       '<div class="set__box">' + bottles + "</div>" +
-      '<div class="set__count">' + s.items.length + " × " + s.vol + " мл</div>" +
-      "<h3>" + esc(s.title) + "</h3>" +
-      '<p class="set__desc">' + esc(s.desc) + "</p>" +
+      '<div class="set__count">' + s.items.length + " × " + s.vol + ml + "</div>" +
+      "<h3>" + esc(info.title) + "</h3>" +
+      '<p class="set__desc">' + esc(info.desc) + "</p>" +
       '<ul class="set__list">' + s.items.map(function (id) {
-        var p = byId[id]; return p ? "<li><span>" + esc(p.brand + " — " + p.name) + "</span><span>" + s.vol + " мл</span></li>" : "";
+        var p = byId[id]; return "<li><span>" + esc(p.brand + " — " + p.name) + "</span><span>" + s.vol + ml + "</span></li>";
       }).join("") + "</ul>" +
       '<div class="set__price"><b>' + fmt(s.price) + "</b>" + (s.oldPrice > s.price ? "<s>" + fmt(s.oldPrice) + "</s>" : "") + "</div>" +
       '<div class="card__order">' +
         (inStock
-          ? '<a class="btn btn--dark" target="_blank" rel="noopener" href="' + esc(waLink(setText(s))) + '">Заказать · ' + fmt(s.price) + "</a>"
-          : '<span class="btn btn--disabled">Временно нет в наличии</span>') +
+          ? '<a class="btn btn--dark" target="_blank" rel="noopener" href="' + esc(waLink(setText(s))) + '">' + t("order") + " · " + fmt(s.price) + "</a>"
+          : '<span class="btn btn--disabled">' + t("setOut") + "</span>") +
       "</div></article>";
   }
-  $("#setsGrid").innerHTML = SETS.filter(function (s) {
-    return s.items.every(function (id) { return byId[id]; });
-  }).map(setHTML).join("");
+  function renderSets() {
+    $("#setsGrid").innerHTML = SETS.filter(function (s) {
+      return s.items.every(function (id) { return byId[id]; });
+    }).map(setHTML).join("");
+  }
 
-  render();
+  function renderAll() {
+    applyStatic();
+    renderRows();
+    renderSets();
+    render();
+  }
+  renderAll();
 })();

@@ -21,7 +21,7 @@
     <img class="intro__perf" src="assets/img/logo-wordmark.png" alt="">
     <span class="intro__shine"></span>
   </div>
-  <p class="intro__tag">парфюмерия на распив</p>
+  <p class="intro__tag" data-i18n="introTag">парфюмерия на распив</p>
 </div>
 
 <header class="header">
@@ -30,15 +30,19 @@
       <img src="assets/img/logo-wordmark.png" alt="abir perfumes">
     </a>
     <nav class="header__nav">
-      <a href="#hits">Хиты</a>
-      <a href="#new">Новинки</a>
-      <a href="#sets">Наборы</a>
-      <a href="#catalog">Каталог</a>
-      <a href="#how">Как заказать</a>
+      <a href="#hits" data-i18n="navHits">Хиты</a>
+      <a href="#new" data-i18n="navNew">Новинки</a>
+      <a href="#sets" data-i18n="navSets">Наборы</a>
+      <a href="#catalog" data-i18n="navCatalog">Каталог</a>
+      <a href="#how" data-i18n="navHow">Как заказать</a>
     </nav>
+    <div class="lang" role="group" aria-label="Язык / Тіл">
+      <button type="button" data-lang="ru" class="is-active">РУС</button>
+      <button type="button" data-lang="kk">ҚАЗ</button>
+    </div>
     <a class="btn btn--dark header__order" id="headerOrder" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Z"/></svg>
-      Заказать
+      <span data-i18n="order">Заказать</span>
     </a>
   </div>
 </header>
@@ -47,17 +51,17 @@
   <section class="hero">
     <div class="container hero__inner">
       <div class="hero__text">
-        <p class="eyebrow">Парфюмерия на распив</p>
-        <h1>Ваш аромат —<br><em>в удобном объёме</em></h1>
-        <p class="hero__lead">Более 180 оригинальных ароматов: мужские, женские и унисекс. Распив 5 мл и 10 мл, предзаказ полных флаконов — заказ в один клик через WhatsApp.</p>
+        <p class="eyebrow" data-i18n="heroEyebrow">Парфюмерия на распив</p>
+        <h1 data-i18n="heroTitle">Ваш аромат —<br><em>в удобном объёме</em></h1>
+        <p class="hero__lead" data-i18n="heroLead">Более 180 оригинальных ароматов: мужские, женские и унисекс. Распив 5 мл и 10 мл, предзаказ полных флаконов — заказ в один клик через WhatsApp.</p>
         <div class="hero__actions">
-          <a href="#catalog" class="btn btn--dark">Смотреть каталог</a>
-          <a href="#how" class="btn btn--ghost">Как заказать</a>
+          <a href="#catalog" class="btn btn--dark" data-i18n="heroCatalog">Смотреть каталог</a>
+          <a href="#how" class="btn btn--ghost" data-i18n="navHow">Как заказать</a>
         </div>
         <ul class="hero__stats">
-          <li><b id="statTotal">180</b><span>ароматов</span></li>
+          <li><b id="statTotal">180</b><span data-i18n="statAromas">ароматов</span></li>
           <li><b>5 / 10</b><span>мл</span></li>
-          <li><b>WhatsApp</b><span>быстрый заказ</span></li>
+          <li><b>WhatsApp</b><span data-i18n="statFast">быстрый заказ</span></li>
         </ul>
       </div>
       <div class="hero__logo">
@@ -67,8 +71,8 @@
   </section>
 
   <section class="gender-cards container">
-    <button class="gcard gcard--m" data-nav-gender="m"><span>Мужские</span><small id="countM"></small></button>
-    <button class="gcard gcard--w" data-nav-gender="w"><span>Женские</span><small id="countW"></small></button>
+    <button class="gcard gcard--m" data-nav-gender="m"><span data-i18n="men">Мужские</span><small id="countM"></small></button>
+    <button class="gcard gcard--w" data-nav-gender="w"><span data-i18n="women">Женские</span><small id="countW"></small></button>
     <button class="gcard gcard--u" data-nav-gender="u"><span>Унисекс</span><small id="countU"></small></button>
   </section>
 
@@ -76,7 +80,7 @@
   <section class="showcase" id="hits">
     <div class="container">
       <div class="section-head">
-        <div><p class="eyebrow">Выбор покупателей</p><h2>Хиты продаж</h2></div>
+        <div><p class="eyebrow" data-i18n="hitsEyebrow">Выбор покупателей</p><h2 data-i18n="hitsTitle">Хиты продаж</h2></div>
         <div class="row-nav"><button class="row-btn" data-row="hitsRow" data-dir="-1" aria-label="Назад">‹</button><button class="row-btn" data-row="hitsRow" data-dir="1" aria-label="Вперёд">›</button></div>
       </div>
       <div class="row" id="hitsRow"></div>
@@ -86,7 +90,7 @@
   <section class="showcase" id="new">
     <div class="container">
       <div class="section-head">
-        <div><p class="eyebrow">Только что привезли</p><h2>Новинки</h2></div>
+        <div><p class="eyebrow" data-i18n="newEyebrow">Только что привезли</p><h2 data-i18n="navNew">Новинки</h2></div>
         <div class="row-nav"><button class="row-btn" data-row="newRow" data-dir="-1" aria-label="Назад">‹</button><button class="row-btn" data-row="newRow" data-dir="1" aria-label="Вперёд">›</button></div>
       </div>
       <div class="row" id="newRow"></div>
@@ -96,8 +100,8 @@
   <section class="sets" id="sets">
     <div class="container">
       <div class="section-head">
-        <div><p class="eyebrow">Выгоднее, чем по отдельности</p><h2>Сет-наборы</h2></div>
-        <a class="btn btn--ghost" id="customSet" href="#" target="_blank" rel="noopener">Собрать свой набор</a>
+        <div><p class="eyebrow" data-i18n="setsEyebrow">Выгоднее, чем по отдельности</p><h2 data-i18n="setsTitle">Сет-наборы</h2></div>
+        <a class="btn btn--ghost" id="customSet" href="#" target="_blank" rel="noopener" data-i18n="customSet">Собрать свой набор</a>
       </div>
       <div class="sets__grid" id="setsGrid"></div>
     </div>
@@ -106,51 +110,51 @@
   <section class="catalog" id="catalog">
     <div class="container">
       <div class="section-head">
-        <h2>Каталог ароматов</h2>
+        <h2 data-i18n="catalogTitle">Каталог ароматов</h2>
         <p class="muted" id="resultInfo"></p>
       </div>
 
       <div class="filters">
         <div class="tabs" role="tablist" id="genderTabs">
-          <button class="tab is-active" data-gender="all">Все</button>
-          <button class="tab" data-gender="m">Мужские</button>
-          <button class="tab" data-gender="w">Женские</button>
+          <button class="tab is-active" data-gender="all" data-i18n="all">Все</button>
+          <button class="tab" data-gender="m" data-i18n="men">Мужские</button>
+          <button class="tab" data-gender="w" data-i18n="women">Женские</button>
           <button class="tab" data-gender="u">Унисекс</button>
         </div>
         <div class="filters__row">
           <label class="search">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="search" placeholder="Поиск: бренд, название, ноты…" autocomplete="off">
+            <input type="search" id="search" placeholder="Поиск: бренд, название, ноты…" data-i18n-ph="search" autocomplete="off">
           </label>
-          <select id="brandSelect" aria-label="Бренд"><option value="">Все бренды</option></select>
+          <select id="brandSelect" aria-label="Бренд"><option value="" data-i18n="allBrands">Все бренды</option></select>
           <select id="sortSelect" aria-label="Сортировка">
-            <option value="default">По популярности</option>
-            <option value="price-asc">Сначала дешевле</option>
-            <option value="price-desc">Сначала дороже</option>
-            <option value="name">По названию</option>
+            <option value="default" data-i18n="sortPop">По популярности</option>
+            <option value="price-asc" data-i18n="sortAsc">Сначала дешевле</option>
+            <option value="price-desc" data-i18n="sortDesc">Сначала дороже</option>
+            <option value="name" data-i18n="sortName">По названию</option>
           </select>
         </div>
       </div>
 
       <div class="grid" id="grid"></div>
-      <p class="empty" id="empty" hidden>Ничего не найдено. Попробуйте изменить фильтры — или напишите нам в WhatsApp, привезём под заказ.</p>
-      <div class="more"><button class="btn btn--ghost" id="moreBtn">Показать ещё</button></div>
+      <p class="empty" id="empty" hidden data-i18n="empty">Ничего не найдено. Попробуйте изменить фильтры — или напишите нам в WhatsApp, привезём под заказ.</p>
+      <div class="more"><button class="btn btn--ghost" id="moreBtn" data-i18n="more">Показать ещё</button></div>
     </div>
   </section>
 
   <section class="how" id="how">
     <div class="container">
-      <h2>Как заказать</h2>
+      <h2 data-i18n="navHow">Как заказать</h2>
       <ol class="steps">
-        <li><b>1</b><h3>Выберите аромат</h3><p>Отфильтруйте по типу: мужской, женский или унисекс.</p></li>
-        <li><b>2</b><h3>Объём 5 или 10 мл</h3><p>Цена на кнопках меняется сразу при выборе объёма и количества.</p></li>
-        <li><b>3</b><h3>Нажмите «Заказать»</h3><p>Откроется WhatsApp с готовым сообщением: аромат, объём, количество и сумма.</p></li>
-        <li><b>4</b><h3>Подтверждение</h3><p>Отправьте сообщение — менеджер подтвердит заказ и доставку.</p></li>
+        <li><b>1</b><h3 data-i18n="s1t">Выберите аромат</h3><p data-i18n="s1p">Отфильтруйте по типу: мужской, женский или унисекс.</p></li>
+        <li><b>2</b><h3 data-i18n="s2t">Объём 5 или 10 мл</h3><p data-i18n="s2p">Цена на кнопках меняется сразу при выборе объёма и количества.</p></li>
+        <li><b>3</b><h3 data-i18n="s3t">Нажмите «Заказать»</h3><p data-i18n="s3p">Откроется WhatsApp с готовым сообщением: аромат, объём, количество и сумма.</p></li>
+        <li><b>4</b><h3 data-i18n="s4t">Подтверждение</h3><p data-i18n="s4p">Отправьте сообщение — менеджер подтвердит заказ и доставку.</p></li>
       </ol>
       <div class="preorder-info">
-        <h3>Предзаказ полного флакона</h3>
-        <p>Понравился аромат на распив? Закажите полный флакон: под каждым ароматом указаны объём и цена флакона — нажмите «Предзаказ», и мы сообщим срок поставки. Не нашли нужный аромат? Напишите нам — привезём.</p>
-        <a class="btn btn--wa" id="waAsk" href="#" target="_blank" rel="noopener">Спросить в WhatsApp</a>
+        <h3 data-i18n="preTitle">Предзаказ полного флакона</h3>
+        <p data-i18n="preText">Понравился аромат на распив? Закажите полный флакон: под каждым ароматом указаны объём и цена флакона — нажмите «Предзаказ», и мы сообщим срок поставки. Не нашли нужный аромат? Напишите нам — привезём.</p>
+        <a class="btn btn--wa" id="waAsk" href="#" target="_blank" rel="noopener" data-i18n="ask">Спросить в WhatsApp</a>
       </div>
     </div>
   </section>
@@ -159,18 +163,19 @@
 <footer class="footer">
   <div class="container footer__inner">
     <img src="assets/img/logo-wordmark.png" alt="abir perfumes" class="footer__logo">
-    <p class="muted">Оригинальная парфюмерия на распив. Заказы принимаются через WhatsApp.</p>
+    <p class="muted" data-i18n="footer">Оригинальная парфюмерия на распив. Заказы принимаются через WhatsApp.</p>
     <div class="footer__links" id="footerLinks"></div>
     <p class="muted small">© <span id="year"></span> Abir Perfumes</p>
   </div>
 </footer>
 
-<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" data-i18n-aria="writeWa">
   <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.2c-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.3 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4Z"/></svg>
 </a>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/products.js"></script>
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
