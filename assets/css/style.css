@@ -461,3 +461,25 @@ body.is-loading { overflow: hidden; }
   .card__flags { left: 6px; bottom: 6px; }
   .flag { font-size: .58rem; }
 }
+
+/* ---------- Компактные кнопки ---------- */
+.btn { font-size: .72rem; padding: .85em 1.5em; letter-spacing: .14em; }
+.card .btn { padding: .7em .9em; }
+.set .btn { padding: .8em 1em; }
+.vol { gap: 6px; margin-bottom: 10px; }
+.vol button { padding: .35em .3em; }
+.vol button span { font-size: .72rem; }
+.vol button b { font-size: .88rem; }
+.qty button { height: 34px; width: 28px; font-size: 1rem; }
+.qty span { font-size: .9rem; }
+.tab { padding: .4em 1em; font-size: .7rem; }
+.search input { padding: .5em 0; }
+select { padding: .45em .7em; font-size: .9rem; }
+.row-btn { width: 38px; height: 38px; font-size: 1.3rem; }
+.cart-btn { width: 42px; height: 42px; }
+.wa-float { width: 52px; height: 52px; }
+@media (max-width: 560px) {
+  .btn { font-size: .68rem; padding: .8em 1.2em; }
+  .card .btn { padding: .65em .6em; letter-spacing: .1em; }
+  .vol button b { font-size: .8rem; }
+}
