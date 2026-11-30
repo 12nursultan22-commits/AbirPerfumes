@@ -23,7 +23,7 @@ window.PRODUCTS = [
   {"id":30,"brand":"Valentino","name":"Uomo Born in Roma intense","gender":"m","notes":"ветивер, шалфей, ваниль","tier":2,"p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":80000},
   {"id":40,"brand":"Creed","name":"Silver Mountain Water","gender":"u","notes":"мандарин, чай, мускус","tier":3,"p5":13000,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":180000},
   {"id":41,"brand":"Parfums de Marly","name":"Layton","gender":"m","notes":"яблоко, лаванда, ваниль","tier":3,"p5":10500,"p10":20500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":145000},
-  {"id":44,"brand":"Tom Ford","name":"Ombre Leather","gender":"m","notes":"кожа, кардамон, жасмин","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
+  {"id":44,"brand":"Tom Ford","name":"Ombre Leather","gender":"u","notes":"кожа, кардамон, жасмин","tier":3,"p5":9500,"p10":18500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":95000},
   {"id":45,"brand":"Tom Ford","name":"Noir Extreme","gender":"m","notes":"кардамон, кульфи, сандал","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":46,"brand":"Tom Ford","name":"Oud Wood","gender":"m","notes":"уд, сандал, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":47,"brand":"Xerjoff","name":"Naxos","gender":"m","notes":"мёд, табак, лаванда","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
