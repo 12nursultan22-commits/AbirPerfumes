@@ -746,3 +746,6 @@ select { padding: .45em .7em; font-size: .9rem; }
 /* вкладки «Хиты» и «Новинки» в каталоге */
 .tab--hit::before { content: "★ "; color: var(--accent); }
 .tab--hit.is-active::before { color: inherit; }
+
+/* порядок: каталог → хиты → новинки → упаковка и оплата */
+.catalog { padding-top: 30px; }
