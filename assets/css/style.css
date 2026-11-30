@@ -683,3 +683,13 @@ select { padding: .45em .7em; font-size: .9rem; }
     radial-gradient(ellipse 13px 11px at 43px 13px, #7d522f 98%, transparent);
 }
 .pack__ribbon { background: #7d522f; opacity: 1; }
+
+/* Логотипы Kaspi в способах оплаты */
+.pay__item { grid-template-columns: 76px 1fr; }
+.pay__logo { width: 76px; height: 52px; object-fit: contain; display: block; }
+.pay__logo--banner { object-fit: cover; border-radius: 8px; }
+.pay__item span { color: var(--text-soft); font-size: .88rem; }
+@media (max-width: 560px) {
+  .pay__item { grid-template-columns: 64px 1fr; gap: 12px; }
+  .pay__logo { width: 64px; height: 44px; }
+}
