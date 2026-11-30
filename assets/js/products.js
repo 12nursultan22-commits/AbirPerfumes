@@ -18,7 +18,7 @@ window.PRODUCTS = [
   {"id":16,"brand":"Paco Rabanne","name":"Invictus EDT","gender":"m","notes":"грейпфрут, морские ноты, гваяк","tier":2,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":50000},
   {"id":18,"brand":"Jean Paul Gaultier","name":"Le Male","gender":"m","notes":"лаванда, мята, ваниль","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
   {"id":19,"brand":"Jean Paul Gaultier","name":"Le Male Elixir","gender":"m","notes":"лаванда, бензоин, мёд","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
-  {"id":20,"brand":"Jean Paul Gaultier","name":"Ultra Male","gender":"m","notes":"груша, лаванда, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
+  {"id":20,"brand":"Jean Paul Gaultier","name":"Le Beau le Parfum","gender":"m","notes":"груша, лаванда, ваниль","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
   {"id":21,"brand":"Jean Paul Gaultier","name":"Le Beau","gender":"m","notes":"кокос, бергамот, тонка","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":22,"brand":"Versace","name":"Eros","gender":"m","notes":"мята, яблоко, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":23,"brand":"Versace","name":"Eros Flame","gender":"m","notes":"лимон, перец, розмарин","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
