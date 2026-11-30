@@ -32,7 +32,7 @@ window.PRODUCTS = [
   {"id":51,"brand":"Initio","name":"Oud for Greatness","gender":"m","notes":"уд, шафран, мускатный орех","tier":3,"p5":13000,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":140000},
   {"id":52,"brand":"Montblanc","name":"Explorer","gender":"m","notes":"бергамот, ветивер, пачули","tier":1,"p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":40000},
   {"id":56,"brand":"Armaf","name":"Club de Nuit Intense Man","gender":"m","notes":"ананас, берёза, мускус","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":105,"fullPrice":35000},
-  {"id":57,"brand":"Lattafa","name":"Asad","gender":"m","notes":"перец, табак, ваниль","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
+  {"id":57,"brand":"Lattafa","name":"Asad Zanzibar","gender":"m","notes":"Лаванда, кокос, ваниль","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":58,"brand":"Lattafa","name":"Khamrah Qahwa","gender":"m","notes":"кофе, корица, пралине","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":25000},
   {"id":59,"brand":"Afnan","name":"9PM","gender":"m","notes":"яблоко, корица, ваниль","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":60,"brand":"Rasasi","name":"Hawas for Him","gender":"m","notes":"яблоко, корица, амбра","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
