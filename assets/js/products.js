@@ -6,7 +6,7 @@
  * fullMl / fullPrice — объём и цена полного флакона для предзаказа (fullPrice: 0 — «цена по запросу»)
  * notesKk — ноты на казахском (если нет — переводятся по словарю), photo — путь к фото флакона */
 window.PRODUCTS = [
-  {"id":38,"brand":"Creed","name":"Aventus","gender":"m","notes":"ананас, берёза, мускус","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":160000},
+  {"id":38,"brand":"Creed","name":"Aventus","gender":"m","notes":"ананас, берёза, мускус","tier":3,"p5":13500,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":190000},
   {"id":1,"brand":"Dior","name":"Sauvage","gender":"m","notes":"бергамот, амброксан, перец","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":90000,"photo":"assets/img/products/1-mx36paft.jpg"},
   {"id":2,"brand":"Dior","name":"Sauvage Elixir","gender":"m","notes":"лаванда, специи, лакрица","tier":2,"p5":10500,"p10":20000,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":120000},
   {"id":5,"brand":"Chanel","name":"Bleu de Chanel EDT","gender":"m","notes":"грейпфрут, ладан, сандал","tier":2,"p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":80000},
