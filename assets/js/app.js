@@ -70,19 +70,25 @@
   function ui(id) { return cardUI[id] || (cardUI[id] = { vol: 5, qty: 1 }); }
   function total(p, u) { return (u.vol === 10 ? p.p10 : p.p5) * u.qty; }
 
-  function orderText(p, u, pre) {
-    return hello + "\n" +
-      (pre ? "Хочу оформить ПРЕДЗАКАЗ:" : "Хочу заказать:") + "\n" +
+  function orderText(p, u) {
+    return hello + "\nХочу заказать (распив):\n" +
       p.brand + " — " + p.name + " (" + GENDER[p.gender].toLowerCase() + ")\n" +
       "Объём: " + u.vol + " мл\n" +
       "Количество: " + u.qty + "\n" +
       "Сумма: " + fmt(total(p, u));
   }
+  function fullPriceText(p) { return p.fullPrice ? fmt(p.fullPrice) : "цена по запросу"; }
+  function preorderText(p) {
+    return hello + "\nХочу оформить ПРЕДЗАКАЗ полного флакона:\n" +
+      p.brand + " — " + p.name + " (" + GENDER[p.gender].toLowerCase() + ")\n" +
+      "Объём: " + (p.fullMl || 100) + " мл\n" +
+      "Цена: " + fullPriceText(p);
+  }
 
   function cardHTML(p) {
     var u = ui(p.id);
     var flags = (p.hit ? '<span class="flag flag--hit">Хит</span>' : "") + (p.isNew ? '<span class="flag flag--new">Новинка</span>' : "");
-    var stockBadge = p.inStock ? '<span class="badge badge--in">В наличии</span>' : '<span class="badge badge--pre">Предзаказ</span>';
+    var stockBadge = p.inStock ? '<span class="badge badge--in">В наличии</span>' : '<span class="badge badge--out">Нет в наличии</span>';
     var sum = fmt(total(p, u));
     return '<article class="card" data-id="' + p.id + '" data-g="' + p.gender + '">' +
       '<div class="card__visual">' +
@@ -101,9 +107,12 @@
       '<div class="qty"><button type="button" data-q="-1" aria-label="Меньше">−</button><span>' + u.qty + '</span><button type="button" data-q="1" aria-label="Больше">+</button></div>' +
       '<div class="card__order">' +
         (p.inStock
-          ? '<a class="btn btn--dark" data-order target="_blank" rel="noopener" href="' + esc(waLink(orderText(p, u, false))) + '">Заказать · <span data-sum>' + sum + "</span></a>"
-          : "") +
-        '<a class="btn btn--pre" data-pre target="_blank" rel="noopener" href="' + esc(waLink(orderText(p, u, true))) + '">Предзаказ · <span data-sum>' + sum + "</span></a>" +
+          ? '<a class="btn btn--dark" data-order target="_blank" rel="noopener" href="' + esc(waLink(orderText(p, u))) + '">Заказать · <span data-sum>' + sum + "</span></a>"
+          : '<span class="btn btn--disabled">Распива нет в наличии</span>') +
+      "</div>" +
+      '<div class="full">' +
+        '<div class="full__info"><span>Полный флакон ' + (p.fullMl || 100) + ' мл</span><b>' + fullPriceText(p) + "</b></div>" +
+        '<a class="btn btn--pre" target="_blank" rel="noopener" href="' + esc(waLink(preorderText(p))) + '">Предзаказ</a>' +
       "</div></article>";
   }
 
@@ -114,8 +123,7 @@
       c.querySelectorAll("[data-vol]").forEach(function (b) { b.classList.toggle("is-active", +b.dataset.vol === u.vol); });
       c.querySelector(".qty span").textContent = u.qty;
       c.querySelectorAll("[data-sum]").forEach(function (s) { s.textContent = sum; });
-      var o = c.querySelector("[data-order]"); if (o) o.href = waLink(orderText(p, u, false));
-      c.querySelector("[data-pre]").href = waLink(orderText(p, u, true));
+      var o = c.querySelector("[data-order]"); if (o) o.href = waLink(orderText(p, u));
     });
   }
 
@@ -130,15 +138,13 @@
   });
 
   // ---------- Фильтрация каталога ----------
-  var state = { gender: "all", q: "", brand: "", stock: "", sort: "default", shown: PAGE };
+  var state = { gender: "all", q: "", brand: "", sort: "default", shown: PAGE };
 
   function filtered() {
     var q = state.q.trim().toLowerCase();
     var list = PRODUCTS.filter(function (p) {
       if (state.gender !== "all" && p.gender !== state.gender) return false;
       if (state.brand && p.brand !== state.brand) return false;
-      if (state.stock === "in" && !p.inStock) return false;
-      if (state.stock === "pre" && p.inStock) return false;
       if (q && (p.brand + " " + p.name + " " + p.notes).toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
@@ -181,7 +187,6 @@
     timer = setTimeout(function () { state.q = e.target.value; resetPage(); }, 150);
   });
   $("#brandSelect").addEventListener("change", function (e) { state.brand = e.target.value; resetPage(); });
-  $("#stockSelect").addEventListener("change", function (e) { state.stock = e.target.value; resetPage(); });
   $("#sortSelect").addEventListener("change", function (e) { state.sort = e.target.value; resetPage(); });
   $("#moreBtn").addEventListener("click", function () { state.shown += PAGE; render(); });
 
@@ -197,8 +202,8 @@
 
   // ---------- Сет-наборы ----------
   var LIQ = ["#c9935f", "#e8c1b7", "#b9c3c7", "#d9b98a", "#a8754a"];
-  function setText(s, pre) {
-    return hello + "\n" + (pre ? "Хочу оформить ПРЕДЗАКАЗ набора" : "Хочу заказать набор") + " «" + s.title + "»:\n" +
+  function setText(s) {
+    return hello + "\nХочу заказать набор «" + s.title + "»:\n" +
       s.items.map(function (id) { var p = byId[id]; return "— " + p.brand + " " + p.name + ", " + s.vol + " мл"; }).join("\n") +
       "\nЦена набора: " + fmt(s.price);
   }
@@ -218,8 +223,9 @@
       }).join("") + "</ul>" +
       '<div class="set__price"><b>' + fmt(s.price) + "</b>" + (s.oldPrice > s.price ? "<s>" + fmt(s.oldPrice) + "</s>" : "") + "</div>" +
       '<div class="card__order">' +
-        (inStock ? '<a class="btn btn--dark" target="_blank" rel="noopener" href="' + esc(waLink(setText(s, false))) + '">Заказать · ' + fmt(s.price) + "</a>" : "") +
-        '<a class="btn btn--pre" target="_blank" rel="noopener" href="' + esc(waLink(setText(s, true))) + '">Предзаказ · ' + fmt(s.price) + "</a>" +
+        (inStock
+          ? '<a class="btn btn--dark" target="_blank" rel="noopener" href="' + esc(waLink(setText(s))) + '">Заказать · ' + fmt(s.price) + "</a>"
+          : '<span class="btn btn--disabled">Временно нет в наличии</span>') +
       "</div></article>";
   }
   $("#setsGrid").innerHTML = SETS.filter(function (s) {

@@ -495,3 +495,24 @@ select { padding: .45em .7em; font-size: .9rem; }
   .header__order { padding: .65em 1em; }
   .card__order .btn { font-size: .62rem; padding: .7em .4em; letter-spacing: .06em; }
 }
+
+/* ---------- Предзаказ полного флакона ---------- */
+.filters__row { grid-template-columns: 1fr auto auto; }
+.full {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;
+  margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-strong);
+}
+.full__info { display: grid; line-height: 1.25; }
+.full__info span { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-soft); }
+.full__info b { font-size: .98rem; font-weight: 600; }
+.full .btn { padding: .7em 1.1em; letter-spacing: .1em; }
+.btn--disabled { width: 100%; background: var(--surface-2); color: var(--text-soft); border: 1px dashed var(--line-strong); cursor: default; }
+.badge--out { color: var(--text-soft); opacity: .8; }
+@media (max-width: 900px) { .filters__row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .filters__row { grid-template-columns: 1fr; }
+  .full { grid-template-columns: 1fr; gap: 8px; }
+  .full .btn { width: 100%; font-size: .62rem; padding: .65em .4em; }
+  .full__info span { font-size: .62rem; }
+  .full__info b { font-size: .88rem; }
+}
