@@ -6,7 +6,7 @@
  * fullMl / fullPrice — объём и цена полного флакона для предзаказа (fullPrice: 0 — «цена по запросу»)
  * notesKk — ноты на казахском (если нет — переводятся по словарю), photo — путь к фото флакона */
 window.PRODUCTS = [
-  {"id":1,"brand":"Dior","name":"Sauvage","gender":"m","notes":"бергамот, амброксан, перец","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":65000,"photo":"assets/img/products/1-mx36paft.jpg"},
+  {"id":1,"brand":"Dior","name":"Sauvage","gender":"m","notes":"бергамот, амброксан, перец","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":130000,"photo":"assets/img/products/1-mx36paft.jpg"},
   {"id":2,"brand":"Dior","name":"Sauvage Elixir","gender":"m","notes":"лаванда, специи, лакрица","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":65000},
   {"id":3,"brand":"Dior","name":"Homme Intense","gender":"m","notes":"ирис, амбра, кедр","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":4,"brand":"Dior","name":"Fahrenheit","gender":"m","notes":"фиалка, кожа, мускатный орех","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
