@@ -36,10 +36,10 @@
       <a href="#catalog">Каталог</a>
       <a href="#how">Как заказать</a>
     </nav>
-    <button class="cart-btn" id="cartOpen" aria-label="Открыть корзину">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-      <span class="cart-btn__count" id="cartCount">0</span>
-    </button>
+    <a class="btn btn--dark header__order" id="headerOrder" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Z"/></svg>
+      Заказать
+    </a>
   </div>
 </header>
 
@@ -148,13 +148,13 @@
       <h2>Как заказать</h2>
       <ol class="steps">
         <li><b>1</b><h3>Выберите аромат</h3><p>Отфильтруйте по типу: мужской, женский или унисекс.</p></li>
-        <li><b>2</b><h3>Объём 5 или 10 мл</h3><p>Цена меняется сразу при выборе объёма.</p></li>
-        <li><b>3</b><h3>Корзина</h3><p>Добавьте несколько ароматов, укажите имя и адрес.</p></li>
-        <li><b>4</b><h3>WhatsApp</h3><p>Заказ отправится нам готовым сообщением — менеджер подтвердит.</p></li>
+        <li><b>2</b><h3>Объём 5 или 10 мл</h3><p>Цена на кнопках меняется сразу при выборе объёма и количества.</p></li>
+        <li><b>3</b><h3>«Заказать» или «Предзаказ»</h3><p>Нажмите нужную кнопку под ароматом — откроется WhatsApp с готовым сообщением.</p></li>
+        <li><b>4</b><h3>Подтверждение</h3><p>Отправьте сообщение — менеджер подтвердит заказ и доставку.</p></li>
       </ol>
       <div class="preorder-info">
         <h3>Предзаказ</h3>
-        <p>Ароматы с пометкой <span class="badge badge--pre">Предзаказ</span> сейчас разливаются под заказ. Оформите их так же, как обычные — в сообщении они будут отмечены отдельно, и мы сообщим срок готовности. Не нашли нужный аромат? Напишите нам — привезём.</p>
+        <p>Ароматы с пометкой <span class="badge badge--pre">Предзаказ</span> сейчас разливаются под заказ. Нажмите «Предзаказ» под ароматом — мы сообщим срок готовности. Не нашли нужный аромат? Напишите нам — привезём.</p>
         <a class="btn btn--wa" id="waAsk" href="#" target="_blank" rel="noopener">Спросить в WhatsApp</a>
       </div>
     </div>
@@ -173,36 +173,6 @@
 <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
   <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.2c-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.3 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4Z"/></svg>
 </a>
-
-<div class="overlay" id="overlay" hidden></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Корзина">
-  <div class="drawer__head">
-    <h2>Корзина</h2>
-    <button class="icon-btn" id="cartClose" aria-label="Закрыть">✕</button>
-  </div>
-  <div class="drawer__body">
-    <div id="cartItems"></div>
-    <p class="empty" id="cartEmpty">Корзина пуста. Добавьте аромат из каталога.</p>
-    <form class="order-form" id="orderForm" hidden>
-      <div class="cart-total"><span>Итого</span><b id="cartTotal">0</b></div>
-      <p class="small muted" id="preNote" hidden>В заказе есть позиции под предзаказ — срок уточнит менеджер.</p>
-      <label>Ваше имя<input name="name" required autocomplete="name"></label>
-      <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7"></label>
-      <label>Способ получения
-        <select name="delivery">
-          <option>Доставка</option>
-          <option>Самовывоз</option>
-        </select>
-      </label>
-      <label>Город / адрес<input name="address" autocomplete="street-address"></label>
-      <label>Комментарий<textarea name="comment" rows="2"></textarea></label>
-      <button class="btn btn--wa btn--block" type="submit">Отправить заказ в WhatsApp</button>
-      <button class="link-btn" type="button" id="cartClear">Очистить корзину</button>
-    </form>
-  </div>
-</aside>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/products.js"></script>

@@ -483,3 +483,15 @@ select { padding: .45em .7em; font-size: .9rem; }
   .card .btn { padding: .65em .6em; letter-spacing: .1em; }
   .vol button b { font-size: .8rem; }
 }
+
+/* ---------- Заказ сразу в WhatsApp (без корзины) ---------- */
+.header__order { padding: .75em 1.3em; gap: .55em; }
+.card > .qty { justify-content: space-between; margin-bottom: 10px; }
+.card__order { display: grid; gap: 8px; }
+.card__order .btn { width: 100%; letter-spacing: .1em; }
+.card__order [data-sum] { font-weight: 600; letter-spacing: .04em; }
+.set .card__order .btn { padding: .8em 1em; }
+@media (max-width: 560px) {
+  .header__order { padding: .65em 1em; }
+  .card__order .btn { font-size: .62rem; padding: .7em .4em; letter-spacing: .06em; }
+}
