@@ -21,8 +21,6 @@ window.PRODUCTS = [
   {"id":20,"brand":"Jean Paul Gaultier","name":"Le Beau le Parfum","gender":"m","notes":"груша, лаванда, ваниль","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
   {"id":21,"brand":"Jean Paul Gaultier","name":"Le Beau Paradise Garden","gender":"m","notes":"кокос, бергамот, тонка","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
   {"id":30,"brand":"Valentino","name":"Uomo Born in Roma intense","gender":"m","notes":"ветивер, шалфей, ваниль","tier":2,"p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":80000},
-  {"id":31,"brand":"Valentino","name":"Uomo Born in Roma Intense","gender":"m","notes":"ваниль, лаванда, ветивер","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":65000},
-  {"id":32,"brand":"Dolce & Gabbana","name":"Light Blue Pour Homme","gender":"m","notes":"грейпфрут, можжевельник, мускус","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":33,"brand":"Dolce & Gabbana","name":"The One for Men","gender":"m","notes":"грейпфрут, табак, амбра","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":34,"brand":"Carolina Herrera","name":"Bad Boy","gender":"m","notes":"перец, шалфей, какао","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":35,"brand":"Carolina Herrera","name":"212 VIP Men","gender":"m","notes":"лайм, водка, кожа","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
