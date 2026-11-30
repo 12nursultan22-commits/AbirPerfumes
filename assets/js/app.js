@@ -37,12 +37,15 @@
   }
   function hello() { return t("hello").replace("{shop}", SHOP); }
   function notes(p) {
-    if (lang !== "kk") return p.notes;
-    return p.notes.split(", ").map(function (n) { return NOTES_KK[n] || n; }).join(", ");
+    if (lang !== "kk") return p.notes || "";
+    if (p.notesKk) return p.notesKk;
+    return (p.notes || "").split(", ").map(function (n) { return NOTES_KK[n] || n; }).join(", ");
   }
+  // название и описание набора: поля titleKk / descKk из админки, иначе словарь i18n.js
   function setInfo(s) {
-    var tr = lang === "kk" && I18N.kk.sets && I18N.kk.sets[s.id];
-    return { title: tr ? tr[0] : s.title, desc: tr ? tr[1] : s.desc };
+    if (lang !== "kk") return { title: s.title, desc: s.desc || "" };
+    var tr = (I18N.kk.sets && I18N.kk.sets[s.id]) || [];
+    return { title: s.titleKk || tr[0] || s.title, desc: s.descKk || tr[1] || s.desc || "" };
   }
 
   // запоминаем русский текст страницы, чтобы вернуться к нему
@@ -187,8 +190,10 @@
     return '<article class="card" data-id="' + p.id + '" data-g="' + p.gender + '">' +
       '<div class="card__visual">' +
         '<div class="card__badges"><span class="badge">' + gname(p) + "</span>" + stockBadge + "</div>" +
-        '<div class="bottle" style="--liquid:' + LIQUID[p.gender] + '"><div class="bottle__cap"></div><div class="bottle__neck"></div>' +
-        '<div class="bottle__body"><span class="bottle__label">' + esc(p.brand.split(" ")[0]) + "</span></div></div>" +
+        (p.photo
+          ? '<img class="card__photo" src="' + esc(p.photo) + '" alt="' + esc(p.brand + " " + p.name) + '" loading="lazy">'
+          : '<div class="bottle" style="--liquid:' + LIQUID[p.gender] + '"><div class="bottle__cap"></div><div class="bottle__neck"></div>' +
+            '<div class="bottle__body"><span class="bottle__label">' + esc(p.brand.split(" ")[0]) + "</span></div></div>") +
         (flags ? '<div class="card__flags">' + flags + "</div>" : "") +
       "</div>" +
       '<div class="card__brand">' + esc(p.brand) + "</div>" +
@@ -241,7 +246,7 @@
       if (state.gender !== "all" && p.gender !== state.gender) return false;
       if (state.brand && p.brand !== state.brand) return false;
       if (q) {
-        var kk = p.notes.split(", ").map(function (n) { return NOTES_KK[n] || ""; }).join(" ");
+        var kk = (p.notesKk || "") + " " + (p.notes || "").split(", ").map(function (n) { return NOTES_KK[n] || ""; }).join(" ");
         if ((p.brand + " " + p.name + " " + p.notes + " " + kk).toLowerCase().indexOf(q) === -1) return false;
       }
       return true;

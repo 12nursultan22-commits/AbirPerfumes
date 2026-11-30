@@ -710,3 +710,13 @@ select { padding: .45em .7em; font-size: .9rem; }
 @media (max-width: 760px) {
   .sets__grid--single .set > .set__box { height: auto; min-height: 190px; }
 }
+
+/* Фото флакона из админки (белый фон фото сливается с фоном карточки) */
+.card__photo { max-width: 82%; max-height: 86%; object-fit: contain; mix-blend-mode: multiply; position: relative; }
+.card__visual:has(.card__photo) { overflow: hidden; }
+/* фото флакона: вписывается в рамку карточки целиком */
+.card__photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  object-fit: contain; padding: 34px 20px 12px; mix-blend-mode: multiply;
+}
+.card__badges, .card__flags { z-index: 1; }

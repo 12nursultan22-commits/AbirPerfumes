@@ -1,0 +1,713 @@
+/* Админка Abir Perfumes.
+ * Сайт лежит на GitHub Pages, сервера нет. Админка сохраняет изменения прямо в репозиторий
+ * через GitHub API, после чего GitHub сам пересобирает сайт (1–2 минуты).
+ * Ключ доступа к GitHub (токен) хранится в admin/auth.json в зашифрованном виде:
+ * расшифровать его можно только правильными логином и паролем (PBKDF2 + AES-GCM в браузере). */
+(function () {
+  "use strict";
+
+  var OWNER = "12nursultan22-commits";
+  var REPO = "AbirPerfumes";
+  var API = "https://api.github.com";
+  var REPO_PATH = "/repos/" + OWNER + "/" + REPO;
+  var FILES = { catalog: "assets/js/products.js", config: "assets/js/config.js", auth: "admin/auth.json" };
+  var ITERATIONS = 310000;
+  var SESSION_KEY = "abir-admin-token";
+  var GENDER = { m: "Мужской", w: "Женский", u: "Унисекс" };
+
+  var $ = function (s, root) { return (root || document).querySelector(s); };
+  var $$ = function (s, root) { return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
+
+  var state = {
+    token: null,
+    branch: null,
+    auth: null,          // содержимое admin/auth.json
+    authSha: null,
+    products: [],
+    sets: [],
+    config: {},
+    sha: { catalog: null, config: null },
+    photos: {},          // id аромата -> новое фото (data URL), ещё не загруженное
+    dirty: { catalog: false, config: false }
+  };
+
+  // ---------- мелочи ----------
+  var enc = new TextEncoder(), dec = new TextDecoder();
+  function bytesToB64(bytes) {
+    var s = "", chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) s += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    return btoa(s);
+  }
+  function b64ToBytes(b64) {
+    var s = atob(String(b64).replace(/\s/g, "")), a = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    return a;
+  }
+  function textToB64(text) { return bytesToB64(enc.encode(text)); }
+  function b64ToText(b64) { return dec.decode(b64ToBytes(b64)); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmt(n) { return Number(n || 0).toLocaleString("ru-RU").replace(/,/g, " ") + " ₸"; }
+  function num(v) { var n = parseInt(String(v).replace(/\s/g, ""), 10); return isNaN(n) ? 0 : n; }
+  function sessionGet() { try { return sessionStorage.getItem(SESSION_KEY); } catch (e) { return null; } }
+  function sessionSet(v) { try { sessionStorage.setItem(SESSION_KEY, v); } catch (e) {} }
+  function sessionDel() { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} }
+
+  var toastTimer;
+  function toast(text, isError) {
+    var t = $("#toast");
+    t.textContent = text; t.classList.toggle("is-error", !!isError); t.classList.add("is-show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("is-show"); }, isError ? 6000 : 3500);
+  }
+  function showScreen(id) {
+    ["screenLoading", "screenLogin", "screenSetup", "screenMain"].forEach(function (s) { $("#" + s).hidden = s !== id; });
+  }
+  function showError(el, text) { el.textContent = text; el.hidden = !text; }
+
+  // ---------- шифрование ключа доступа ----------
+  function deriveKey(login, password, salt, iterations) {
+    var material = enc.encode(login.trim().toLowerCase() + "\u0000" + password);
+    return crypto.subtle.importKey("raw", material, "PBKDF2", false, ["deriveKey"]).then(function (base) {
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" },
+        base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  async function sealToken(token, login, password) {
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var key = await deriveKey(login, password, salt, ITERATIONS);
+    var data = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, enc.encode(JSON.stringify({ token: token }))));
+    return {
+      note: "Зашифрованный ключ доступа админки. Без логина и пароля он бесполезен.",
+      v: 1, kdf: "PBKDF2-SHA256", iterations: ITERATIONS,
+      salt: bytesToB64(salt), iv: bytesToB64(iv), data: bytesToB64(data),
+      updated: new Date().toISOString()
+    };
+  }
+  async function openToken(auth, login, password) {
+    var key = await deriveKey(login, password, b64ToBytes(auth.salt), auth.iterations || ITERATIONS);
+    var plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(auth.iv) }, key, b64ToBytes(auth.data));
+    return JSON.parse(dec.decode(plain)).token;
+  }
+
+  // ---------- GitHub API ----------
+  async function gh(path, opts) {
+    opts = opts || {};
+    var headers = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+    if (opts.auth !== false && state.token) headers.Authorization = "Bearer " + state.token;
+    if (opts.body) headers["Content-Type"] = "application/json";
+    var res;
+    try {
+      res = await fetch(API + path, { method: opts.method || "GET", headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined, cache: "no-store" });
+    } catch (e) {
+      var ne = new Error("Нет связи с GitHub. Проверьте интернет и попробуйте ещё раз."); ne.status = 0; throw ne;
+    }
+    if (res.status === 404 && opts.allow404) return null;
+    if (!res.ok) {
+      var msg = "";
+      try { msg = (await res.json()).message || ""; } catch (e) {}
+      var err = new Error(msg || ("Ошибка GitHub " + res.status)); err.status = res.status; throw err;
+    }
+    return res.status === 204 ? null : res.json();
+  }
+  function encodePath(p) { return p.split("/").map(encodeURIComponent).join("/"); }
+  function getFile(path, auth) {
+    return gh(REPO_PATH + "/contents/" + encodePath(path) + (state.branch ? "?ref=" + encodeURIComponent(state.branch) : ""), { allow404: true, auth: auth });
+  }
+  async function putFile(path, b64, message, sha) {
+    var body = { message: message, content: b64 };
+    if (state.branch) body.branch = state.branch;
+    if (sha) body.sha = sha;
+    var res = await gh(REPO_PATH + "/contents/" + encodePath(path), { method: "PUT", body: body });
+    return res.content.sha;
+  }
+  function readJsFile(text) {
+    var w = {};
+    new Function("window", text)(w); // файлы сайта задают window.PRODUCTS, window.SETS, window.SHOP_CONFIG
+    return w;
+  }
+  function friendly(e) {
+    if (!e) return "Неизвестная ошибка";
+    if (e.status === 401) return "GitHub не принял ключ доступа: токен недействителен или истёк. Настройте доступ заново.";
+    if (e.status === 403) return "У токена нет прав на запись. Создайте токен с правом Contents: Read and write.";
+    if (e.status === 409 || e.status === 422) return "Файлы на GitHub изменились, пока вы работали. Обновите страницу и повторите изменения.";
+    return e.message || String(e);
+  }
+
+  // ---------- запуск ----------
+  async function start() {
+    showScreen("screenLoading");
+    try {
+      var file = await getFile(FILES.auth, false);
+      if (file) { state.auth = JSON.parse(b64ToText(file.content)); state.authSha = file.sha; }
+    } catch (e) {
+      $("#loadingText").textContent = "Не удалось связаться с GitHub. Обновите страницу. (" + friendly(e) + ")";
+      return;
+    }
+    if (!state.auth) { openSetup(false); return; }
+    var saved = sessionGet();
+    if (saved) {
+      state.token = saved;
+      try { await enterAdmin(); return; } catch (e) { state.token = null; sessionDel(); }
+    }
+    showScreen("screenLogin");
+    setTimeout(function () { $("#loginName").focus(); }, 50);
+  }
+
+  async function checkAccess() {
+    var repo = await gh(REPO_PATH);
+    if (!repo.permissions || !repo.permissions.push) {
+      var e = new Error("У этого токена нет права записи в репозиторий AbirPerfumes."); e.status = 403; throw e;
+    }
+    state.branch = repo.default_branch;
+  }
+
+  async function loadData() {
+    var files = await Promise.all([getFile(FILES.catalog), getFile(FILES.config)]);
+    if (!files[0] || !files[1]) throw new Error("Не найдены файлы сайта в репозитории.");
+    var cat = readJsFile(b64ToText(files[0].content));
+    var cfg = readJsFile(b64ToText(files[1].content));
+    state.products = cat.PRODUCTS || [];
+    state.sets = cat.SETS || [];
+    state.config = cfg.SHOP_CONFIG || {};
+    state.sha.catalog = files[0].sha;
+    state.sha.config = files[1].sha;
+    state.photos = {};
+    state.dirty = { catalog: false, config: false };
+  }
+
+  async function enterAdmin() {
+    await checkAccess();
+    await loadData();
+    sessionSet(state.token);
+    showScreen("screenMain");
+    renderAll();
+  }
+
+  // ---------- вход ----------
+  $("#loginForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var btn = $("#loginBtn"), err = $("#loginError");
+    showError(err, ""); btn.disabled = true; btn.textContent = "Проверяем…";
+    try {
+      var token;
+      try { token = await openToken(state.auth, $("#loginName").value, $("#loginPass").value); }
+      catch (x) { throw new Error("Неверный логин или пароль."); }
+      state.token = token;
+      await enterAdmin();
+      $("#loginPass").value = "";
+    } catch (x) {
+      state.token = null;
+      showError(err, x.status ? friendly(x) : x.message);
+    } finally {
+      btn.disabled = false; btn.textContent = "Войти";
+    }
+  });
+  $("#toSetup").addEventListener("click", function () { openSetup(true); });
+  $("#toLogin").addEventListener("click", function () { showScreen("screenLogin"); });
+
+  // ---------- первая настройка / сброс ----------
+  function openSetup(isReset) {
+    $("#toLogin").hidden = !isReset || !state.auth;
+    showScreen("screenSetup");
+  }
+  $("#setupForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var btn = $("#setupBtn"), err = $("#setupError");
+    var token = $("#setupToken").value.trim(), login = $("#setupLogin").value.trim();
+    var pass = $("#setupPass").value, pass2 = $("#setupPass2").value;
+    showError(err, "");
+    if (login.length < 3) return showError(err, "Логин — не короче 3 символов.");
+    if (pass.length < 8) return showError(err, "Пароль — не короче 8 символов.");
+    if (pass !== pass2) return showError(err, "Пароли не совпадают.");
+    btn.disabled = true; btn.textContent = "Сохраняем…";
+    state.token = token;
+    try {
+      await checkAccess();
+      var sealed = await sealToken(token, login, pass);
+      var existing = await getFile(FILES.auth);
+      state.authSha = await putFile(FILES.auth, textToB64(JSON.stringify(sealed, null, 2) + "\n"), "Админка: настройка доступа", existing && existing.sha);
+      state.auth = sealed;
+      await loadData();
+      sessionSet(token);
+      $("#setupToken").value = ""; $("#setupPass").value = ""; $("#setupPass2").value = "";
+      showScreen("screenMain");
+      renderAll();
+      toast("Готово! Админка настроена. Запомните логин и пароль.");
+    } catch (x) {
+      state.token = null;
+      showError(err, x.status === 401 ? "GitHub не принял этот токен. Проверьте, что скопировали его целиком." : friendly(x));
+    } finally {
+      btn.disabled = false; btn.textContent = "Сохранить и войти";
+    }
+  });
+
+  $("#logoutBtn").addEventListener("click", function () {
+    if (hasChanges() && !confirm("Есть неопубликованные изменения. Выйти без публикации?")) return;
+    state.dirty = { catalog: false, config: false }; state.photos = {};
+    sessionDel(); state.token = null;
+    location.reload();
+  });
+
+  // ---------- вкладки ----------
+  $("#tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tab]"); if (!b) return;
+    $$("#tabs [data-tab]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+    $("#tabProducts").hidden = b.dataset.tab !== "products";
+    $("#tabSets").hidden = b.dataset.tab !== "sets";
+    $("#tabSettings").hidden = b.dataset.tab !== "settings";
+    if (b.dataset.tab === "settings") renderSettings();
+  });
+
+  function renderAll() {
+    renderProducts();
+    renderSets();
+    renderSettings();
+    renderPublishBar();
+  }
+
+  // ---------- изменения и публикация ----------
+  function hasChanges() { return state.dirty.catalog || state.dirty.config || Object.keys(state.photos).length > 0; }
+  function markDirty(what) { state.dirty[what] = true; renderPublishBar(); }
+  function renderPublishBar() {
+    $("#publishBar").hidden = !hasChanges();
+  }
+  window.addEventListener("beforeunload", function (e) {
+    if (hasChanges()) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  $("#publishBtn").addEventListener("click", async function () {
+    var btn = this;
+    btn.disabled = true; btn.textContent = "Публикуем…";
+    try {
+      // 1) новые фото
+      var ids = Object.keys(state.photos);
+      for (var i = 0; i < ids.length; i++) {
+        var p = findProduct(+ids[i]); if (!p) { delete state.photos[ids[i]]; continue; }
+        var m = state.photos[ids[i]].match(/^data:image\/(png|jpeg);base64,(.+)$/);
+        if (!m) continue;
+        var path = "assets/img/products/" + p.id + "-" + Date.now().toString(36) + (m[1] === "png" ? ".png" : ".jpg");
+        await putFile(path, m[2], "Фото: " + p.brand + " " + p.name);
+        p.photo = path;
+        delete state.photos[ids[i]];
+        state.dirty.catalog = true;
+      }
+      // 2) каталог
+      if (state.dirty.catalog) {
+        state.sha.catalog = await putFile(FILES.catalog, textToB64(buildCatalogJs()), "Админка: обновлён каталог", state.sha.catalog);
+        state.dirty.catalog = false;
+      }
+      // 3) настройки
+      if (state.dirty.config) {
+        state.sha.config = await putFile(FILES.config, textToB64(buildConfigJs()), "Админка: обновлены настройки", state.sha.config);
+        state.dirty.config = false;
+      }
+      renderAll();
+      toast("Опубликовано! На сайте изменения появятся через 1–2 минуты.");
+    } catch (x) {
+      toast(friendly(x), true);
+    } finally {
+      btn.disabled = false; btn.textContent = "Опубликовать на сайте";
+      renderPublishBar();
+    }
+  });
+
+  // ---------- сборка файлов сайта ----------
+  var PRODUCT_KEYS = ["id", "brand", "name", "gender", "notes", "notesKk", "tier", "p5", "p10", "inStock", "hit", "isNew", "fullMl", "fullPrice", "photo"];
+  function cleanProduct(p) {
+    var o = {};
+    PRODUCT_KEYS.forEach(function (k) {
+      if (p[k] === undefined || p[k] === null || p[k] === "") return;
+      o[k] = p[k];
+    });
+    Object.keys(p).forEach(function (k) { if (!(k in o) && PRODUCT_KEYS.indexOf(k) === -1 && p[k] !== undefined) o[k] = p[k]; });
+    return o;
+  }
+  var SET_KEYS = ["id", "title", "titleKk", "desc", "descKk", "vol", "items", "price", "oldPrice", "show"];
+  function cleanSet(s) {
+    var o = {};
+    SET_KEYS.forEach(function (k) { if (s[k] !== undefined && s[k] !== null && s[k] !== "") o[k] = s[k]; });
+    return o;
+  }
+  function buildCatalogJs() {
+    return "/* Каталог Abir Perfumes.\n" +
+      " * Этот файл обновляется из админки (/admin/). Можно править и вручную.\n" +
+      " * gender: m — мужской, w — женский, u — унисекс\n" +
+      " * hit: true — показывать в «Хитах», isNew: true — в «Новинках»\n" +
+      " * p5 / p10 — цены распива за 5 мл и 10 мл, inStock: false — распива сейчас нет (кнопка «Заказать» неактивна)\n" +
+      " * fullMl / fullPrice — объём и цена полного флакона для предзаказа (fullPrice: 0 — «цена по запросу»)\n" +
+      " * notesKk — ноты на казахском (если нет — переводятся по словарю), photo — путь к фото флакона */\n" +
+      "window.PRODUCTS = [\n" + state.products.map(function (p) { return "  " + JSON.stringify(cleanProduct(p)); }).join(",\n") + "\n];\n\n" +
+      "/* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,\n" +
+      " * price — цена набора, oldPrice — цена без скидки (зачёркнутая).\n" +
+      " * show: true — набор показывается на сайте, false — скрыт. titleKk / descKk — название и описание на казахском. */\n" +
+      "window.SETS = [\n" + state.sets.map(function (s) { return "  " + JSON.stringify(cleanSet(s)); }).join(",\n") + "\n];\n";
+  }
+  function buildConfigJs() {
+    var c = state.config, known = ["whatsapp", "currency", "shopName", "instagram", "city", "stores", "pageSize"];
+    var stores = JSON.stringify(c.stores || [], null, 2).replace(/\n/g, "\n  ");
+    var out = "/* Настройки магазина. Обновляются из админки (/admin/) — можно править и вручную. */\n" +
+      "window.SHOP_CONFIG = {\n" +
+      "  // Номер WhatsApp в международном формате, только цифры (без +, пробелов и скобок)\n" +
+      "  whatsapp: " + JSON.stringify(c.whatsapp || "") + ",\n" +
+      "  // Валюта, которая показывается рядом с ценой\n" +
+      "  currency: " + JSON.stringify(c.currency || "₸") + ",\n" +
+      "  // Название магазина в сообщении\n" +
+      "  shopName: " + JSON.stringify(c.shopName || "Abir Perfumes") + ",\n" +
+      "  // Instagram (оставьте пустым, чтобы скрыть)\n" +
+      "  instagram: " + JSON.stringify(c.instagram || "") + ",\n" +
+      "  // Город для подвала сайта\n" +
+      "  city: " + JSON.stringify(c.city || "") + ",\n" +
+      "  // Магазины: название и адрес на двух языках, ссылка на 2GIS (пусто — кнопки 2GIS не будет)\n" +
+      "  stores: " + stores + ",\n";
+    Object.keys(c).forEach(function (k) {
+      if (known.indexOf(k) === -1) out += "  " + k + ": " + JSON.stringify(c[k]) + ",\n";
+    });
+    out += "  // Сколько товаров показывать за раз\n  pageSize: " + (c.pageSize || 24) + "\n};\n";
+    return out;
+  }
+
+  // ---------- ароматы ----------
+  function findProduct(id) { for (var i = 0; i < state.products.length; i++) if (state.products[i].id === id) return state.products[i]; return null; }
+  function photoSrc(p) { return state.photos[p.id] || (p.photo ? "../" + p.photo : ""); }
+  function thumbHTML(p) {
+    var src = photoSrc(p);
+    return '<span class="row__thumb">' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : '<span class="mini-bottle"></span>') + "</span>";
+  }
+
+  function renderProducts() {
+    var q = $("#pSearch").value.trim().toLowerCase(), g = $("#pGender").value, f = $("#pFilter").value;
+    var list = state.products.filter(function (p) {
+      if (g && p.gender !== g) return false;
+      if (f === "hit" && !p.hit) return false;
+      if (f === "new" && !p.isNew) return false;
+      if (f === "out" && p.inStock !== false) return false;
+      if (f === "photo" && !photoSrc(p)) return false;
+      if (f === "nophoto" && photoSrc(p)) return false;
+      if (q && (p.brand + " " + p.name).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    $("#countProducts").textContent = "(" + state.products.length + ")";
+    $("#pInfo").textContent = "Показано: " + list.length + " из " + state.products.length + ". Нажмите на аромат, чтобы изменить.";
+    $("#pList").innerHTML = list.map(function (p) {
+      var tags = (p.hit ? '<span class="tag tag--hit">Хит</span>' : "") +
+        (p.isNew ? '<span class="tag tag--new">Новинка</span>' : "") +
+        (p.inStock === false ? '<span class="tag tag--out">Нет распива</span>' : "") +
+        (state.photos[p.id] ? '<span class="tag tag--edit">Новое фото</span>' : "");
+      return '<button type="button" class="row" data-id="' + p.id + '">' + thumbHTML(p) +
+        '<span class="row__main"><span class="row__brand">' + esc(p.brand) + "</span>" +
+        '<span class="row__name">' + esc(p.name) + "</span>" +
+        '<span class="row__meta">' + GENDER[p.gender] + "</span>" +
+        (tags ? '<span class="tags">' + tags + "</span>" : "") + "</span>" +
+        '<span class="row__price"><b>' + fmt(p.p5) + "</b>5 мл · " + fmt(p.p10) + "</span></button>";
+    }).join("") || '<p class="muted">Ничего не найдено.</p>';
+  }
+  ["#pSearch", "#pGender", "#pFilter"].forEach(function (s) { $(s).addEventListener("input", renderProducts); });
+  $("#pList").addEventListener("click", function (e) {
+    var r = e.target.closest("[data-id]"); if (r) openProduct(findProduct(+r.dataset.id));
+  });
+  $("#addProduct").addEventListener("click", function () { openProduct(null); });
+
+  var editing = null, editPhoto = null; // editPhoto: undefined — без изменений, "" — убрать, dataURL — новое
+  function openProduct(p) {
+    editing = p;
+    editPhoto = undefined;
+    $("#productDlgTitle").textContent = p ? "Изменить аромат" : "Новый аромат";
+    $("#fBrand").value = p ? p.brand : "";
+    $("#fName").value = p ? p.name : "";
+    $("#fGender").value = p ? p.gender : "u";
+    $("#fNotes").value = p ? (p.notes || "") : "";
+    $("#fNotesKk").value = p ? (p.notesKk || "") : "";
+    $("#fP5").value = p ? p.p5 : "";
+    $("#fP10").value = p ? p.p10 : "";
+    $("#fInStock").checked = p ? p.inStock !== false : true;
+    $("#fFullMl").value = p ? (p.fullMl || 100) : 100;
+    $("#fFullPrice").value = p ? (p.fullPrice || 0) : 0;
+    $("#fHit").checked = !!(p && p.hit);
+    $("#fNew").checked = !!(p && p.isNew);
+    $("#productDelete").hidden = !p;
+    $("#fPhoto").value = "";
+    showError($("#productError"), "");
+    renderPhotoPreview();
+    $("#productDlg").showModal();
+    $("#productDlg .dlg__body").scrollTop = 0;
+  }
+  function renderPhotoPreview() {
+    var src = editPhoto !== undefined ? editPhoto : (editing ? photoSrc(editing) : "");
+    $("#fPhotoPreview").innerHTML = src ? '<img src="' + esc(src) + '" alt="">' : '<span class="mini-bottle"></span>';
+    $("#fPhotoRemove").hidden = !src;
+  }
+  $("#fPhoto").addEventListener("change", async function () {
+    var file = this.files && this.files[0]; if (!file) return;
+    try { editPhoto = await resizeImage(file, 900); renderPhotoPreview(); }
+    catch (e) { toast("Не удалось открыть это фото. Попробуйте другое (JPG или PNG).", true); }
+  });
+  $("#fPhotoRemove").addEventListener("click", function () { editPhoto = ""; renderPhotoPreview(); });
+
+  function resizeImage(file, max) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        var ctx = c.getContext("2d");
+        var png = /png|webp|gif/i.test(file.type);
+        if (!png) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); }
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        resolve(png ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.86));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+      img.src = url;
+    });
+  }
+
+  $("#productForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("#productError");
+    var data = {
+      brand: $("#fBrand").value.trim(),
+      name: $("#fName").value.trim(),
+      gender: $("#fGender").value,
+      notes: $("#fNotes").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).join(", "),
+      notesKk: $("#fNotesKk").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).join(", "),
+      p5: num($("#fP5").value),
+      p10: num($("#fP10").value),
+      inStock: $("#fInStock").checked,
+      fullMl: num($("#fFullMl").value) || 100,
+      fullPrice: num($("#fFullPrice").value),
+      hit: $("#fHit").checked,
+      isNew: $("#fNew").checked
+    };
+    if (!data.brand || !data.name) return showError(err, "Укажите бренд и название.");
+    if (!data.p5 || !data.p10) return showError(err, "Укажите цены за 5 мл и 10 мл.");
+    var p = editing;
+    if (!p) {
+      p = { id: state.products.reduce(function (m, x) { return Math.max(m, x.id); }, 0) + 1 };
+      // новый аромат — в конец своей группы (мужские / женские / унисекс)
+      var lastIdx = -1;
+      state.products.forEach(function (x, i) { if (x.gender === data.gender) lastIdx = i; });
+      state.products.splice(lastIdx + 1, 0, p);
+    }
+    Object.keys(data).forEach(function (k) { p[k] = data[k]; });
+    if (!p.notesKk) delete p.notesKk;
+    if (editPhoto === "") { delete p.photo; delete state.photos[p.id]; }
+    else if (editPhoto) { state.photos[p.id] = editPhoto; }
+    markDirty("catalog");
+    $("#productDlg").close();
+    renderProducts();
+    toast((editing ? "Изменения сохранены" : "Аромат добавлен") + ". Нажмите «Опубликовать на сайте», когда закончите.");
+  });
+
+  $("#productDelete").addEventListener("click", function () {
+    var p = editing; if (!p) return;
+    var inSets = state.sets.filter(function (s) { return s.items.indexOf(p.id) !== -1; });
+    var q = "Удалить «" + p.brand + " " + p.name + "» из каталога?" +
+      (inSets.length ? "\nОн также будет убран из наборов: " + inSets.map(function (s) { return s.title; }).join(", ") + "." : "");
+    if (!confirm(q)) return;
+    state.products = state.products.filter(function (x) { return x !== p; });
+    inSets.forEach(function (s) { s.items = s.items.filter(function (id) { return id !== p.id; }); });
+    delete state.photos[p.id];
+    markDirty("catalog");
+    $("#productDlg").close();
+    renderProducts(); renderSets();
+    toast("Аромат удалён. Нажмите «Опубликовать на сайте».");
+  });
+
+  // ---------- наборы ----------
+  function renderSets() {
+    $("#countSets").textContent = "(" + state.sets.filter(function (s) { return s.show !== false; }).length + "/" + state.sets.length + ")";
+    $("#sList").innerHTML = state.sets.map(function (s) {
+      var names = s.items.map(function (id) { var p = findProduct(id); return p ? p.name : "—"; }).join(", ");
+      return '<div class="row" data-set="' + esc(s.id) + '">' +
+        '<span class="row__thumb"><span class="mini-bottle"></span></span>' +
+        '<span class="row__main"><span class="row__name">' + esc(s.title) + "</span>" +
+        '<span class="row__meta">' + s.items.length + " × " + (s.vol || 5) + " мл: " + esc(names) + "</span>" +
+        '<span class="tags">' + (s.show !== false ? '<span class="tag tag--new">На сайте</span>' : '<span class="tag tag--off">Скрыт</span>') + "</span></span>" +
+        '<span class="row__price"><b>' + fmt(s.price) + "</b>" + (s.oldPrice > s.price ? "<s>" + fmt(s.oldPrice) + "</s>" : "") + "</span></div>";
+    }).join("") || '<p class="muted">Наборов пока нет.</p>';
+  }
+  $("#sList").addEventListener("click", function (e) {
+    var r = e.target.closest("[data-set]"); if (!r) return;
+    openSet(state.sets.filter(function (s) { return s.id === r.dataset.set; })[0]);
+  });
+  $("#addSet").addEventListener("click", function () { openSet(null); });
+
+  var editingSet = null, setItems = [];
+  function openSet(s) {
+    editingSet = s;
+    setItems = s ? s.items.slice() : [];
+    $("#setDlgTitle").textContent = s ? "Изменить набор" : "Новый набор";
+    $("#sShow").checked = s ? s.show !== false : true;
+    $("#sTitle").value = s ? s.title : "";
+    $("#sTitleKk").value = s ? (s.titleKk || "") : "";
+    $("#sDesc").value = s ? (s.desc || "") : "";
+    $("#sDescKk").value = s ? (s.descKk || "") : "";
+    $("#sVol").value = String(s ? (s.vol || 5) : 5);
+    $("#sPrice").value = s ? s.price : "";
+    $("#sOldPrice").value = s && s.oldPrice ? s.oldPrice : "";
+    $("#sAddSearch").value = "";
+    $("#sAddResults").innerHTML = "";
+    $("#setDelete").hidden = !s;
+    showError($("#setError"), "");
+    renderSetItems();
+    $("#setDlg").showModal();
+  }
+  function renderSetItems() {
+    $("#sItems").innerHTML = setItems.map(function (id, i) {
+      var p = findProduct(id);
+      return '<span class="chip">' + esc(p ? p.brand + " — " + p.name : "удалён") + '<button type="button" data-remove="' + i + '" aria-label="Убрать">×</button></span>';
+    }).join("") || '<span class="muted small">Пока пусто — добавьте ароматы через поиск ниже.</span>';
+  }
+  $("#sItems").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-remove]"); if (!b) return;
+    setItems.splice(+b.dataset.remove, 1); renderSetItems();
+  });
+  $("#sAddSearch").addEventListener("input", function () {
+    var q = this.value.trim().toLowerCase();
+    if (q.length < 2) { $("#sAddResults").innerHTML = ""; return; }
+    var found = state.products.filter(function (p) {
+      return setItems.indexOf(p.id) === -1 && (p.brand + " " + p.name).toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 8);
+    $("#sAddResults").innerHTML = found.map(function (p) {
+      return '<button type="button" data-add="' + p.id + '">+ ' + esc(p.brand + " — " + p.name) + "</button>";
+    }).join("") || '<span class="muted small">Не найдено</span>';
+  });
+  $("#sAddResults").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-add]"); if (!b) return;
+    setItems.push(+b.dataset.add);
+    $("#sAddSearch").value = ""; $("#sAddResults").innerHTML = "";
+    renderSetItems();
+  });
+  $("#sCalc").addEventListener("click", function () {
+    var vol = +$("#sVol").value;
+    var sum = setItems.reduce(function (t, id) { var p = findProduct(id); return t + (p ? (vol === 10 ? p.p10 : p.p5) : 0); }, 0);
+    $("#sOldPrice").value = sum;
+    if (!$("#sPrice").value) $("#sPrice").value = Math.round(sum * 0.85 / 100) * 100;
+  });
+  $("#setForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("#setError");
+    if (!$("#sTitle").value.trim()) return showError(err, "Укажите название набора.");
+    if (setItems.length < 2) return showError(err, "Добавьте в набор хотя бы 2 аромата.");
+    if (!num($("#sPrice").value)) return showError(err, "Укажите цену набора.");
+    var s = editingSet;
+    if (!s) {
+      var max = state.sets.reduce(function (m, x) { var n = parseInt(String(x.id).replace(/\D/g, ""), 10) || 0; return Math.max(m, n); }, 0);
+      s = { id: "s" + (max + 1) };
+      state.sets.push(s);
+    }
+    s.title = $("#sTitle").value.trim();
+    s.titleKk = $("#sTitleKk").value.trim();
+    s.desc = $("#sDesc").value.trim();
+    s.descKk = $("#sDescKk").value.trim();
+    s.vol = +$("#sVol").value;
+    s.items = setItems.slice();
+    s.price = num($("#sPrice").value);
+    s.oldPrice = num($("#sOldPrice").value);
+    s.show = $("#sShow").checked;
+    markDirty("catalog");
+    $("#setDlg").close();
+    renderSets();
+    toast("Набор сохранён. Нажмите «Опубликовать на сайте», когда закончите.");
+  });
+  $("#setDelete").addEventListener("click", function () {
+    var s = editingSet; if (!s) return;
+    if (!confirm("Удалить набор «" + s.title + "»? Можно вместо этого просто скрыть его (снять галочку «Показывать на сайте»).")) return;
+    state.sets = state.sets.filter(function (x) { return x !== s; });
+    markDirty("catalog");
+    $("#setDlg").close();
+    renderSets();
+  });
+
+  // закрытие диалогов
+  $$("[data-close]").forEach(function (b) {
+    b.addEventListener("click", function () { b.closest("dialog").close(); });
+  });
+
+  // ---------- настройки ----------
+  function formatPhone(d) {
+    d = String(d || "").replace(/\D/g, "");
+    return d.length === 11 ? "+" + d[0] + " " + d.slice(1, 4) + " " + d.slice(4, 7) + " " + d.slice(7) : d;
+  }
+  var storesDraft = [];
+  function renderSettings() {
+    var c = state.config;
+    $("#cfgWhatsapp").value = formatPhone(c.whatsapp);
+    $("#cfgInstagram").value = c.instagram || "";
+    storesDraft = JSON.parse(JSON.stringify(c.stores || []));
+    renderStoresEdit();
+  }
+  function renderStoresEdit() {
+    $("#storesEdit").innerHTML = storesDraft.map(function (st, i) {
+      var n = st.name || {}, a = st.address || {};
+      return '<div class="store-edit" data-i="' + i + '">' +
+        '<div class="store-edit__head">Магазин ' + (i + 1) + '<button class="btn btn--danger btn--sm" type="button" data-del-store="' + i + '">Удалить</button></div>' +
+        '<div class="grid2"><label>Название<input data-k="name.ru" value="' + esc(n.ru) + '"></label>' +
+        '<label>Название на казахском<input data-k="name.kk" value="' + esc(n.kk) + '"></label></div>' +
+        '<div class="grid2"><label>Адрес<input data-k="address.ru" value="' + esc(a.ru) + '"></label>' +
+        '<label>Адрес на казахском<input data-k="address.kk" value="' + esc(a.kk) + '"></label></div>' +
+        '<label>Ссылка на 2GIS (необязательно)<input data-k="gis" type="url" value="' + esc(st.gis) + '" placeholder="https://2gis.kz/aktobe/…"></label>' +
+        "</div>";
+    }).join("");
+  }
+  $("#storesEdit").addEventListener("input", function (e) {
+    var inp = e.target.closest("[data-k]"); if (!inp) return;
+    var st = storesDraft[+inp.closest("[data-i]").dataset.i], k = inp.dataset.k.split(".");
+    if (k.length === 2) { st[k[0]] = st[k[0]] || {}; st[k[0]][k[1]] = inp.value; } else st[k[0]] = inp.value;
+  });
+  $("#storesEdit").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del-store]"); if (!b) return;
+    storesDraft.splice(+b.dataset.delStore, 1); renderStoresEdit();
+  });
+  $("#addStore").addEventListener("click", function () {
+    storesDraft.push({ name: { ru: "", kk: "" }, address: { ru: "", kk: "" }, gis: "" }); renderStoresEdit();
+  });
+  $("#settingsForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var phone = $("#cfgWhatsapp").value.replace(/\D/g, "");
+    if (phone.length === 11 && phone[0] === "8") phone = "7" + phone.slice(1);
+    if (phone.length !== 11) { toast("Номер WhatsApp должен быть из 11 цифр, например +7 775 517 8434.", true); return; }
+    state.config.whatsapp = phone;
+    state.config.instagram = $("#cfgInstagram").value.trim().replace(/\?.*$/, "");
+    state.config.stores = storesDraft.filter(function (st) { return (st.name && (st.name.ru || st.name.kk)) || (st.address && st.address.ru); })
+      .map(function (st) { return { name: st.name || {}, address: st.address || {}, gis: (st.gis || "").trim() }; });
+    markDirty("config");
+    renderSettings();
+    toast("Настройки сохранены. Нажмите «Опубликовать на сайте».");
+  });
+
+  $("#passForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var err = $("#passError"), login = $("#newLogin").value.trim(), pass = $("#newPass").value;
+    showError(err, "");
+    if (login.length < 3) return showError(err, "Логин — не короче 3 символов.");
+    if (pass.length < 8) return showError(err, "Пароль — не короче 8 символов.");
+    if (pass !== $("#newPass2").value) return showError(err, "Пароли не совпадают.");
+    var btn = e.submitter || $("#passForm button[type=submit]");
+    btn.disabled = true;
+    try {
+      var sealed = await sealToken(state.token, login, pass);
+      var cur = await getFile(FILES.auth);
+      state.authSha = await putFile(FILES.auth, textToB64(JSON.stringify(sealed, null, 2) + "\n"), "Админка: смена логина и пароля", cur && cur.sha);
+      state.auth = sealed;
+      $("#passForm").reset();
+      toast("Логин и пароль изменены.");
+    } catch (x) {
+      showError(err, friendly(x));
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  if (!window.crypto || !crypto.subtle) {
+    $("#loadingText").textContent = "Этот браузер слишком старый для админки. Откройте её в свежем Chrome или Safari.";
+    return;
+  }
+  start();
+})();

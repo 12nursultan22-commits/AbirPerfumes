@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Abir Perfumes — админка</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Загрузка -->
+<section class="screen center" id="screenLoading">
+  <img class="logo" src="../assets/img/logo-wordmark.png" alt="abir perfumes">
+  <p class="muted" id="loadingText">Загрузка…</p>
+</section>
+
+<!-- Вход -->
+<section class="screen center" id="screenLogin" hidden>
+  <form class="card auth" id="loginForm" autocomplete="on">
+    <img class="logo" src="../assets/img/logo-wordmark.png" alt="abir perfumes">
+    <h1>Вход в админку</h1>
+    <label>Логин<input id="loginName" name="username" autocomplete="username" required></label>
+    <label>Пароль<input id="loginPass" name="password" type="password" autocomplete="current-password" required></label>
+    <p class="error" id="loginError" hidden></p>
+    <button class="btn btn--dark btn--block" type="submit" id="loginBtn">Войти</button>
+    <button class="link" type="button" id="toSetup">Забыли пароль? Настроить доступ заново</button>
+  </form>
+</section>
+
+<!-- Первая настройка / сброс доступа -->
+<section class="screen" id="screenSetup" hidden>
+  <form class="card auth auth--wide" id="setupForm" autocomplete="off">
+    <img class="logo" src="../assets/img/logo-wordmark.png" alt="abir perfumes">
+    <h1>Настройка админки</h1>
+    <p class="muted">Это делается один раз. Админка сохраняет изменения прямо в ваш репозиторий на GitHub, поэтому ей нужен ключ доступа (токен). Логин и пароль, которые вы придумаете ниже, защищают этот ключ.</p>
+    <ol class="steps">
+      <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">страницу создания токена на GitHub</a> (войдите в свой аккаунт GitHub).</li>
+      <li><b>Token name</b> — например «Abir админка». <b>Expiration</b> — выберите самый долгий срок.</li>
+      <li><b>Repository access</b> → <b>Only select repositories</b> → выберите <b>AbirPerfumes</b>.</li>
+      <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> → <b>Read and write</b>.</li>
+      <li>Нажмите <b>Generate token</b>, скопируйте токен (начинается с <code>github_pat_</code>) и вставьте ниже.</li>
+    </ol>
+    <label>Токен GitHub<input id="setupToken" required placeholder="github_pat_…" autocomplete="off" spellcheck="false"></label>
+    <label>Придумайте логин<input id="setupLogin" required minlength="3" autocomplete="username"></label>
+    <label>Придумайте пароль (не меньше 8 символов)<input id="setupPass" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label>Повторите пароль<input id="setupPass2" type="password" required minlength="8" autocomplete="new-password"></label>
+    <p class="error" id="setupError" hidden></p>
+    <button class="btn btn--dark btn--block" type="submit" id="setupBtn">Сохранить и войти</button>
+    <button class="link" type="button" id="toLogin" hidden>← Вернуться ко входу</button>
+  </form>
+</section>
+
+<!-- Админка -->
+<section class="screen main" id="screenMain" hidden>
+  <header class="top">
+    <div class="top__inner">
+      <img class="top__logo" src="../assets/img/logo-wordmark.png" alt="abir perfumes">
+      <span class="top__title">Админка</span>
+      <a class="btn btn--ghost btn--sm" href="../" target="_blank" rel="noopener">Открыть сайт</a>
+      <button class="btn btn--ghost btn--sm" id="logoutBtn" type="button">Выйти</button>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-tab="products" class="is-active">Ароматы <span id="countProducts"></span></button>
+      <button type="button" data-tab="sets">Наборы <span id="countSets"></span></button>
+      <button type="button" data-tab="settings">Настройки</button>
+    </nav>
+  </header>
+
+  <!-- Ароматы -->
+  <div class="tab" id="tabProducts">
+    <div class="toolbar">
+      <input type="search" id="pSearch" placeholder="Поиск: бренд или название" autocomplete="off">
+      <select id="pGender" aria-label="Тип">
+        <option value="">Все типы</option>
+        <option value="m">Мужские</option>
+        <option value="w">Женские</option>
+        <option value="u">Унисекс</option>
+      </select>
+      <select id="pFilter" aria-label="Фильтр">
+        <option value="">Все</option>
+        <option value="hit">Хиты</option>
+        <option value="new">Новинки</option>
+        <option value="out">Нет в наличии</option>
+        <option value="photo">С фото</option>
+        <option value="nophoto">Без фото</option>
+      </select>
+      <button class="btn btn--dark" type="button" id="addProduct">+ Добавить аромат</button>
+    </div>
+    <p class="muted small" id="pInfo"></p>
+    <div class="list" id="pList"></div>
+  </div>
+
+  <!-- Наборы -->
+  <div class="tab" id="tabSets" hidden>
+    <div class="toolbar">
+      <p class="muted small grow">Включённые наборы показываются на сайте в блоке «Сет-наборы».</p>
+      <button class="btn btn--dark" type="button" id="addSet">+ Добавить набор</button>
+    </div>
+    <div class="list" id="sList"></div>
+  </div>
+
+  <!-- Настройки -->
+  <div class="tab" id="tabSettings" hidden>
+    <form class="card form" id="settingsForm">
+      <h2>Контакты</h2>
+      <label>Номер WhatsApp<input id="cfgWhatsapp" inputmode="tel" placeholder="+7 775 517 8434" required></label>
+      <label>Ссылка на Instagram<input id="cfgInstagram" type="url" placeholder="https://www.instagram.com/…"></label>
+      <h2>Магазины</h2>
+      <div id="storesEdit"></div>
+      <button class="btn btn--ghost btn--sm" type="button" id="addStore">+ Добавить магазин</button>
+      <button class="btn btn--dark" type="submit">Сохранить настройки</button>
+    </form>
+
+    <form class="card form" id="passForm" autocomplete="off">
+      <h2>Логин и пароль</h2>
+      <p class="muted small">Новые логин и пароль начнут работать сразу.</p>
+      <label>Новый логин<input id="newLogin" required minlength="3" autocomplete="username"></label>
+      <label>Новый пароль (не меньше 8 символов)<input id="newPass" type="password" required minlength="8" autocomplete="new-password"></label>
+      <label>Повторите пароль<input id="newPass2" type="password" required minlength="8" autocomplete="new-password"></label>
+      <p class="error" id="passError" hidden></p>
+      <button class="btn btn--dark" type="submit">Сменить логин и пароль</button>
+    </form>
+  </div>
+
+  <!-- Панель публикации -->
+  <div class="publish" id="publishBar" hidden>
+    <span id="dirtyText">Есть неопубликованные изменения</span>
+    <button class="btn btn--wa" type="button" id="publishBtn">Опубликовать на сайте</button>
+  </div>
+</section>
+
+<!-- Редактор аромата -->
+<dialog class="dlg" id="productDlg">
+  <form class="dlg__form" id="productForm" method="dialog">
+    <header class="dlg__head">
+      <h2 id="productDlgTitle">Аромат</h2>
+      <button class="icon" type="button" data-close aria-label="Закрыть">✕</button>
+    </header>
+    <div class="dlg__body">
+      <div class="photo">
+        <div class="photo__preview" id="fPhotoPreview"></div>
+        <div class="photo__actions">
+          <label class="btn btn--ghost btn--sm">Загрузить фото<input type="file" id="fPhoto" accept="image/*" hidden></label>
+          <button class="btn btn--ghost btn--sm" type="button" id="fPhotoRemove">Убрать фото</button>
+          <p class="muted small">Лучше фото флакона на белом или светлом фоне.</p>
+        </div>
+      </div>
+      <div class="grid2">
+        <label>Бренд<input id="fBrand" required></label>
+        <label>Название<input id="fName" required></label>
+      </div>
+      <label>Тип
+        <select id="fGender">
+          <option value="m">Мужской</option>
+          <option value="w">Женский</option>
+          <option value="u">Унисекс</option>
+        </select>
+      </label>
+      <label>Ноты (через запятую)<input id="fNotes" placeholder="бергамот, амбра, ваниль"></label>
+      <label>Ноты на казахском (необязательно)<input id="fNotesKk" placeholder="если пусто — переведём сами"></label>
+      <fieldset>
+        <legend>Распив</legend>
+        <div class="grid2">
+          <label>Цена за 5 мл, ₸<input id="fP5" type="number" min="0" step="50" inputmode="numeric" required></label>
+          <label>Цена за 10 мл, ₸<input id="fP10" type="number" min="0" step="50" inputmode="numeric" required></label>
+        </div>
+        <label class="check"><input type="checkbox" id="fInStock"> Распив в наличии</label>
+      </fieldset>
+      <fieldset>
+        <legend>Полный флакон (предзаказ)</legend>
+        <div class="grid2">
+          <label>Объём, мл<input id="fFullMl" type="number" min="1" inputmode="numeric"></label>
+          <label>Цена, ₸ (0 — «по запросу»)<input id="fFullPrice" type="number" min="0" step="100" inputmode="numeric"></label>
+        </div>
+      </fieldset>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="fHit"> Хит продаж</label>
+        <label class="check"><input type="checkbox" id="fNew"> Новинка</label>
+      </div>
+      <p class="error" id="productError" hidden></p>
+    </div>
+    <footer class="dlg__foot">
+      <button class="btn btn--danger btn--sm" type="button" id="productDelete">Удалить</button>
+      <span class="grow"></span>
+      <button class="btn btn--ghost" type="button" data-close>Отмена</button>
+      <button class="btn btn--dark" type="submit">Готово</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Редактор набора -->
+<dialog class="dlg" id="setDlg">
+  <form class="dlg__form" id="setForm" method="dialog">
+    <header class="dlg__head">
+      <h2 id="setDlgTitle">Набор</h2>
+      <button class="icon" type="button" data-close aria-label="Закрыть">✕</button>
+    </header>
+    <div class="dlg__body">
+      <label class="check"><input type="checkbox" id="sShow"> Показывать на сайте</label>
+      <div class="grid2">
+        <label>Название<input id="sTitle" required></label>
+        <label>Название на казахском<input id="sTitleKk"></label>
+      </div>
+      <div class="grid2">
+        <label>Описание<input id="sDesc"></label>
+        <label>Описание на казахском<input id="sDescKk"></label>
+      </div>
+      <fieldset>
+        <legend>Состав</legend>
+        <label>Объём каждого аромата
+          <select id="sVol"><option value="5">5 мл</option><option value="10">10 мл</option></select>
+        </label>
+        <div class="chips" id="sItems"></div>
+        <input type="search" id="sAddSearch" placeholder="Добавить аромат: начните вводить название" autocomplete="off">
+        <div class="results" id="sAddResults"></div>
+      </fieldset>
+      <div class="grid2">
+        <label>Цена набора, ₸<input id="sPrice" type="number" min="0" step="100" inputmode="numeric" required></label>
+        <label>Цена без скидки, ₸<input id="sOldPrice" type="number" min="0" step="100" inputmode="numeric"></label>
+      </div>
+      <button class="link" type="button" id="sCalc">Посчитать цену без скидки по составу</button>
+      <p class="error" id="setError" hidden></p>
+    </div>
+    <footer class="dlg__foot">
+      <button class="btn btn--danger btn--sm" type="button" id="setDelete">Удалить</button>
+      <span class="grow"></span>
+      <button class="btn btn--ghost" type="button" data-close>Отмена</button>
+      <button class="btn btn--dark" type="submit">Готово</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
