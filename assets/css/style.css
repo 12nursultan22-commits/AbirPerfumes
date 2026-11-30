@@ -516,3 +516,7 @@ select { padding: .45em .7em; font-size: .9rem; }
   .full__info span { font-size: .62rem; }
   .full__info b { font-size: .88rem; }
 }
+
+/* Подстраховка: заставка исчезает сама, даже если скрипт не запустился */
+.intro { animation: introAuto .8s ease 3.4s forwards; }
+@keyframes introAuto { to { opacity: 0; visibility: hidden; pointer-events: none; } }
