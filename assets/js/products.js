@@ -22,7 +22,7 @@ window.PRODUCTS = [
   {"id":21,"brand":"Jean Paul Gaultier","name":"Le Beau Paradise Garden","gender":"m","notes":"кокос, бергамот, тонка","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":75000},
   {"id":30,"brand":"Valentino","name":"Uomo Born in Roma intense","gender":"m","notes":"ветивер, шалфей, ваниль","tier":2,"p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":80000},
   {"id":40,"brand":"Creed","name":"Silver Mountain Water","gender":"u","notes":"мандарин, чай, мускус","tier":3,"p5":13000,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":180000},
-  {"id":41,"brand":"Parfums de Marly","name":"Layton","gender":"m","notes":"яблоко, лаванда, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
+  {"id":41,"brand":"Parfums de Marly","name":"Layton","gender":"m","notes":"яблоко, лаванда, ваниль","tier":3,"p5":10500,"p10":20500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":145000},
   {"id":42,"brand":"Parfums de Marly","name":"Herod","gender":"m","notes":"табак, корица, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":43,"brand":"Parfums de Marly","name":"Pegasus","gender":"m","notes":"миндаль, гелиотроп, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":44,"brand":"Tom Ford","name":"Ombre Leather","gender":"m","notes":"кожа, кардамон, жасмин","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
