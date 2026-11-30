@@ -13,7 +13,7 @@ window.PRODUCTS = [
   {"id":8,"brand":"Yves Saint Laurent","name":"Y EDP","gender":"m","notes":"яблоко, шалфей, амбровое дерево","tier":2,"p5":7000,"p10":13500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":70000},
   {"id":10,"brand":"Yves Saint Laurent","name":"MYSLF EDP","gender":"m","notes":"флердоранж, бергамот, пачули","tier":2,"p5":7000,"p10":13500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":70000},
   {"id":13,"brand":"Giorgio Armani","name":"Code Parfum","gender":"m","notes":"ирис, бергамот, тонка","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":75,"fullPrice":80000},
-  {"id":14,"brand":"Giorgio Armani","name":"Stronger With You Intensely","gender":"m","notes":"ваниль, тоффи, корица","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
+  {"id":14,"brand":"Giorgio Armani","name":"Stronger With You Intensely","gender":"m","notes":"ваниль, тоффи, корица","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":15,"brand":"Paco Rabanne","name":"1 Million","gender":"m","notes":"грейпфрут, корица, кожа","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":16,"brand":"Paco Rabanne","name":"Invictus","gender":"m","notes":"грейпфрут, морские ноты, гваяк","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":17,"brand":"Paco Rabanne","name":"Phantom","gender":"m","notes":"лимон, лаванда, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
