@@ -739,3 +739,6 @@ select { padding: .45em .7em; font-size: .9rem; }
   .pack__photo { width: 100%; height: auto; aspect-ratio: 4 / 3; }
   .pack__thumbs { justify-content: flex-start; }
 }
+
+/* Оплата и упаковка — после каталога */
+.extras { padding: 10px 0 60px; }
