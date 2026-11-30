@@ -112,8 +112,10 @@
         "</div>";
     }).join("");
     $("#footerStores").innerHTML = stores.map(function (st) {
-      return '<a class="flink" href="' + esc(st.gis || "#") + '" target="_blank" rel="noopener">' + ICON.pin +
-        "<span>" + esc(tr(st.name)) + "<small>" + esc(tr(st.address)) + "</small></span></a>";
+      var inner = ICON.pin + "<span>" + esc(tr(st.name)) + "<small>" + esc(tr(st.address)) + "</small></span>";
+      return st.gis
+        ? '<a class="flink" href="' + esc(st.gis) + '" target="_blank" rel="noopener">' + inner + "</a>"
+        : '<div class="flink">' + inner + "</div>";
     }).join("");
   }
 
