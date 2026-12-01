@@ -43,7 +43,6 @@ window.PRODUCTS = [
   {"id":69,"brand":"Yves Saint Laurent","name":"Libre EDP","gender":"w","notes":"лаванда, флердоранж, ваниль","tier":2,"p5":7000,"p10":13500,"inStock":true,"hit":true,"isNew":false,"fullMl":90,"fullPrice":70000},
   {"id":70,"brand":"Yves Saint Laurent","name":"Black Opium","gender":"w","notes":"кофе, ваниль, белые цветы","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":76,"brand":"Giorgio Armani","name":"My Way","gender":"w","notes":"флердоранж, тубероза, ваниль","tier":2,"p5":7000,"p10":13500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":70000},
-  {"id":79,"brand":"Paco Rabanne","name":"Fame","gender":"w","notes":"манго, жасмин, ладан","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":65000},
   {"id":80,"brand":"Carolina Herrera","name":"Good Girl","gender":"w","notes":"миндаль, тубероза, какао","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":81,"brand":"Carolina Herrera","name":"Very Good Girl","gender":"w","notes":"красная смородина, роза, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":82,"brand":"Carolina Herrera","name":"212 VIP Rosé","gender":"w","notes":"шампанское, персик, мускус","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
