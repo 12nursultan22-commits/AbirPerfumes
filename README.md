@@ -1,6 +1,11 @@
 # Abir Perfumes — сайт магазина
 
-Статический сайт (HTML + CSS + JS), без сервера и базы данных. Открывается файлом `index.html`
+Статический сайт (HTML + CSS + JS), без сервера и базы данных.
+
+**Адрес сайта: https://abirperfumes.pages.dev** (Cloudflare Pages), админка: https://abirperfumes.pages.dev/admin/.
+Запасной адрес: https://12nursultan22-commits.github.io/AbirPerfumes/.
+После каждого сохранения GitHub Actions (`.github/workflows/cloudflare-deploy.yml`) вызывает Deploy hook Cloudflare
+(ссылка хранится в секрете репозитория `CF_DEPLOY_HOOK`), и сайт обновляется за 1–2 минуты. Открывается файлом `index.html`
 или размещается бесплатно на GitHub Pages / Netlify / Vercel.
 
 ## Что настроить
