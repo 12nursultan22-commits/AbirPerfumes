@@ -86,7 +86,7 @@ window.PRODUCTS = [
   {"id":197,"brand":"Byredo","name":"Rose of No Man's Land","gender":"u","notes":"роза, перец, малина","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":198,"brand":"Le Labo","name":"Rose 31","gender":"u","notes":"роза, кедр, ветивер","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":199,"brand":"Xerjoff","name":"Torino21","gender":"u","notes":"лимон, мята, мускус","tier":3,"p5":9000,"p10":17500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":120000},
-  {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000}
+  {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
