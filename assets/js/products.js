@@ -71,7 +71,6 @@ window.PRODUCTS = [
   {"id":168,"brand":"Louis Vuitton","name":"Imagination","gender":"u","notes":"бергамот, имбирь, чай","tier":3,"p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":240000},
   {"id":169,"brand":"Louis Vuitton","name":"Ombre Nomade","gender":"u","notes":"уд, малина, ладан","tier":3,"p5":22000,"p10":43500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":280000},
   {"id":170,"brand":"Louis Vuitton","name":"Pacific Chill","gender":"u","notes":"мята, абрикос, морковь","tier":3,"p5":19500,"p10":38500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":24000},
-  {"id":172,"brand":"Kayali","name":"Yum Pistachio Gelato 33","gender":"u","notes":"фисташка, ваниль, карамель","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":65000},
   {"id":174,"brand":"Lattafa","name":"Khamrah","gender":"a","notes":"финики, корица, пралине","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":175,"brand":"Lattafa","name":"Ana Abiyedh","gender":"a","notes":"мускус, жасмин, кедр","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":176,"brand":"Lattafa","name":"Oud Mood","gender":"a","notes":"уд, роза, шафран","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
