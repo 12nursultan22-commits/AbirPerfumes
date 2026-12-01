@@ -80,7 +80,7 @@ window.PRODUCTS = [
   {"id":208,"brand":"Marc-Antoine Barrois","name":"Aldebaran","gender":"u","notes":"Тубероза, Паприка, Бобы тонка","p5":13000,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":130000},
   {"id":209,"brand":"Marc antoine barrois","name":"Tilia","gender":"u","p5":13000,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000},
   {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000,"photo":"assets/img/products/200-mx4mxolk.jpg"},
-  {"id":207,"brand":"Lattafa","name":"Black Fachar","gender":"a","notes":"Яблоко, Лаванда, Ветивер","p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":22000}
+  {"id":207,"brand":"Lattafa","name":"Black Fachar","gender":"a","notes":"Яблоко, Лаванда, Ветивер","p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":22000,"photo":"assets/img/products/207-mx4mzxfo.jpg"}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
