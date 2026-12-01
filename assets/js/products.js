@@ -68,7 +68,7 @@ window.PRODUCTS = [
   {"id":164,"brand":"Amouage","name":"Guidance","gender":"a","notes":"груша, лесной орех, ладан","tier":3,"p5":15500,"p10":30500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":190000},
   {"id":166,"brand":"Orto Parisi","name":"Megamare","gender":"u","notes":"морские ноты, амбра","tier":3,"p5":14500,"p10":28500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":95000},
   {"id":167,"brand":"Parfums de Marly","name":"Valaya","gender":"w","notes":"альдегиды, белый мускус, ваниль","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":true,"isNew":true,"fullMl":75,"fullPrice":140000},
-  {"id":168,"brand":"Louis Vuitton","name":"Imagination","gender":"u","notes":"бергамот, имбирь, чай","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
+  {"id":168,"brand":"Louis Vuitton","name":"Imagination","gender":"u","notes":"бергамот, имбирь, чай","tier":3,"p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":240000},
   {"id":169,"brand":"Louis Vuitton","name":"Ombre Nomade","gender":"u","notes":"уд, малина, ладан","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":170,"brand":"Louis Vuitton","name":"Pacific Chill","gender":"u","notes":"мята, абрикос, морковь","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":160000},
   {"id":171,"brand":"Kayali","name":"Vanilla 28","gender":"u","notes":"ваниль, орхидея, амбра","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
