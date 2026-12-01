@@ -273,6 +273,7 @@
     var list = PRODUCTS.filter(function (p) {
       if (state.gender === "hit") { if (!p.hit) return false; }
       else if (state.gender === "new") { if (!p.isNew) return false; }
+      else if (state.gender === "arab") { if (!p.arab) return false; }
       else if (state.gender !== "all" && p.gender !== state.gender) return false;
       if (state.brand && p.brand !== state.brand) return false;
       if (q) {
