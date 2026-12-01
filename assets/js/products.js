@@ -42,7 +42,6 @@ window.PRODUCTS = [
   {"id":66,"brand":"Dior","name":"Miss Dior Blooming Bouquet EDT","gender":"w","notes":"пион, роза, мускус","tier":2,"p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":95000},
   {"id":69,"brand":"Yves Saint Laurent","name":"Libre EDP","gender":"w","notes":"лаванда, флердоранж, ваниль","tier":2,"p5":7000,"p10":13500,"inStock":true,"hit":true,"isNew":false,"fullMl":90,"fullPrice":70000},
   {"id":70,"brand":"Yves Saint Laurent","name":"Black Opium","gender":"w","notes":"кофе, ваниль, белые цветы","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
-  {"id":71,"brand":"Yves Saint Laurent","name":"Mon Paris","gender":"w","notes":"клубника, пачули, пион","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":72,"brand":"Lancôme","name":"La Vie Est Belle","gender":"w","notes":"ирис, пралине, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":73,"brand":"Lancôme","name":"Idôle","gender":"w","notes":"роза, жасмин, белый мускус","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":74,"brand":"Lancôme","name":"Trésor","gender":"w","notes":"роза, абрикос, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
