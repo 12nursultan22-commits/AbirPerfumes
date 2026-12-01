@@ -52,7 +52,6 @@ window.PRODUCTS = [
   {"id":111,"brand":"Parfums de Marly","name":"Delina","gender":"w","notes":"роза, личи, ревень","tier":3,"p5":13500,"p10":26500,"inStock":true,"hit":true,"isNew":false,"fullMl":75,"fullPrice":140000},
   {"id":113,"brand":"Tom Ford","name":"Lost Cherry","gender":"u","notes":"вишня, горький миндаль, тонка","tier":3,"p5":17000,"p10":33500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
   {"id":116,"brand":"Lattafa","name":"Yara","gender":"w","notes":"орхидея, тропические фрукты, ваниль","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
-  {"id":119,"brand":"Rasasi","name":"Hawas for Her","gender":"w","notes":"фрукты, роза, мускус","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":120,"brand":"Ajmal","name":"Amber Wood Noir","gender":"w","notes":"амбра, роза, мускус","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":188,"brand":"Lancôme","name":"La Nuit Trésor","gender":"w","notes":"роза, пралине, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":189,"brand":"Dior","name":"Hypnotic Poison","gender":"w","notes":"миндаль, жасмин, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
