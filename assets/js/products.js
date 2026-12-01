@@ -44,7 +44,6 @@ window.PRODUCTS = [
   {"id":70,"brand":"Yves Saint Laurent","name":"Black Opium","gender":"w","notes":"кофе, ваниль, белые цветы","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":76,"brand":"Giorgio Armani","name":"My Way","gender":"w","notes":"флердоранж, тубероза, ваниль","tier":2,"p5":7000,"p10":13500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":70000},
   {"id":84,"brand":"Gucci","name":"Flora Gorgeous Gardenia","gender":"w","notes":"груша, гардения, жасмин","tier":2,"p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":75000},
-  {"id":85,"brand":"Gucci","name":"Guilty Pour Femme","gender":"w","notes":"мандарин, сирень, пачули","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":86,"brand":"Versace","name":"Bright Crystal","gender":"w","notes":"юдзу, пион, магнолия","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":87,"brand":"Versace","name":"Crystal Noir","gender":"w","notes":"кокос, гардения, амбра","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":88,"brand":"Versace","name":"Eros Pour Femme","gender":"w","notes":"лимон, гранат, пион","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
