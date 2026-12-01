@@ -41,7 +41,6 @@ window.PRODUCTS = [
   {"id":187,"brand":"Armaf","name":"Club de Nuit Sillage","gender":"a","notes":"бергамот, имбирь, мускус","tier":1,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":105,"fullPrice":45000},
   {"id":66,"brand":"Dior","name":"Miss Dior Blooming Bouquet EDT","gender":"w","notes":"пион, роза, мускус","tier":2,"p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":95000},
   {"id":69,"brand":"Yves Saint Laurent","name":"Libre EDP","gender":"w","notes":"лаванда, флердоранж, ваниль","tier":2,"p5":7000,"p10":13500,"inStock":true,"hit":true,"isNew":false,"fullMl":90,"fullPrice":70000},
-  {"id":70,"brand":"Yves Saint Laurent","name":"Black Opium","gender":"w","notes":"кофе, ваниль, белые цветы","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":76,"brand":"Giorgio Armani","name":"My Way","gender":"w","notes":"флердоранж, тубероза, ваниль","tier":2,"p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":70000},
   {"id":84,"brand":"Gucci","name":"Flora Gorgeous Gardenia","gender":"w","notes":"груша, гардения, жасмин","tier":2,"p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":75000},
   {"id":86,"brand":"Versace","name":"Bright Crystal EDT","gender":"w","notes":"юдзу, пион, магнолия","tier":2,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":50000},
