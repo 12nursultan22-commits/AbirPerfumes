@@ -47,7 +47,6 @@ window.PRODUCTS = [
   {"id":86,"brand":"Versace","name":"Bright Crystal EDT","gender":"w","notes":"юдзу, пион, магнолия","tier":2,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":50000},
   {"id":93,"brand":"Prada","name":"Paradoxe","gender":"w","notes":"нероли, амбра, бурбонская ваниль","tier":2,"p5":8500,"p10":16500,"inStock":true,"hit":false,"isNew":true,"fullMl":90,"fullPrice":70000},
   {"id":96,"brand":"Chloé","name":"Chloé EDP","gender":"w","notes":"пион, роза, личи","tier":2,"p5":9500,"p10":18500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":65000},
-  {"id":102,"brand":"Jean Paul Gaultier","name":"Scandal","gender":"w","notes":"мёд, гардения, пачули","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":103,"brand":"Jean Paul Gaultier","name":"La Belle","gender":"w","notes":"груша, ваниль, бергамот","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":104,"brand":"Mugler","name":"Alien","gender":"w","notes":"жасмин, амбра, кашмеран","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":105,"brand":"Mugler","name":"Angel","gender":"w","notes":"пралине, пачули, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
@@ -149,6 +148,6 @@ window.SETS = [
   {"id":"s2","title":"Женский топ-3","desc":"Три бестселлера, которые любят все","vol":5,"items":[69],"price":6400,"oldPrice":7500,"show":false},
   {"id":"s3","title":"Нишевый","desc":"Знаменитая ниша в мини-формате","vol":5,"items":[121,125,137],"price":10200,"oldPrice":12000,"show":false},
   {"id":"s4","title":"Восточная сказка","desc":"Уд, специи и сладкая амбра","vol":5,"items":[174,46,180],"price":6000,"oldPrice":7000,"show":false},
-  {"id":"s5","title":"Для пары","desc":"Два аромата, которые звучат вместе","vol":5,"items":[19,102],"price":4500,"oldPrice":5000,"show":false},
+  {"id":"s5","title":"Для пары","desc":"Два аромата, которые звучат вместе","vol":5,"items":[19],"price":4500,"oldPrice":5000,"show":false},
   {"id":"s6","title":"Знакомство с Abir","desc":"5 ароматов по 5 мл — лучший подарок","vol":5,"items":[1,111,121,113,174],"price":12800,"oldPrice":16000,"show":false}
 ];
