@@ -70,7 +70,7 @@ window.PRODUCTS = [
   {"id":167,"brand":"Parfums de Marly","name":"Valaya","gender":"w","notes":"альдегиды, белый мускус, ваниль","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":true,"isNew":true,"fullMl":75,"fullPrice":140000},
   {"id":168,"brand":"Louis Vuitton","name":"Imagination","gender":"u","notes":"бергамот, имбирь, чай","tier":3,"p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":240000},
   {"id":169,"brand":"Louis Vuitton","name":"Ombre Nomade","gender":"u","notes":"уд, малина, ладан","tier":3,"p5":22000,"p10":43500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":280000},
-  {"id":170,"brand":"Louis Vuitton","name":"Pacific Chill","gender":"u","notes":"мята, абрикос, морковь","tier":3,"p5":19500,"p10":38500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":160000},
+  {"id":170,"brand":"Louis Vuitton","name":"Pacific Chill","gender":"u","notes":"мята, абрикос, морковь","tier":3,"p5":19500,"p10":38500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":24000},
   {"id":171,"brand":"Kayali","name":"Vanilla 28","gender":"u","notes":"ваниль, орхидея, амбра","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":172,"brand":"Kayali","name":"Yum Pistachio Gelato 33","gender":"u","notes":"фисташка, ваниль, карамель","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":65000},
   {"id":173,"brand":"Ormonde Jayne","name":"Ormonde Woman","gender":"u","notes":"кардамон, чёрная сосна, ветивер","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
