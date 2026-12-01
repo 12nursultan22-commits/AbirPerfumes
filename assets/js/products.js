@@ -54,7 +54,6 @@ window.PRODUCTS = [
   {"id":116,"brand":"Lattafa","name":"Yara","gender":"w","notes":"орхидея, тропические фрукты, ваниль","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":121,"brand":"Maison Francis Kurkdjian","name":"Baccarat Rouge 540 EDP","gender":"u","notes":"шафран, жасмин, амбровое дерево","tier":3,"p5":13000,"p10":25500,"inStock":true,"hit":true,"isNew":false,"fullMl":70,"fullPrice":150000},
   {"id":126,"brand":"Tom Ford","name":"Fucking Fabulous","gender":"u","notes":"лаванда, кожа, тонка","tier":3,"p5":17000,"p10":33500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
-  {"id":127,"brand":"Tom Ford","name":"Soleil Blanc","gender":"u","notes":"кокос, иланг-иланг, амбра","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":128,"brand":"Tom Ford","name":"Bitter Peach","gender":"u","notes":"персик, ром, пачули","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":129,"brand":"Tom Ford","name":"Neroli Portofino","gender":"u","notes":"нероли, бергамот, амбра","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":130,"brand":"Tom Ford","name":"Rose Prick","gender":"u","notes":"роза, перец, пачули","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
