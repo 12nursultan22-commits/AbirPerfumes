@@ -1,0 +1,20 @@
+# Обновляет сайт на Cloudflare Pages (abirperfumes.pages.dev) после каждого сохранения,
+# в том числе после публикации из админки. Ссылка Deploy hook хранится в секрете CF_DEPLOY_HOOK.
+name: Обновить Cloudflare
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Запустить сборку на Cloudflare
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Секрет CF_DEPLOY_HOOK ещё не добавлен — пропускаю."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Cloudflare: сборка запущена."
