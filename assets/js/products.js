@@ -42,7 +42,6 @@ window.PRODUCTS = [
   {"id":66,"brand":"Dior","name":"Miss Dior Blooming Bouquet EDT","gender":"w","notes":"пион, роза, мускус","tier":2,"p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":95000},
   {"id":69,"brand":"Yves Saint Laurent","name":"Libre EDP","gender":"w","notes":"лаванда, флердоранж, ваниль","tier":2,"p5":7000,"p10":13500,"inStock":true,"hit":true,"isNew":false,"fullMl":90,"fullPrice":70000},
   {"id":70,"brand":"Yves Saint Laurent","name":"Black Opium","gender":"w","notes":"кофе, ваниль, белые цветы","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
-  {"id":72,"brand":"Lancôme","name":"La Vie Est Belle","gender":"w","notes":"ирис, пралине, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":73,"brand":"Lancôme","name":"Idôle","gender":"w","notes":"роза, жасмин, белый мускус","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":74,"brand":"Lancôme","name":"Trésor","gender":"w","notes":"роза, абрикос, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":75,"brand":"Giorgio Armani","name":"Si","gender":"w","notes":"чёрная смородина, роза, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
@@ -171,7 +170,7 @@ window.PRODUCTS = [
  * show: true — набор показывается на сайте, false — скрыт. titleKk / descKk — название и описание на казахском. */
 window.SETS = [
   {"id":"s1","title":"Мужской топ-3","desc":"Самые популярные мужские ароматы для знакомства","vol":5,"items":[1,5,38],"price":7600,"oldPrice":9000,"show":true},
-  {"id":"s2","title":"Женский топ-3","desc":"Три бестселлера, которые любят все","vol":5,"items":[69,72],"price":6400,"oldPrice":7500,"show":false},
+  {"id":"s2","title":"Женский топ-3","desc":"Три бестселлера, которые любят все","vol":5,"items":[69],"price":6400,"oldPrice":7500,"show":false},
   {"id":"s3","title":"Нишевый","desc":"Знаменитая ниша в мини-формате","vol":5,"items":[121,125,137],"price":10200,"oldPrice":12000,"show":false},
   {"id":"s4","title":"Восточная сказка","desc":"Уд, специи и сладкая амбра","vol":5,"items":[174,46,180],"price":6000,"oldPrice":7000,"show":false},
   {"id":"s5","title":"Для пары","desc":"Два аромата, которые звучат вместе","vol":5,"items":[19,102],"price":4500,"oldPrice":5000,"show":false},
