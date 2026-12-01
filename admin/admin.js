@@ -66,7 +66,10 @@
   function showScreen(id) {
     ["screenLoading", "screenLogin", "screenSetup", "screenMain"].forEach(function (s) { $("#" + s).hidden = s !== id; });
   }
-  function showError(el, text) { el.textContent = text; el.hidden = !text; }
+  function showError(el, text) {
+    el.textContent = text; el.hidden = !text;
+    if (text && el.scrollIntoView) el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
 
   // ---------- шифрование ключа доступа ----------
   function deriveKey(login, password, salt, iterations) {
@@ -600,7 +603,7 @@
     Object.keys(data).forEach(function (k) { p[k] = data[k]; });
     if (!p.notesKk) delete p.notesKk;
     delete p.arab;
-    var wantPos = num($("#fPos").value);
+    var wantPos = Math.min(num($("#fPos").value), state.products.length);
     if (wantPos && wantPos !== indexOfId(p.id) + 1) moveTo(p.id, wantPos);
     if (editPhoto === "") { delete p.photo; delete state.photos[p.id]; }
     else if (editPhoto) { state.photos[p.id] = editPhoto; }

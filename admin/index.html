@@ -121,7 +121,7 @@
 
   <!-- Упаковка -->
   <div class="tab" id="tabPackaging" hidden>
-    <form class="card form" id="packForm">
+    <form class="card form" id="packForm" novalidate>
       <h2>Блок «Упаковка в наличии»</h2>
       <p class="muted small">Этот блок на сайте стоит рядом со «Способами оплаты». Можно поменять текст, указать цену и загрузить фото вариантов упаковки.</p>
       <label class="check"><input type="checkbox" id="pkShow"> Показывать блок на сайте</label>
@@ -131,7 +131,7 @@
       </div>
       <label>Текст<textarea id="pkText" rows="3"></textarea></label>
       <label>Текст на казахском<textarea id="pkTextKk" rows="3"></textarea></label>
-      <label>Цена упаковки «от», ₸ (0 — не показывать)<input id="pkPrice" type="number" min="0" step="100" inputmode="numeric"></label>
+      <label>Цена упаковки «от», ₸ (0 — не показывать)<input id="pkPrice" type="number" min="0" inputmode="numeric"></label>
       <fieldset>
         <legend>Фото упаковки</legend>
         <p class="muted small">Можно загрузить несколько фото (до 6) — на сайте их можно будет листать. Без фото показывается нарисованная подарочная коробка.</p>
@@ -144,7 +144,7 @@
 
   <!-- Настройки -->
   <div class="tab" id="tabSettings" hidden>
-    <form class="card form" id="settingsForm">
+    <form class="card form" id="settingsForm" novalidate>
       <h2>Контакты</h2>
       <label>Номер WhatsApp<input id="cfgWhatsapp" inputmode="tel" placeholder="+7 775 517 8434" required></label>
       <label>Ссылка на Instagram<input id="cfgInstagram" type="url" placeholder="https://www.instagram.com/…"></label>
@@ -174,7 +174,7 @@
 
 <!-- Редактор аромата -->
 <dialog class="dlg" id="productDlg">
-  <form class="dlg__form" id="productForm" method="dialog">
+  <form class="dlg__form" id="productForm" novalidate method="dialog">
     <header class="dlg__head">
       <h2 id="productDlgTitle">Аромат</h2>
       <button class="icon" type="button" data-close aria-label="Закрыть">✕</button>
@@ -206,8 +206,8 @@
       <fieldset>
         <legend>Распив</legend>
         <div class="grid2">
-          <label>Цена за 5 мл, ₸<input id="fP5" type="number" min="0" step="50" inputmode="numeric" required></label>
-          <label>Цена за 10 мл, ₸<input id="fP10" type="number" min="0" step="50" inputmode="numeric" required></label>
+          <label>Цена за 5 мл, ₸<input id="fP5" type="number" min="0" inputmode="numeric" required></label>
+          <label>Цена за 10 мл, ₸<input id="fP10" type="number" min="0" inputmode="numeric" required></label>
         </div>
         <label class="check"><input type="checkbox" id="fInStock"> Распив в наличии</label>
       </fieldset>
@@ -215,7 +215,7 @@
         <legend>Полный флакон (предзаказ)</legend>
         <div class="grid2">
           <label>Объём, мл<input id="fFullMl" type="number" min="1" inputmode="numeric"></label>
-          <label>Цена, ₸ (0 — «по запросу»)<input id="fFullPrice" type="number" min="0" step="100" inputmode="numeric"></label>
+          <label>Цена, ₸ (0 — «по запросу»)<input id="fFullPrice" type="number" min="0" inputmode="numeric"></label>
         </div>
       </fieldset>
       <div class="checks">
@@ -235,7 +235,7 @@
 
 <!-- Редактор набора -->
 <dialog class="dlg" id="setDlg">
-  <form class="dlg__form" id="setForm" method="dialog">
+  <form class="dlg__form" id="setForm" novalidate method="dialog">
     <header class="dlg__head">
       <h2 id="setDlgTitle">Набор</h2>
       <button class="icon" type="button" data-close aria-label="Закрыть">✕</button>
@@ -260,8 +260,8 @@
         <div class="results" id="sAddResults"></div>
       </fieldset>
       <div class="grid2">
-        <label>Цена набора, ₸<input id="sPrice" type="number" min="0" step="100" inputmode="numeric" required></label>
-        <label>Цена без скидки, ₸<input id="sOldPrice" type="number" min="0" step="100" inputmode="numeric"></label>
+        <label>Цена набора, ₸<input id="sPrice" type="number" min="0" inputmode="numeric" required></label>
+        <label>Цена без скидки, ₸<input id="sOldPrice" type="number" min="0" inputmode="numeric"></label>
       </div>
       <button class="link" type="button" id="sCalc">Посчитать цену без скидки по составу</button>
       <p class="error" id="setError" hidden></p>
