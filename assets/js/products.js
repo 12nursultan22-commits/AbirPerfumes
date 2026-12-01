@@ -36,7 +36,6 @@ window.PRODUCTS = [
   {"id":58,"brand":"Lattafa","name":"Khamrah Qahwa","gender":"a","notes":"кофе, корица, пралине","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":28000},
   {"id":59,"brand":"Afnan","name":"9PM","gender":"a","notes":"яблоко, корица, ваниль","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":60,"brand":"Rasasi","name":"Hawas ice","gender":"a","notes":"яблоко, корица, амбра","tier":1,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":30000},
-  {"id":183,"brand":"Hermès","name":"Terre d'Hermès","gender":"m","notes":"апельсин, перец, ветивер","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":185,"brand":"Parfums de Marly","name":"Althaïr","gender":"m","notes":"ваниль, кардамон, пралине","tier":3,"p5":10500,"p10":20500,"inStock":true,"hit":true,"isNew":false,"fullMl":125,"fullPrice":140000},
   {"id":187,"brand":"Armaf","name":"Club de Nuit Sillage","gender":"a","notes":"бергамот, имбирь, мускус","tier":1,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":105,"fullPrice":45000},
   {"id":66,"brand":"Dior","name":"Miss Dior Blooming Bouquet EDT","gender":"w","notes":"пион, роза, мускус","tier":2,"p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":95000},
