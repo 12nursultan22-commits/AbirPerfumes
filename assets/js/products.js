@@ -54,7 +54,6 @@ window.PRODUCTS = [
   {"id":116,"brand":"Lattafa","name":"Yara","gender":"w","notes":"орхидея, тропические фрукты, ваниль","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":120,"brand":"Ajmal","name":"Amber Wood Noir","gender":"w","notes":"амбра, роза, мускус","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":188,"brand":"Lancôme","name":"La Nuit Trésor","gender":"w","notes":"роза, пралине, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
-  {"id":190,"brand":"Yves Saint Laurent","name":"Libre Intense","gender":"w","notes":"лаванда, орхидея, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":191,"brand":"Giorgio Armani","name":"Sì Passione","gender":"w","notes":"груша, роза, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":192,"brand":"Valentino","name":"Donna Born in Roma Intense","gender":"w","notes":"ваниль, лаванда, жасмин","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":193,"brand":"Parfums de Marly","name":"Oriana","gender":"w","notes":"малина, мандарин, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
