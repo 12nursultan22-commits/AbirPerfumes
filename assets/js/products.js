@@ -46,7 +46,6 @@ window.PRODUCTS = [
   {"id":84,"brand":"Gucci","name":"Flora Gorgeous Gardenia","gender":"w","notes":"груша, гардения, жасмин","tier":2,"p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":75000},
   {"id":86,"brand":"Versace","name":"Bright Crystal EDT","gender":"w","notes":"юдзу, пион, магнолия","tier":2,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":50000},
   {"id":87,"brand":"Versace","name":"Crystal Noir","gender":"w","notes":"кокос, гардения, амбра","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
-  {"id":88,"brand":"Versace","name":"Eros Pour Femme","gender":"w","notes":"лимон, гранат, пион","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":89,"brand":"Dolce & Gabbana","name":"Light Blue","gender":"w","notes":"сицилийский лимон, яблоко, кедр","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":90,"brand":"Dolce & Gabbana","name":"The Only One","gender":"w","notes":"фиалка, кофе, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":91,"brand":"Valentino","name":"Donna Born in Roma","gender":"w","notes":"жасмин, ваниль, бурбон","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
