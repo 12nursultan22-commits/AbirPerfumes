@@ -49,7 +49,7 @@ window.PRODUCTS = [
   {"id":96,"brand":"Chloé","name":"Chloé EDP","gender":"w","notes":"пион, роза, личи","tier":2,"p5":9500,"p10":18500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":65000},
   {"id":109,"brand":"Kilian","name":"Good Girl Gone Bad","gender":"w","notes":"роза, тубероза, жасмин","tier":3,"p5":13500,"p10":26500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
   {"id":110,"brand":"Kilian","name":"Love, Don't Be Shy","gender":"w","notes":"флердоранж, маршмеллоу, ваниль","tier":3,"p5":13500,"p10":26500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
-  {"id":111,"brand":"Parfums de Marly","name":"Delina","gender":"w","notes":"роза, личи, ревень","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":160000},
+  {"id":111,"brand":"Parfums de Marly","name":"Delina","gender":"w","notes":"роза, личи, ревень","tier":3,"p5":13500,"p10":26500,"inStock":true,"hit":true,"isNew":false,"fullMl":75,"fullPrice":140000},
   {"id":112,"brand":"Parfums de Marly","name":"Delina Exclusif","gender":"w","notes":"роза, уд, ладан","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":113,"brand":"Tom Ford","name":"Lost Cherry","gender":"w","notes":"вишня, горький миндаль, тонка","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":114,"brand":"Tom Ford","name":"Velvet Orchid","gender":"w","notes":"орхидея, мёд, ром","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
