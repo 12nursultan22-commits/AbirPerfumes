@@ -49,9 +49,7 @@ window.SHOP_CONFIG = {
     },
     "priceFrom": 20000,
     "photos": [
-      "assets/img/packaging/pack-mx37msw60.jpg",
-      "assets/img/packaging/pack-mx37mujq1.jpg",
-      "assets/img/packaging/pack-mx37mw3b2.jpg"
+      "assets/img/packaging/pack-mx37msw60.jpg"
     ]
   },
   // Сколько товаров показывать за раз
