@@ -57,7 +57,6 @@ window.PRODUCTS = [
   {"id":128,"brand":"Tom Ford","name":"Bitter Peach","gender":"u","notes":"персик, ром, пачули","tier":3,"p5":17000,"p10":33500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
   {"id":131,"brand":"Kilian","name":"Angels' Share","gender":"u","notes":"коньяк, корица, пралине","tier":3,"p5":15500,"p10":30500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":180000},
   {"id":132,"brand":"Kilian","name":"Black Phantom","gender":"u","notes":"ром, кофе, сандал","tier":3,"p5":20000,"p10":39500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
-  {"id":133,"brand":"Kilian","name":"Straight to Heaven","gender":"u","notes":"ром, кедр, пачули","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":134,"brand":"Byredo","name":"Gypsy Water","gender":"u","notes":"бергамот, сосна, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":135,"brand":"Byredo","name":"Mojave Ghost","gender":"u","notes":"амбретта, магнолия, сандал","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":136,"brand":"Byredo","name":"Bal d'Afrique","gender":"u","notes":"бархатцы, ветивер, мускус","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
