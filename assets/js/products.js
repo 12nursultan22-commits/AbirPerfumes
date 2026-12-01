@@ -65,7 +65,7 @@ window.PRODUCTS = [
   {"id":144,"brand":"Montale","name":"Arabians Tonka","gender":"u","notes":"уд, тонка, роза","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":60000},
   {"id":148,"brand":"Mancera","name":"Red Tobacco","gender":"u","notes":"табак, корица, уд","tier":2,"p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":120,"fullPrice":65000},
   {"id":154,"brand":"Nishane","name":"Hacivat","gender":"u","notes":"ананас, пачули, дубовый мох","tier":3,"p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":125000},
-  {"id":164,"brand":"Amouage","name":"Guidance","gender":"u","notes":"груша, лесной орех, ладан","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
+  {"id":164,"brand":"Amouage","name":"Guidance","gender":"u","notes":"груша, лесной орех, ладан","tier":3,"p5":15500,"p10":30500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":190000},
   {"id":165,"brand":"Amouage","name":"Jubilation XXV","gender":"u","notes":"ладан, уд, мирра","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":166,"brand":"Orto Parisi","name":"Megamare","gender":"u","notes":"морские ноты, амбра","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":167,"brand":"Parfums de Marly","name":"Valaya","gender":"u","notes":"альдегиды, белый мускус, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":160000},
