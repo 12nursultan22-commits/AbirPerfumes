@@ -51,8 +51,6 @@ window.PRODUCTS = [
   {"id":110,"brand":"Kilian","name":"Love, Don't Be Shy","gender":"w","notes":"флердоранж, маршмеллоу, ваниль","tier":3,"p5":13500,"p10":26500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
   {"id":111,"brand":"Parfums de Marly","name":"Delina","gender":"w","notes":"роза, личи, ревень","tier":3,"p5":13500,"p10":26500,"inStock":true,"hit":true,"isNew":false,"fullMl":75,"fullPrice":140000},
   {"id":113,"brand":"Tom Ford","name":"Lost Cherry","gender":"u","notes":"вишня, горький миндаль, тонка","tier":3,"p5":17000,"p10":33500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
-  {"id":114,"brand":"Tom Ford","name":"Velvet Orchid","gender":"w","notes":"орхидея, мёд, ром","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
-  {"id":115,"brand":"Xerjoff","name":"Erba Pura","gender":"w","notes":"фрукты, ваниль, мускус","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":116,"brand":"Lattafa","name":"Yara","gender":"w","notes":"орхидея, тропические фрукты, ваниль","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":117,"brand":"Lattafa","name":"Yara Moi","gender":"w","notes":"жасмин, персик, карамель","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":25000},
   {"id":118,"brand":"Armaf","name":"Club de Nuit Woman","gender":"w","notes":"бергамот, роза, пачули","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
