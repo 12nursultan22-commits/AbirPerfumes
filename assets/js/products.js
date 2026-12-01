@@ -53,7 +53,6 @@ window.PRODUCTS = [
   {"id":113,"brand":"Tom Ford","name":"Lost Cherry","gender":"u","notes":"вишня, горький миндаль, тонка","tier":3,"p5":17000,"p10":33500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
   {"id":116,"brand":"Lattafa","name":"Yara","gender":"w","notes":"орхидея, тропические фрукты, ваниль","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":121,"brand":"Maison Francis Kurkdjian","name":"Baccarat Rouge 540 EDP","gender":"u","notes":"шафран, жасмин, амбровое дерево","tier":3,"p5":13000,"p10":25500,"inStock":true,"hit":true,"isNew":false,"fullMl":70,"fullPrice":150000},
-  {"id":125,"brand":"Tom Ford","name":"Tobacco Vanille","gender":"u","notes":"табак, ваниль, какао","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":126,"brand":"Tom Ford","name":"Fucking Fabulous","gender":"u","notes":"лаванда, кожа, тонка","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":127,"brand":"Tom Ford","name":"Soleil Blanc","gender":"u","notes":"кокос, иланг-иланг, амбра","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":128,"brand":"Tom Ford","name":"Bitter Peach","gender":"u","notes":"персик, ром, пачули","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
@@ -123,7 +122,7 @@ window.PRODUCTS = [
 window.SETS = [
   {"id":"s1","title":"Мужской топ-3","desc":"Самые популярные мужские ароматы для знакомства","vol":5,"items":[1,5,38],"price":7600,"oldPrice":9000,"show":true},
   {"id":"s2","title":"Женский топ-3","desc":"Три бестселлера, которые любят все","vol":5,"items":[69],"price":6400,"oldPrice":7500,"show":false},
-  {"id":"s3","title":"Нишевый","desc":"Знаменитая ниша в мини-формате","vol":5,"items":[121,125,137],"price":10200,"oldPrice":12000,"show":false},
+  {"id":"s3","title":"Нишевый","desc":"Знаменитая ниша в мини-формате","vol":5,"items":[121,137],"price":10200,"oldPrice":12000,"show":false},
   {"id":"s4","title":"Восточная сказка","desc":"Уд, специи и сладкая амбра","vol":5,"items":[174,46,180],"price":6000,"oldPrice":7000,"show":false},
   {"id":"s5","title":"Для пары","desc":"Два аромата, которые звучат вместе","vol":5,"items":[19],"price":4500,"oldPrice":5000,"show":false},
   {"id":"s6","title":"Знакомство с Abir","desc":"5 ароматов по 5 мл — лучший подарок","vol":5,"items":[1,111,121,113,174],"price":12800,"oldPrice":16000,"show":false}
