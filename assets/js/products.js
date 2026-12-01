@@ -77,7 +77,8 @@ window.PRODUCTS = [
   {"id":199,"brand":"Xerjoff","name":"Torino21","gender":"u","notes":"лимон, мята, мускус","tier":3,"p5":9000,"p10":17500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":120000},
   {"id":203,"brand":"Nasomatto","name":"Black Afgano","gender":"u","notes":"Конопля, Табак, Уд","p5":19500,"p10":38500,"inStock":true,"hit":false,"isNew":false,"fullMl":30,"fullPrice":99000},
   {"id":204,"brand":"Orto Parisi","name":"Terroni","gender":"u","notes":"Малина, Береза, Гваяк","p5":14000,"p10":27500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":95000},
-  {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000}
+  {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
+  {"id":207,"brand":"Lattafa","name":"Black Fachar","gender":"a","notes":"Яблоко, Лаванда, Ветивер","p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":22000}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
