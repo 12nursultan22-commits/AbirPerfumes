@@ -9,7 +9,7 @@
   var CUR = CFG.currency || "₸";
   var PAGE = CFG.pageSize || 24;
   var SHOP = CFG.shopName || "Abir Perfumes";
-  var LIQUID = { m: "#b9c3c7", w: "#e8c1b7", u: "#d9c7a3" };
+  var LIQUID = { m: "#b9c3c7", w: "#e8c1b7", u: "#d9c7a3", a: "#c9935f" };
   var byId = {};
   PRODUCTS.forEach(function (p) { byId[p.id] = p; });
 
@@ -273,7 +273,6 @@
     var list = PRODUCTS.filter(function (p) {
       if (state.gender === "hit") { if (!p.hit) return false; }
       else if (state.gender === "new") { if (!p.isNew) return false; }
-      else if (state.gender === "arab") { if (!p.arab) return false; }
       else if (state.gender !== "all" && p.gender !== state.gender) return false;
       if (state.brand && p.brand !== state.brand) return false;
       if (q) {

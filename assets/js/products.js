@@ -1,10 +1,9 @@
 /* Каталог Abir Perfumes.
  * Этот файл обновляется из админки (/admin/). Можно править и вручную.
- * gender: m — мужской, w — женский, u — унисекс
+ * gender: m — мужской, w — женский, u — унисекс, a — арабский
  * hit: true — показывать в «Хитах», isNew: true — в «Новинках»
  * p5 / p10 — цены распива за 5 мл и 10 мл, inStock: false — распива сейчас нет (кнопка «Заказать» неактивна)
  * fullMl / fullPrice — объём и цена полного флакона для предзаказа (fullPrice: 0 — «цена по запросу»)
- * arab: true — показывать во вкладке «Арабские»
  * notesKk — ноты на казахском (если нет — переводятся по словарю), photo — путь к фото флакона */
 window.PRODUCTS = [
   {"id": 38, "brand": "Creed", "name": "Aventus", "gender": "m", "notes": "ананас, берёза, мускус", "tier": 3, "p5": 13500, "p10": 25500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 190000},
@@ -27,19 +26,19 @@ window.PRODUCTS = [
   {"id": 44, "brand": "Tom Ford", "name": "Ombre Leather", "gender": "u", "notes": "кожа, кардамон, жасмин", "tier": 3, "p5": 9500, "p10": 18500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 95000},
   {"id": 46, "brand": "Tom Ford", "name": "Oud Wood", "gender": "u", "notes": "уд, сандал, ваниль", "tier": 3, "p5": 17000, "p10": 33000, "inStock": true, "hit": false, "isNew": false, "fullMl": 50, "fullPrice": 150000},
   {"id": 47, "brand": "Xerjoff", "name": "Naxos", "gender": "u", "notes": "мёд, табак, лаванда", "tier": 3, "p5": 8500, "p10": 16500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 130000},
-  {"id": 48, "brand": "Amouage", "name": "Interlude Man", "gender": "m", "notes": "ладан, орегано, амбра", "tier": 3, "p5": 14000, "p10": 27500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 140000, "arab": true},
-  {"id": 49, "brand": "Amouage", "name": "Reflection Man", "gender": "m", "notes": "нероли, жасмин, сандал", "tier": 3, "p5": 14000, "p10": 27500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 140000, "arab": true},
+  {"id": 48, "brand": "Amouage", "name": "Interlude Man", "gender": "a", "notes": "ладан, орегано, амбра", "tier": 3, "p5": 14000, "p10": 27500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 140000},
+  {"id": 49, "brand": "Amouage", "name": "Reflection Man", "gender": "a", "notes": "нероли, жасмин, сандал", "tier": 3, "p5": 14000, "p10": 27500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 140000},
   {"id": 50, "brand": "Initio", "name": "Side Effect", "gender": "u", "notes": "ром, табак, ваниль", "tier": 3, "p5": 13500, "p10": 26500, "inStock": true, "hit": false, "isNew": false, "fullMl": 90, "fullPrice": 140000},
   {"id": 51, "brand": "Initio", "name": "Oud for Greatness", "gender": "m", "notes": "уд, шафран, мускатный орех", "tier": 3, "p5": 13000, "p10": 25500, "inStock": true, "hit": false, "isNew": false, "fullMl": 90, "fullPrice": 140000},
   {"id": 52, "brand": "Montblanc", "name": "Explorer", "gender": "m", "notes": "бергамот, ветивер, пачули", "tier": 1, "p5": 5500, "p10": 10500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 40000},
-  {"id": 56, "brand": "Armaf", "name": "Club de Nuit Intense Man", "gender": "m", "notes": "ананас, берёза, мускус", "tier": 1, "p5": 3500, "p10": 6500, "inStock": true, "hit": false, "isNew": false, "fullMl": 105, "fullPrice": 35000, "arab": true},
-  {"id": 57, "brand": "Lattafa", "name": "Asad Zanzibar", "gender": "m", "notes": "Лаванда, кокос, ваниль", "tier": 1, "p5": 3500, "p10": 6500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true},
-  {"id": 58, "brand": "Lattafa", "name": "Khamrah Qahwa", "gender": "m", "notes": "кофе, корица, пралине", "tier": 1, "p5": 3500, "p10": 6500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 28000, "arab": true},
-  {"id": 59, "brand": "Afnan", "name": "9PM", "gender": "m", "notes": "яблоко, корица, ваниль", "tier": 1, "p5": 3500, "p10": 6500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true},
-  {"id": 60, "brand": "Rasasi", "name": "Hawas ice", "gender": "m", "notes": "яблоко, корица, амбра", "tier": 1, "p5": 4500, "p10": 8500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 30000, "arab": true},
+  {"id": 56, "brand": "Armaf", "name": "Club de Nuit Intense Man", "gender": "a", "notes": "ананас, берёза, мускус", "tier": 1, "p5": 3500, "p10": 6500, "inStock": true, "hit": false, "isNew": false, "fullMl": 105, "fullPrice": 35000},
+  {"id": 57, "brand": "Lattafa", "name": "Asad Zanzibar", "gender": "a", "notes": "Лаванда, кокос, ваниль", "tier": 1, "p5": 3500, "p10": 6500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000},
+  {"id": 58, "brand": "Lattafa", "name": "Khamrah Qahwa", "gender": "a", "notes": "кофе, корица, пралине", "tier": 1, "p5": 3500, "p10": 6500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 28000},
+  {"id": 59, "brand": "Afnan", "name": "9PM", "gender": "a", "notes": "яблоко, корица, ваниль", "tier": 1, "p5": 3500, "p10": 6500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000},
+  {"id": 60, "brand": "Rasasi", "name": "Hawas ice", "gender": "a", "notes": "яблоко, корица, амбра", "tier": 1, "p5": 4500, "p10": 8500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 30000},
   {"id": 183, "brand": "Hermès", "name": "Terre d'Hermès", "gender": "m", "notes": "апельсин, перец, ветивер", "tier": 2, "p5": 2500, "p10": 4500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 65000},
   {"id": 185, "brand": "Parfums de Marly", "name": "Althaïr", "gender": "m", "notes": "ваниль, кардамон, пралине", "tier": 3, "p5": 10500, "p10": 20500, "inStock": true, "hit": true, "isNew": false, "fullMl": 125, "fullPrice": 140000},
-  {"id": 187, "brand": "Armaf", "name": "Club de Nuit Sillage", "gender": "u", "notes": "бергамот, имбирь, мускус", "tier": 1, "p5": 4500, "p10": 8500, "inStock": true, "hit": false, "isNew": false, "fullMl": 105, "fullPrice": 45000, "arab": true},
+  {"id": 187, "brand": "Armaf", "name": "Club de Nuit Sillage", "gender": "a", "notes": "бергамот, имбирь, мускус", "tier": 1, "p5": 4500, "p10": 8500, "inStock": true, "hit": false, "isNew": false, "fullMl": 105, "fullPrice": 45000},
   {"id": 66, "brand": "Dior", "name": "Miss Dior Blooming Bouquet EDT", "gender": "w", "notes": "пион, роза, мускус", "tier": 2, "p5": 7500, "p10": 14500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 95000},
   {"id": 69, "brand": "Yves Saint Laurent", "name": "Libre EDP", "gender": "w", "notes": "лаванда, флердоранж, ваниль", "tier": 2, "p5": 7000, "p10": 13500, "inStock": true, "hit": true, "isNew": false, "fullMl": 90, "fullPrice": 70000},
   {"id": 70, "brand": "Yves Saint Laurent", "name": "Black Opium", "gender": "w", "notes": "кофе, ваниль, белые цветы", "tier": 2, "p5": 2500, "p10": 4500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 65000},
@@ -52,7 +51,7 @@ window.PRODUCTS = [
   {"id": 110, "brand": "Kilian", "name": "Love, Don't Be Shy", "gender": "w", "notes": "флердоранж, маршмеллоу, ваниль", "tier": 3, "p5": 13500, "p10": 26500, "inStock": true, "hit": false, "isNew": false, "fullMl": 50, "fullPrice": 150000},
   {"id": 111, "brand": "Parfums de Marly", "name": "Delina", "gender": "w", "notes": "роза, личи, ревень", "tier": 3, "p5": 13500, "p10": 26500, "inStock": true, "hit": true, "isNew": false, "fullMl": 75, "fullPrice": 140000},
   {"id": 113, "brand": "Tom Ford", "name": "Lost Cherry", "gender": "u", "notes": "вишня, горький миндаль, тонка", "tier": 3, "p5": 17000, "p10": 33500, "inStock": true, "hit": false, "isNew": false, "fullMl": 50, "fullPrice": 150000},
-  {"id": 116, "brand": "Lattafa", "name": "Yara", "gender": "w", "notes": "орхидея, тропические фрукты, ваниль", "tier": 1, "p5": 3500, "p10": 6500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true},
+  {"id": 116, "brand": "Lattafa", "name": "Yara", "gender": "a", "notes": "орхидея, тропические фрукты, ваниль", "tier": 1, "p5": 3500, "p10": 6500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000},
   {"id": 121, "brand": "Maison Francis Kurkdjian", "name": "Baccarat Rouge 540 EDP", "gender": "u", "notes": "шафран, жасмин, амбровое дерево", "tier": 3, "p5": 13000, "p10": 25500, "inStock": true, "hit": true, "isNew": false, "fullMl": 70, "fullPrice": 150000},
   {"id": 126, "brand": "Tom Ford", "name": "Fucking Fabulous", "gender": "u", "notes": "лаванда, кожа, тонка", "tier": 3, "p5": 17000, "p10": 33500, "inStock": true, "hit": false, "isNew": false, "fullMl": 50, "fullPrice": 150000},
   {"id": 128, "brand": "Tom Ford", "name": "Bitter Peach", "gender": "u", "notes": "персик, ром, пачули", "tier": 3, "p5": 17000, "p10": 33500, "inStock": true, "hit": false, "isNew": false, "fullMl": 50, "fullPrice": 150000},
@@ -66,7 +65,7 @@ window.PRODUCTS = [
   {"id": 144, "brand": "Montale", "name": "Arabians Tonka", "gender": "u", "notes": "уд, тонка, роза", "tier": 2, "p5": 6500, "p10": 12500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 60000},
   {"id": 148, "brand": "Mancera", "name": "Red Tobacco", "gender": "u", "notes": "табак, корица, уд", "tier": 2, "p5": 5500, "p10": 10500, "inStock": true, "hit": false, "isNew": false, "fullMl": 120, "fullPrice": 65000},
   {"id": 154, "brand": "Nishane", "name": "Hacivat", "gender": "u", "notes": "ананас, пачули, дубовый мох", "tier": 3, "p5": 7500, "p10": 14500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 125000},
-  {"id": 164, "brand": "Amouage", "name": "Guidance", "gender": "u", "notes": "груша, лесной орех, ладан", "tier": 3, "p5": 15500, "p10": 30500, "inStock": true, "hit": true, "isNew": false, "fullMl": 100, "fullPrice": 190000, "arab": true},
+  {"id": 164, "brand": "Amouage", "name": "Guidance", "gender": "a", "notes": "груша, лесной орех, ладан", "tier": 3, "p5": 15500, "p10": 30500, "inStock": true, "hit": true, "isNew": false, "fullMl": 100, "fullPrice": 190000},
   {"id": 166, "brand": "Orto Parisi", "name": "Megamare", "gender": "u", "notes": "морские ноты, амбра", "tier": 3, "p5": 14500, "p10": 28500, "inStock": true, "hit": false, "isNew": false, "fullMl": 50, "fullPrice": 95000},
   {"id": 167, "brand": "Parfums de Marly", "name": "Valaya", "gender": "w", "notes": "альдегиды, белый мускус, ваниль", "tier": 3, "p5": 14000, "p10": 27500, "inStock": true, "hit": true, "isNew": true, "fullMl": 75, "fullPrice": 140000},
   {"id": 168, "brand": "Louis Vuitton", "name": "Imagination", "gender": "u", "notes": "бергамот, имбирь, чай", "tier": 3, "p5": 4000, "p10": 7500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 160000},
@@ -75,19 +74,19 @@ window.PRODUCTS = [
   {"id": 171, "brand": "Kayali", "name": "Vanilla 28", "gender": "u", "notes": "ваниль, орхидея, амбра", "tier": 2, "p5": 2500, "p10": 4500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 65000},
   {"id": 172, "brand": "Kayali", "name": "Yum Pistachio Gelato 33", "gender": "u", "notes": "фисташка, ваниль, карамель", "tier": 2, "p5": 2500, "p10": 4500, "inStock": true, "hit": false, "isNew": true, "fullMl": 100, "fullPrice": 65000},
   {"id": 173, "brand": "Ormonde Jayne", "name": "Ormonde Woman", "gender": "u", "notes": "кардамон, чёрная сосна, ветивер", "tier": 3, "p5": 4000, "p10": 7500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 160000},
-  {"id": 174, "brand": "Lattafa", "name": "Khamrah", "gender": "u", "notes": "финики, корица, пралине", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": true, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true},
-  {"id": 175, "brand": "Lattafa", "name": "Ana Abiyedh", "gender": "u", "notes": "мускус, жасмин, кедр", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true},
-  {"id": 176, "brand": "Lattafa", "name": "Oud Mood", "gender": "u", "notes": "уд, роза, шафран", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true},
-  {"id": 177, "brand": "Afnan", "name": "Supremacy Collector's Edition", "gender": "u", "notes": "фрукты, табак, амбра", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true},
-  {"id": 178, "brand": "Swiss Arabian", "name": "Shaghaf Oud", "gender": "u", "notes": "шафран, уд, ваниль", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true},
-  {"id": 179, "brand": "Ajmal", "name": "Evoke Silver", "gender": "u", "notes": "бергамот, лаванда, ветивер", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true},
-  {"id": 180, "brand": "Al Haramain", "name": "Amber Oud Gold Edition", "gender": "u", "notes": "бергамот, дыня, ваниль", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true},
+  {"id": 174, "brand": "Lattafa", "name": "Khamrah", "gender": "a", "notes": "финики, корица, пралине", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": true, "isNew": false, "fullMl": 100, "fullPrice": 25000},
+  {"id": 175, "brand": "Lattafa", "name": "Ana Abiyedh", "gender": "a", "notes": "мускус, жасмин, кедр", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000},
+  {"id": 176, "brand": "Lattafa", "name": "Oud Mood", "gender": "a", "notes": "уд, роза, шафран", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000},
+  {"id": 177, "brand": "Afnan", "name": "Supremacy Collector's Edition", "gender": "a", "notes": "фрукты, табак, амбра", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000},
+  {"id": 178, "brand": "Swiss Arabian", "name": "Shaghaf Oud", "gender": "a", "notes": "шафран, уд, ваниль", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000},
+  {"id": 179, "brand": "Ajmal", "name": "Evoke Silver", "gender": "a", "notes": "бергамот, лаванда, ветивер", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000},
+  {"id": 180, "brand": "Al Haramain", "name": "Amber Oud Gold Edition", "gender": "a", "notes": "бергамот, дыня, ваниль", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000},
   {"id": 195, "brand": "Maison Francis Kurkdjian", "name": "Gentle Fluidity Gold", "gender": "u", "notes": "мускус, ваниль, амбра", "tier": 3, "p5": 4000, "p10": 7500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 160000},
   {"id": 196, "brand": "Tom Ford", "name": "Ébène Fumé", "gender": "u", "notes": "ладан, кожа, пачули", "tier": 3, "p5": 4000, "p10": 7500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 160000},
   {"id": 197, "brand": "Byredo", "name": "Rose of No Man's Land", "gender": "u", "notes": "роза, перец, малина", "tier": 3, "p5": 4000, "p10": 7500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 160000},
   {"id": 198, "brand": "Le Labo", "name": "Rose 31", "gender": "u", "notes": "роза, кедр, ветивер", "tier": 3, "p5": 4000, "p10": 7500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 160000},
   {"id": 199, "brand": "Xerjoff", "name": "Torino21", "gender": "u", "notes": "лимон, мята, мускус", "tier": 3, "p5": 4000, "p10": 7500, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 160000},
-  {"id": 200, "brand": "Lattafa", "name": "Oud for Glory", "gender": "u", "notes": "уд, шафран, пачули", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000, "arab": true}
+  {"id": 200, "brand": "Lattafa", "name": "Oud for Glory", "gender": "a", "notes": "уд, шафран, пачули", "tier": 1, "p5": 1500, "p10": 2700, "inStock": true, "hit": false, "isNew": false, "fullMl": 100, "fullPrice": 25000}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,

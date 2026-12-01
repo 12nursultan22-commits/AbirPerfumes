@@ -13,7 +13,7 @@
   var FILES = { catalog: "assets/js/products.js", config: "assets/js/config.js", auth: "admin/auth.json" };
   var ITERATIONS = 310000;
   var SESSION_KEY = "abir-admin-token";
-  var GENDER = { m: "Мужской", w: "Женский", u: "Унисекс" };
+  var GENDER = { m: "Мужской", w: "Женский", u: "Унисекс", a: "Арабский" };
 
   var $ = function (s, root) { return (root || document).querySelector(s); };
   var $$ = function (s, root) { return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
@@ -335,7 +335,7 @@
   });
 
   // ---------- сборка файлов сайта ----------
-  var PRODUCT_KEYS = ["id", "brand", "name", "gender", "notes", "notesKk", "tier", "p5", "p10", "inStock", "hit", "isNew", "arab", "fullMl", "fullPrice", "photo"];
+  var PRODUCT_KEYS = ["id", "brand", "name", "gender", "notes", "notesKk", "tier", "p5", "p10", "inStock", "hit", "isNew", "fullMl", "fullPrice", "photo"];
   // бренды, которые сами отмечаются как «арабские» при добавлении нового аромата
   var ARAB_BRANDS = ["lattafa", "afnan", "armaf", "rasasi", "ajmal", "al haramain", "swiss arabian", "amouage", "arabian oud", "ard al zaafaran", "al rehab", "maison alhambra", "khadlaj", "fragrance world", "paris corner", "nabeel", "asdaaf", "zimaya", "al wataniah", "riiffs", "emir", "french avenue"];
   function cleanProduct(p) {
@@ -411,7 +411,6 @@
       if (g && p.gender !== g) return false;
       if (f === "hit" && !p.hit) return false;
       if (f === "new" && !p.isNew) return false;
-      if (f === "arab" && !p.arab) return false;
       if (f === "out" && p.inStock !== false) return false;
       if (f === "photo" && !photoSrc(p)) return false;
       if (f === "nophoto" && photoSrc(p)) return false;
@@ -445,7 +444,6 @@
     $("#pList").innerHTML = list.map(function (p) {
       var tags = (p.hit ? '<span class="tag tag--hit">Хит</span>' : "") +
         (p.isNew ? '<span class="tag tag--new">Новинка</span>' : "") +
-        (p.arab ? '<span class="tag">Арабский</span>' : "") +
         (p.inStock === false ? '<span class="tag tag--out">Нет распива</span>' : "") +
         (state.photos[p.id] ? '<span class="tag tag--edit">Новое фото</span>' : "");
       return '<button type="button" class="row" data-id="' + p.id + '">' + thumbHTML(p) +
@@ -529,7 +527,6 @@
     $("#fFullPrice").value = p ? (p.fullPrice || 0) : 0;
     $("#fHit").checked = !!(p && p.hit);
     $("#fNew").checked = !!(p && p.isNew);
-    $("#fArab").checked = !!(p && p.arab);
     $("#productDelete").hidden = !p;
     $("#fPhoto").value = "";
     showError($("#productError"), "");
@@ -547,10 +544,10 @@
     try { editPhoto = await resizeImage(file, 900); renderPhotoPreview(); }
     catch (e) { toast("Не удалось открыть это фото. Попробуйте другое (JPG или PNG).", true); }
   });
-  // новый аромат арабского бренда — галочка «Арабский» ставится сама
+  // новый аромат арабского бренда — тип «Арабский» выбирается сам
   $("#fBrand").addEventListener("input", function () {
     if (editing) return;
-    $("#fArab").checked = ARAB_BRANDS.indexOf(this.value.trim().toLowerCase()) !== -1;
+    if (ARAB_BRANDS.indexOf(this.value.trim().toLowerCase()) !== -1) $("#fGender").value = "a";
   });
   $("#fPhotoRemove").addEventListener("click", function () { editPhoto = ""; renderPhotoPreview(); });
 
@@ -588,8 +585,7 @@
       fullMl: num($("#fFullMl").value) || 100,
       fullPrice: num($("#fFullPrice").value),
       hit: $("#fHit").checked,
-      isNew: $("#fNew").checked,
-      arab: $("#fArab").checked
+      isNew: $("#fNew").checked
     };
     if (!data.brand || !data.name) return showError(err, "Укажите бренд и название.");
     if (!data.p5 || !data.p10) return showError(err, "Укажите цены за 5 мл и 10 мл.");
@@ -603,7 +599,7 @@
     }
     Object.keys(data).forEach(function (k) { p[k] = data[k]; });
     if (!p.notesKk) delete p.notesKk;
-    if (!p.arab) delete p.arab;
+    delete p.arab;
     var wantPos = num($("#fPos").value);
     if (wantPos && wantPos !== indexOfId(p.id) + 1) moveTo(p.id, wantPos);
     if (editPhoto === "") { delete p.photo; delete state.photos[p.id]; }
