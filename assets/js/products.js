@@ -55,7 +55,7 @@ window.PRODUCTS = [
   {"id":121,"brand":"Maison Francis Kurkdjian","name":"Baccarat Rouge 540 EDP","gender":"u","notes":"шафран, жасмин, амбровое дерево","tier":3,"p5":13000,"p10":25500,"inStock":true,"hit":true,"isNew":false,"fullMl":70,"fullPrice":150000},
   {"id":126,"brand":"Tom Ford","name":"Fucking Fabulous","gender":"u","notes":"лаванда, кожа, тонка","tier":3,"p5":17000,"p10":33500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
   {"id":128,"brand":"Tom Ford","name":"Bitter Peach","gender":"u","notes":"персик, ром, пачули","tier":3,"p5":17000,"p10":33500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
-  {"id":131,"brand":"Kilian","name":"Angels' Share","gender":"u","notes":"коньяк, корица, пралине","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
+  {"id":131,"brand":"Kilian","name":"Angels' Share","gender":"u","notes":"коньяк, корица, пралине","tier":3,"p5":15500,"p10":30500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":180000},
   {"id":132,"brand":"Kilian","name":"Black Phantom","gender":"u","notes":"ром, кофе, сандал","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":133,"brand":"Kilian","name":"Straight to Heaven","gender":"u","notes":"ром, кедр, пачули","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":134,"brand":"Byredo","name":"Gypsy Water","gender":"u","notes":"бергамот, сосна, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
