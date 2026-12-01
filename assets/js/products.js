@@ -55,7 +55,6 @@ window.PRODUCTS = [
   {"id":120,"brand":"Ajmal","name":"Amber Wood Noir","gender":"w","notes":"амбра, роза, мускус","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":188,"brand":"Lancôme","name":"La Nuit Trésor","gender":"w","notes":"роза, пралине, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":193,"brand":"Parfums de Marly","name":"Oriana","gender":"w","notes":"малина, мандарин, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
-  {"id":194,"brand":"Lattafa","name":"Mayar","gender":"w","notes":"личи, малина, ваниль","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":121,"brand":"Maison Francis Kurkdjian","name":"Baccarat Rouge 540","gender":"u","notes":"шафран, жасмин, амбровое дерево","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":122,"brand":"Maison Francis Kurkdjian","name":"Baccarat Rouge 540 Extrait","gender":"u","notes":"горький миндаль, шафран, амбра","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":160000},
   {"id":123,"brand":"Maison Francis Kurkdjian","name":"Grand Soir","gender":"u","notes":"бензоин, амбра, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
