@@ -52,7 +52,6 @@ window.PRODUCTS = [
   {"id":111,"brand":"Parfums de Marly","name":"Delina","gender":"w","notes":"роза, личи, ревень","tier":3,"p5":13500,"p10":26500,"inStock":true,"hit":true,"isNew":false,"fullMl":75,"fullPrice":140000},
   {"id":113,"brand":"Tom Ford","name":"Lost Cherry","gender":"u","notes":"вишня, горький миндаль, тонка","tier":3,"p5":17000,"p10":33500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
   {"id":116,"brand":"Lattafa","name":"Yara","gender":"w","notes":"орхидея, тропические фрукты, ваниль","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
-  {"id":117,"brand":"Lattafa","name":"Yara Moi","gender":"w","notes":"жасмин, персик, карамель","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":25000},
   {"id":118,"brand":"Armaf","name":"Club de Nuit Woman","gender":"w","notes":"бергамот, роза, пачули","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":119,"brand":"Rasasi","name":"Hawas for Her","gender":"w","notes":"фрукты, роза, мускус","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":120,"brand":"Ajmal","name":"Amber Wood Noir","gender":"w","notes":"амбра, роза, мускус","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
