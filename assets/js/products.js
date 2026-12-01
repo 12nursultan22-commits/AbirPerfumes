@@ -58,7 +58,7 @@ window.PRODUCTS = [
   {"id":131,"brand":"Kilian","name":"Angels' Share","gender":"u","notes":"коньяк, корица, пралине","tier":3,"p5":15500,"p10":30500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":180000},
   {"id":132,"brand":"Kilian","name":"Black Phantom","gender":"u","notes":"ром, кофе, сандал","tier":3,"p5":20000,"p10":39500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":150000},
   {"id":136,"brand":"Byredo","name":"Bal d'Afrique","gender":"u","notes":"бархатцы, ветивер, мускус","tier":3,"p5":10500,"p10":20000,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000},
-  {"id":137,"brand":"Le Labo","name":"Santal 33","gender":"u","notes":"сандал, кардамон, кожа","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":160000},
+  {"id":137,"brand":"Le Labo","name":"Santal 33","gender":"u","notes":"сандал, кардамон, кожа","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":190000},
   {"id":138,"brand":"Le Labo","name":"Another 13","gender":"u","notes":"амброксан, мускус, жасмин","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":139,"brand":"Le Labo","name":"Thé Noir 29","gender":"u","notes":"чай, инжир, табак","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":140,"brand":"Juliette Has a Gun","name":"Not a Perfume","gender":"u","notes":"амброксан","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
