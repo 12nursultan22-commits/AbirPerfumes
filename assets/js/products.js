@@ -61,7 +61,6 @@ window.PRODUCTS = [
   {"id":137,"brand":"Le Labo","name":"Santal 33","gender":"u","notes":"сандал, кардамон, кожа","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":190000},
   {"id":138,"brand":"Le Labo","name":"Another 13","gender":"u","notes":"амброксан, мускус, жасмин","tier":3,"p5":15500,"p10":30500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":190000},
   {"id":140,"brand":"Juliette Has a Gun","name":"Not a Perfume","gender":"u","notes":"амброксан","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":60000},
-  {"id":141,"brand":"Escentric Molecules","name":"Molecule 01","gender":"u","notes":"изо E супер","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":142,"brand":"Escentric Molecules","name":"Escentric 01","gender":"u","notes":"изо E супер, розовый перец, ладан","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":143,"brand":"Montale","name":"Intense Café","gender":"u","notes":"кофе, роза, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":144,"brand":"Montale","name":"Arabians Tonka","gender":"u","notes":"уд, тонка, роза","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
