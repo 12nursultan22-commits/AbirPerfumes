@@ -46,7 +46,6 @@ window.PRODUCTS = [
   {"id":84,"brand":"Gucci","name":"Flora Gorgeous Gardenia","gender":"w","notes":"груша, гардения, жасмин","tier":2,"p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":75000},
   {"id":86,"brand":"Versace","name":"Bright Crystal EDT","gender":"w","notes":"юдзу, пион, магнолия","tier":2,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":50000},
   {"id":93,"brand":"Prada","name":"Paradoxe","gender":"w","notes":"нероли, амбра, бурбонская ваниль","tier":2,"p5":8500,"p10":16500,"inStock":true,"hit":false,"isNew":true,"fullMl":90,"fullPrice":70000},
-  {"id":94,"brand":"Givenchy","name":"L'Interdit","gender":"w","notes":"тубероза, оранжевый цвет, ветивер","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":95,"brand":"Burberry","name":"Her","gender":"w","notes":"клубника, малина, жасмин","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":96,"brand":"Chloé","name":"Chloé EDP","gender":"w","notes":"пион, роза, личи","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":97,"brand":"Guerlain","name":"Mon Guerlain","gender":"w","notes":"лаванда, жасмин, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
