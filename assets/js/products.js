@@ -64,7 +64,6 @@ window.PRODUCTS = [
   {"id":143,"brand":"Montale","name":"Intense Café","gender":"u","notes":"кофе, роза, ваниль","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":60000},
   {"id":144,"brand":"Montale","name":"Arabians Tonka","gender":"u","notes":"уд, тонка, роза","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":60000},
   {"id":148,"brand":"Mancera","name":"Red Tobacco","gender":"u","notes":"табак, корица, уд","tier":2,"p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":120,"fullPrice":65000},
-  {"id":152,"brand":"Xerjoff","name":"Erba Gold","gender":"u","notes":"имбирь, дыня, амбра","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":true,"fullMl":100,"fullPrice":160000},
   {"id":153,"brand":"Xerjoff","name":"More Than Words","gender":"u","notes":"уд, роза, ваниль","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":154,"brand":"Nishane","name":"Hacivat","gender":"u","notes":"ананас, пачули, дубовый мох","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":155,"brand":"Nishane","name":"Ani","gender":"u","notes":"ваниль, имбирь, кардамон","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
