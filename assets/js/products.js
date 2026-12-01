@@ -81,7 +81,6 @@ window.PRODUCTS = [
   {"id":178,"brand":"Swiss Arabian","name":"Shaghaf Oud","gender":"a","notes":"шафран, уд, ваниль","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":179,"brand":"Ajmal","name":"Evoke Silver","gender":"a","notes":"бергамот, лаванда, ветивер","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
   {"id":180,"brand":"Al Haramain","name":"Amber Oud Gold Edition","gender":"a","notes":"бергамот, дыня, ваниль","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
-  {"id":195,"brand":"Maison Francis Kurkdjian","name":"Gentle Fluidity Gold","gender":"u","notes":"мускус, ваниль, амбра","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":197,"brand":"Byredo","name":"Rose of No Man's Land","gender":"u","notes":"роза, перец, малина","tier":3,"p5":4000,"p10":7500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":160000},
   {"id":199,"brand":"Xerjoff","name":"Torino21","gender":"u","notes":"лимон, мята, мускус","tier":3,"p5":9000,"p10":17500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":120000},
   {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000}
