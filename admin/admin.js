@@ -129,6 +129,93 @@
     var res = await gh(REPO_PATH + "/contents/" + encodePath(path), { method: "PUT", body: body });
     return res.content.sha;
   }
+  // ---------- надёжное сохранение: повтор при задержке GitHub и слияние правок ----------
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  // база для слияния: как файл выглядел, когда мы его последний раз прочитали или записали
+  function snapshot(kind) {
+    state.base = state.base || {};
+    if (kind === "catalog") state.base.catalog = { products: clone(state.products), sets: clone(state.sets) };
+    else state.base.config = clone(state.config);
+  }
+  // слияние списков по id: свои изменения важнее, чужие правки в остальных записях сохраняются
+  function mergeById(base, local, remote) {
+    var B = {}, L = {}, R = {};
+    base.forEach(function (x) { B[x.id] = x; }); local.forEach(function (x) { L[x.id] = x; }); remote.forEach(function (x) { R[x.id] = x; });
+    var pick = {};
+    local.forEach(function (x) {
+      if (!(x.id in B) || !same(x, B[x.id])) pick[x.id] = x;          // добавлено или изменено здесь
+      else if (x.id in R) pick[x.id] = R[x.id];                         // не трогали — берём свежее
+    });
+    remote.forEach(function (x) { if (!(x.id in B) && !(x.id in L)) pick[x.id] = x; }); // добавлено на другом устройстве
+    var baseKept = base.map(function (x) { return x.id; }).filter(function (id) { return id in L; });
+    var localKnown = local.map(function (x) { return x.id; }).filter(function (id) { return id in B; });
+    var order;
+    if (!same(baseKept, localKnown)) {
+      order = local.map(function (x) { return x.id; });                 // порядок меняли здесь
+      remote.forEach(function (x) { if (!(x.id in B) && !(x.id in L)) order.push(x.id); });
+    } else {
+      order = remote.map(function (x) { return x.id; }).filter(function (id) { return id in pick; });
+      local.forEach(function (x, i) {                                    // новые отсюда — рядом с соседом
+        if (x.id in B || order.indexOf(x.id) !== -1) return;
+        var prev = -1;
+        for (var k = i - 1; k >= 0; k--) { var at = order.indexOf(local[k].id); if (at !== -1) { prev = at; break; } }
+        order.splice(prev + 1, 0, x.id);
+      });
+    }
+    return order.filter(function (id) { return id in pick; }).map(function (id) { return pick[id]; });
+  }
+  function mergeConfig(base, local, remote) {
+    var out = clone(remote);
+    Object.keys(local).forEach(function (k) { if (!same(local[k], base[k])) out[k] = local[k]; });
+    return out;
+  }
+  async function saveSiteFile(kind, message) {
+    var path = FILES[kind], build = kind === "catalog" ? buildCatalogJs : buildConfigJs, merged = false;
+    for (var attempt = 0; attempt < 6; attempt++) {
+      try {
+        var sha = await putFile(path, textToB64(build()), message, state.sha[kind]);
+        state.sha[kind] = sha; state.known[kind].push(sha); snapshot(kind);
+        return merged;
+      } catch (e) {
+        if (e.status !== 409 && e.status !== 422) throw e;
+        await sleep(1500 + attempt * 1500);
+        var cur = await getFile(path);
+        if (!cur) throw e;
+        if (state.known[kind].indexOf(cur.sha) !== -1) {
+          // это наша же версия: либо GitHub ещё показывает старую (подождём и повторим),
+          // либо уже последнюю, которую записали мы сами — тогда сохраняем поверх неё
+          var mine = state.known[kind][state.known[kind].length - 1];
+          if (cur.sha === mine) state.sha[kind] = mine;
+          continue;
+        }
+        // файл изменили с другого устройства — объединяем
+        var remote = readJsFile(b64ToText(cur.content));
+        if (kind === "catalog") {
+          var rp = remote.PRODUCTS || [], rs = remote.SETS || [];
+          state.products = mergeById(state.base.catalog.products, state.products, rp);
+          state.sets = mergeById(state.base.catalog.sets, state.sets, rs);
+          state.base.catalog = { products: clone(rp), sets: clone(rs) };
+        } else {
+          var rc = remote.SHOP_CONFIG || {};
+          state.config = mergeConfig(state.base.config, state.config, rc);
+          state.base.config = clone(rc);
+        }
+        state.sha[kind] = cur.sha; state.known[kind].push(cur.sha); merged = true;
+      }
+    }
+    var err = new Error("GitHub не принял сохранение. Подождите минуту и нажмите «Опубликовать» ещё раз — ваши изменения на месте.");
+    err.status = 0; throw err;
+  }
+  // новые файлы (фото): короткий повтор, если GitHub не успел
+  async function putNewFile(path, b64, message) {
+    for (var attempt = 0; attempt < 4; attempt++) {
+      try { return await putFile(path, b64, message); }
+      catch (e) { if ((e.status !== 409 && e.status !== 422) || attempt === 3) throw e; await sleep(1500 + attempt * 1500); }
+    }
+  }
+
   function readJsFile(text) {
     var w = {};
     new Function("window", text)(w); // файлы сайта задают window.PRODUCTS, window.SETS, window.SHOP_CONFIG
@@ -180,6 +267,8 @@
     state.config = cfg.SHOP_CONFIG || {};
     state.sha.catalog = files[0].sha;
     state.sha.config = files[1].sha;
+    state.known = { catalog: [files[0].sha], config: [files[1].sha] };
+    snapshot("catalog"); snapshot("config");
     state.photos = {};
     state.packPhotos = ((state.config.packaging || {}).photos || []).slice();
     state.dirty = { catalog: false, config: false };
@@ -299,14 +388,15 @@
         var m = state.photos[ids[i]].match(/^data:image\/(png|jpeg);base64,(.+)$/);
         if (!m) continue;
         var path = "assets/img/products/" + p.id + "-" + Date.now().toString(36) + (m[1] === "png" ? ".png" : ".jpg");
-        await putFile(path, m[2], "Фото: " + p.brand + " " + p.name);
+        await putNewFile(path, m[2], "Фото: " + p.brand + " " + p.name);
         p.photo = path;
         delete state.photos[ids[i]];
         state.dirty.catalog = true;
       }
       // 2) каталог
+      var mergedAny = false;
       if (state.dirty.catalog) {
-        state.sha.catalog = await putFile(FILES.catalog, textToB64(buildCatalogJs()), "Админка: обновлён каталог", state.sha.catalog);
+        mergedAny = (await saveSiteFile("catalog", "Админка: обновлён каталог")) || mergedAny;
         state.dirty.catalog = false;
       }
       // 3) новые фото упаковки
@@ -316,7 +406,7 @@
           var pm = String(state.packPhotos[j]).match(/^data:image\/(png|jpeg);base64,(.+)$/);
           if (!pm) continue;
           var ppath = "assets/img/packaging/pack-" + Date.now().toString(36) + j + (pm[1] === "png" ? ".png" : ".jpg");
-          await putFile(ppath, pm[2], "Фото упаковки");
+          await putNewFile(ppath, pm[2], "Фото упаковки");
           state.packPhotos[j] = ppath;
           state.dirty.config = true;
         }
@@ -324,11 +414,13 @@
       }
       // 4) настройки
       if (state.dirty.config) {
-        state.sha.config = await putFile(FILES.config, textToB64(buildConfigJs()), "Админка: обновлены настройки", state.sha.config);
+        mergedAny = (await saveSiteFile("config", "Админка: обновлены настройки")) || mergedAny;
         state.dirty.config = false;
       }
       renderAll();
-      toast("Опубликовано! На сайте изменения появятся через 1–2 минуты.");
+      toast(mergedAny
+        ? "Опубликовано! Заодно подтянули правки, сделанные с другого устройства. На сайте — через 1–2 минуты."
+        : "Опубликовано! На сайте изменения появятся через 1–2 минуты.");
     } catch (x) {
       toast(friendly(x), true);
     } finally {
