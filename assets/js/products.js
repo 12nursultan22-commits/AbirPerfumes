@@ -74,6 +74,7 @@ window.PRODUCTS = [
   {"id":174,"brand":"Lattafa","name":"Khamrah","gender":"a","notes":"финики, корица, пралине","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":28000},
   {"id":199,"brand":"Xerjoff","name":"Torino21","gender":"u","notes":"лимон, мята, мускус","tier":3,"p5":9000,"p10":17500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":120000},
   {"id":203,"brand":"Nasomatto","name":"Black Afgano","gender":"u","notes":"Конопля, Табак, Уд","p5":19500,"p10":38500,"inStock":true,"hit":false,"isNew":false,"fullMl":30,"fullPrice":99000},
+  {"id":204,"brand":"Orto Parisi","name":"Terroni","gender":"u","notes":"Малина, Береза, Гваяк","p5":14000,"p10":27500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":95000},
   {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000}
 ];
 
