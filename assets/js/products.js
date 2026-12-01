@@ -47,7 +47,6 @@ window.PRODUCTS = [
   {"id":86,"brand":"Versace","name":"Bright Crystal EDT","gender":"w","notes":"юдзу, пион, магнолия","tier":2,"p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":50000},
   {"id":93,"brand":"Prada","name":"Paradoxe","gender":"w","notes":"нероли, амбра, бурбонская ваниль","tier":2,"p5":8500,"p10":16500,"inStock":true,"hit":false,"isNew":true,"fullMl":90,"fullPrice":70000},
   {"id":96,"brand":"Chloé","name":"Chloé EDP","gender":"w","notes":"пион, роза, личи","tier":2,"p5":9500,"p10":18500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":65000},
-  {"id":103,"brand":"Jean Paul Gaultier","name":"La Belle","gender":"w","notes":"груша, ваниль, бергамот","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":104,"brand":"Mugler","name":"Alien","gender":"w","notes":"жасмин, амбра, кашмеран","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":105,"brand":"Mugler","name":"Angel","gender":"w","notes":"пралине, пачули, ваниль","tier":2,"p5":2500,"p10":4500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":65000},
   {"id":106,"brand":"Escada","name":"Cherry in the Air","gender":"w","notes":"вишня, маршмеллоу, мускус","tier":1,"p5":1500,"p10":2700,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000},
