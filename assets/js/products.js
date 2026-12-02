@@ -79,6 +79,7 @@ window.PRODUCTS = [
   {"id":204,"brand":"Orto Parisi","name":"Terroni","gender":"u","notes":"Малина, Береза, Гваяк","p5":14000,"p10":27500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":95000,"photo":"assets/img/products/204-mx4n28b2.jpg"},
   {"id":208,"brand":"Marc-Antoine Barrois","name":"Aldebaran","gender":"u","notes":"Тубероза, Паприка, Бобы тонка","p5":13000,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":130000,"photo":"assets/img/products/208-mx4n31s5.jpg"},
   {"id":209,"brand":"Marc antoine barrois","name":"Tilia","gender":"u","p5":13000,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000,"photo":"assets/img/products/209-mx4n3ksd.jpg"},
+  {"id":210,"brand":"Marc-Antoine Barrois","name":"Ganymede","gender":"u","notes":"Шафран, Лист фиалки, Пачули","p5":13000,"p10":25500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":135000,"photo":"assets/img/products/210-mx5pireq.jpg"},
   {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000,"photo":"assets/img/products/200-mx4mxolk.jpg"},
   {"id":207,"brand":"Lattafa","name":"Black Fachar","gender":"a","notes":"Яблоко, Лаванда, Ветивер","p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":22000,"photo":"assets/img/products/207-mx4mzxfo.jpg"}
 ];
