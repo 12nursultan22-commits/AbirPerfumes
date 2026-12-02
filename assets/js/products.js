@@ -7,6 +7,7 @@
  * notesKk — ноты на казахском (если нет — переводятся по словарю), photo — путь к фото флакона */
 window.PRODUCTS = [
   {"id":38,"brand":"Creed","name":"Aventus","gender":"m","notes":"ананас, берёза, мускус","tier":3,"p5":13500,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":190000,"photo":"assets/img/products/38-mx4jc8xl.jpg"},
+  {"id":212,"brand":"Ex Nihilo","name":"Blue Talisman extrait","gender":"u","notes":"Груша, Жасмин, Ваниль","p5":20500,"p10":40500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":220000,"photo":"assets/img/products/212-mx5ppxke.jpg"},
   {"id":1,"brand":"Dior","name":"Sauvage","gender":"m","notes":"бергамот, амброксан, перец","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":90000,"photo":"assets/img/products/1-mx36paft.jpg"},
   {"id":2,"brand":"Dior","name":"Sauvage Elixir","gender":"m","notes":"лаванда, специи, лакрица","tier":2,"p5":10500,"p10":20000,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":120000,"photo":"assets/img/products/2-mx4jd9k8.jpg"},
   {"id":5,"brand":"Chanel","name":"Bleu de Chanel EDT","gender":"m","notes":"грейпфрут, ладан, сандал","tier":2,"p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":80000,"photo":"assets/img/products/5-mx4jeib9.jpg"},
@@ -81,7 +82,6 @@ window.PRODUCTS = [
   {"id":209,"brand":"Marc antoine barrois","name":"Tilia","gender":"u","p5":13000,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000,"photo":"assets/img/products/209-mx4n3ksd.jpg"},
   {"id":210,"brand":"Marc-Antoine Barrois","name":"Ganymede","gender":"u","notes":"Шафран, Лист фиалки, Пачули","p5":13000,"p10":25500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":135000,"photo":"assets/img/products/210-mx5pireq.jpg"},
   {"id":211,"brand":"Ex Nihilo","name":"Blue Talisman","gender":"u","notes":"Груша, Цветок апельсина, Мускус","p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":190000,"photo":"assets/img/products/211-mx5pmhoq.jpg"},
-  {"id":212,"brand":"Ex Nihilo","name":"Blue Talisman extrait","gender":"u","notes":"Груша, Жасмин, Ваниль","p5":20500,"p10":40500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":220000,"photo":"assets/img/products/212-mx5ppxke.jpg"},
   {"id":213,"brand":"Ex Nihilo","name":"The Hedonist","gender":"u","notes":"Бергамот, Кедр, Бобы тонка","p5":12000,"p10":23500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":180000,"photo":"assets/img/products/213-mx5q5a68.jpg"},
   {"id":214,"brand":"Ex Nihilo","name":"Speed Legends","gender":"u","notes":"Розовый перец, Черная смородина, Бобы тонка","p5":10500,"p10":20500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":170000,"photo":"assets/img/products/214-mx5qdq81.jpg"},
   {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000,"photo":"assets/img/products/200-mx4mxolk.jpg"},
