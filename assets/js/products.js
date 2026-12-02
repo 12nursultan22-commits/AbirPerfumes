@@ -6,6 +6,7 @@
  * fullMl / fullPrice — объём и цена полного флакона для предзаказа (fullPrice: 0 — «цена по запросу»)
  * notesKk — ноты на казахском (если нет — переводятся по словарю), photo — путь к фото флакона */
 window.PRODUCTS = [
+  {"id":218,"brand":"Dries Van Noten","name":"Soie Malaquais","gender":"u","notes":"Черная смородина, Шелк, Каштан","p5":23000,"p10":45500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":280000,"photo":"assets/img/products/218-mx5qyh3x.jpg"},
   {"id":38,"brand":"Creed","name":"Aventus","gender":"m","notes":"ананас, берёза, мускус","tier":3,"p5":13500,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":190000,"photo":"assets/img/products/38-mx4jc8xl.jpg"},
   {"id":212,"brand":"Ex Nihilo","name":"Blue Talisman extrait","gender":"u","notes":"Груша, Жасмин, Ваниль","p5":20500,"p10":40500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":220000,"photo":"assets/img/products/212-mx5ppxke.jpg"},
   {"id":48,"brand":"Amouage","name":"Interlude Man","gender":"m","notes":"ладан, орегано, амбра","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000,"photo":"assets/img/products/48-mx4kkn16.jpg"},
@@ -87,7 +88,6 @@ window.PRODUCTS = [
   {"id":214,"brand":"Ex Nihilo","name":"Speed Legends","gender":"u","notes":"Розовый перец, Черная смородина, Бобы тонка","p5":10500,"p10":20500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":170000,"photo":"assets/img/products/214-mx5qdq81.jpg"},
   {"id":215,"brand":"Essential Parfums","name":"Bois imperial","gender":"u","notes":"Древесные ноты, Базилик, Пачули","p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":75000,"photo":"assets/img/products/215-mx5qiyv0.jpg"},
   {"id":216,"brand":"Hormone Paris","name":"Gaba","gender":"u","notes":"Мандарин, Фрезия, Амбра","p5":13000,"p10":25500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":130000,"photo":"assets/img/products/216-mx5qp4wb.jpg"},
-  {"id":218,"brand":"Dries Van Noten","name":"Soie Malaquais","gender":"u","notes":"Черная смородина, Шелк, Каштан","p5":23000,"p10":45500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":280000,"photo":"assets/img/products/218-mx5qyh3x.jpg"},
   {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000,"photo":"assets/img/products/200-mx4mxolk.jpg"},
   {"id":207,"brand":"Lattafa","name":"Black Fachar","gender":"a","notes":"Яблоко, Лаванда, Ветивер","p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":22000,"photo":"assets/img/products/207-mx4mzxfo.jpg"}
 ];
