@@ -92,7 +92,8 @@ window.PRODUCTS = [
   {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000,"photo":"assets/img/products/200-mx4mxolk.jpg"},
   {"id":207,"brand":"Lattafa","name":"Black Fachar","gender":"a","notes":"Яблоко, Лаванда, Ветивер","p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":22000,"photo":"assets/img/products/207-mx4mzxfo.jpg"},
   {"id":220,"brand":"Lattafa","name":"Art of Arabia 1","gender":"a","notes":"Мята, Черный чай, Корица","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":35000,"photo":"assets/img/products/220-mx5wpv7y.jpg"},
-  {"id":221,"brand":"Lattafa","name":"Art of Arabia 3","gender":"a","notes":"Олибанум, Финики, Ваниль","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":35000,"photo":"assets/img/products/221-mx5ws0ey.jpg"}
+  {"id":221,"brand":"Lattafa","name":"Art of Arabia 3","gender":"a","notes":"Олибанум, Финики, Ваниль","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":35000,"photo":"assets/img/products/221-mx5ws0ey.jpg"},
+  {"id":222,"brand":"Lattafa","name":"Eclaire","gender":"a","notes":"Карамель, Мед, Ваниль","p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000,"photo":"assets/img/products/222-mx5wxezn.jpg"}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
