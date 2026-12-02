@@ -90,7 +90,8 @@ window.PRODUCTS = [
   {"id":215,"brand":"Essential Parfums","name":"Bois imperial","gender":"u","notes":"Древесные ноты, Базилик, Пачули","p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":75000,"photo":"assets/img/products/215-mx5qiyv0.jpg"},
   {"id":216,"brand":"Hormone Paris","name":"Gaba","gender":"u","notes":"Мандарин, Фрезия, Амбра","p5":13000,"p10":25500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":130000,"photo":"assets/img/products/216-mx5qp4wb.jpg"},
   {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000,"photo":"assets/img/products/200-mx4mxolk.jpg"},
-  {"id":207,"brand":"Lattafa","name":"Black Fachar","gender":"a","notes":"Яблоко, Лаванда, Ветивер","p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":22000,"photo":"assets/img/products/207-mx4mzxfo.jpg"}
+  {"id":207,"brand":"Lattafa","name":"Black Fachar","gender":"a","notes":"Яблоко, Лаванда, Ветивер","p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":22000,"photo":"assets/img/products/207-mx4mzxfo.jpg"},
+  {"id":220,"brand":"Lattafa","name":"Art of Arabia 1","gender":"a","notes":"Мята, Черный чай, Корица","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":35000}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
