@@ -83,7 +83,7 @@ window.PRODUCTS = [
   {"id":211,"brand":"Ex Nihilo","name":"Blue Talisman","gender":"u","notes":"Груша, Цветок апельсина, Мускус","p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":190000,"photo":"assets/img/products/211-mx5pmhoq.jpg"},
   {"id":212,"brand":"Ex Nihilo","name":"Blue Talisman extrait","gender":"u","notes":"Груша, Жасмин, Ваниль","p5":20500,"p10":40500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":220000,"photo":"assets/img/products/212-mx5ppxke.jpg"},
   {"id":213,"brand":"Ex Nihilo","name":"The Hedonist","gender":"u","notes":"Бергамот, Кедр, Бобы тонка","p5":12000,"p10":23500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":180000,"photo":"assets/img/products/213-mx5q5a68.jpg"},
-  {"id":214,"brand":"Ex Nihilo","name":"Speed Legends","gender":"u","notes":"Розовый перец, Черная смородина, Бобы тонка","p5":10500,"p10":20500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":170000},
+  {"id":214,"brand":"Ex Nihilo","name":"Speed Legends","gender":"u","notes":"Розовый перец, Черная смородина, Бобы тонка","p5":10500,"p10":20500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":170000,"photo":"assets/img/products/214-mx5qdq81.jpg"},
   {"id":200,"brand":"Lattafa","name":"Oud for Glory","gender":"a","notes":"уд, шафран, пачули","tier":1,"p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000,"photo":"assets/img/products/200-mx4mxolk.jpg"},
   {"id":207,"brand":"Lattafa","name":"Black Fachar","gender":"a","notes":"Яблоко, Лаванда, Ветивер","p5":3500,"p10":6500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":22000,"photo":"assets/img/products/207-mx4mzxfo.jpg"}
 ];
