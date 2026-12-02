@@ -8,7 +8,7 @@
 window.PRODUCTS = [
   {"id":38,"brand":"Creed","name":"Aventus","gender":"m","notes":"ананас, берёза, мускус","tier":3,"p5":13500,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":190000,"photo":"assets/img/products/38-mx4jc8xl.jpg"},
   {"id":212,"brand":"Ex Nihilo","name":"Blue Talisman extrait","gender":"u","notes":"Груша, Жасмин, Ваниль","p5":20500,"p10":40500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":220000,"photo":"assets/img/products/212-mx5ppxke.jpg"},
-  {"id":48,"brand":"Amouage","name":"Interlude Man","gender":"a","notes":"ладан, орегано, амбра","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000,"photo":"assets/img/products/48-mx4kkn16.jpg"},
+  {"id":48,"brand":"Amouage","name":"Interlude Man","gender":"m","notes":"ладан, орегано, амбра","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000,"photo":"assets/img/products/48-mx4kkn16.jpg"},
   {"id":49,"brand":"Amouage","name":"Reflection Man","gender":"a","notes":"нероли, жасмин, сандал","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000,"photo":"assets/img/products/49-mx4kms9q.jpg"},
   {"id":164,"brand":"Amouage","name":"Guidance","gender":"w","notes":"груша, лесной орех, ладан","tier":3,"p5":15500,"p10":30500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":190000,"photo":"assets/img/products/164-mx4mou1a.jpg"},
   {"id":1,"brand":"Dior","name":"Sauvage","gender":"m","notes":"бергамот, амброксан, перец","tier":2,"p5":6500,"p10":12500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":90000,"photo":"assets/img/products/1-mx36paft.jpg"},
