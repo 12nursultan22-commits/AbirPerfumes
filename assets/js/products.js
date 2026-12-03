@@ -135,7 +135,7 @@ window.PRODUCTS = [
   {"id":221,"brand":"Lattafa","name":"Art of Arabia 3","gender":"a","notes":"Олибанум, Финики, Ваниль","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":35000,"photo":"assets/img/products/221-mx5ws0ey.jpg"},
   {"id":222,"brand":"Lattafa","name":"Eclaire","gender":"a","notes":"Карамель, Мед, Ваниль","p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000,"photo":"assets/img/products/222-mx5wxezn.jpg"},
   {"id":262,"brand":"Amouage","name":"Outlands","gender":"u","notes":"Кардамон, Пачули, Амбра","p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":215000,"photo":"assets/img/products/262-mx7f7ngv.jpg"},
-  {"id":263,"brand":"Amouage","name":"Beach hut","gender":"a","notes":"Ветивер, Цветок апельсина, Древесные ноты","p5":12500,"p10":24500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":150000,"photo":"assets/img/products/263-mx7flg3f.jpg"}
+  {"id":263,"brand":"Amouage","name":"Beach hut","gender":"m","notes":"Ветивер, Цветок апельсина, Древесные ноты","p5":12500,"p10":24500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":150000,"photo":"assets/img/products/263-mx7flg3f.jpg"}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
