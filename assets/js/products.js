@@ -6,7 +6,7 @@
  * fullMl / fullPrice — объём и цена полного флакона для предзаказа (fullPrice: 0 — «цена по запросу»)
  * notesKk — ноты на казахском (если нет — переводятся по словарю), photo — путь к фото флакона */
 window.PRODUCTS = [
-  {"id":218,"brand":"Dries Van Noten","name":"Soie Malaquais","gender":"u","notes":"Черная смородина, Шелк, Каштан","p5":23000,"p10":45500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":280000,"photo":"assets/img/products/218-mx5qyh3x.jpg"},
+  {"id":218,"brand":"Dries Van Noten","name":"Soie Malaquais","gender":"u","notes":"Черная смородина, Шелк, Каштан","p5":23000,"p10":45500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":280000,"photo":"assets/img/products/218-mx7hd6x7.jpg"},
   {"id":38,"brand":"Creed","name":"Aventus","gender":"m","notes":"ананас, берёза, мускус","tier":3,"p5":13500,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":190000,"photo":"assets/img/products/38-mx4jc8xl.jpg"},
   {"id":212,"brand":"Ex Nihilo","name":"Blue Talisman extrait","gender":"u","notes":"Груша, Жасмин, Ваниль","p5":20500,"p10":40500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":220000,"photo":"assets/img/products/212-mx5ppxke.jpg"},
   {"id":48,"brand":"Amouage","name":"Interlude Man","gender":"m","notes":"ладан, орегано, амбра","tier":3,"p5":14000,"p10":27500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":140000,"photo":"assets/img/products/48-mx4kkn16.jpg"},
