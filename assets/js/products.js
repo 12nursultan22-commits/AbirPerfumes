@@ -137,6 +137,7 @@ window.PRODUCTS = [
   {"id":222,"brand":"Lattafa","name":"Eclaire","gender":"a","notes":"Карамель, Мед, Ваниль","p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":25000,"photo":"assets/img/products/222-mx5wxezn.jpg"},
   {"id":262,"brand":"Amouage","name":"Outlands","gender":"u","notes":"Кардамон, Пачули, Амбра","p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":215000,"photo":"assets/img/products/262-mx7f7ngv.jpg"},
   {"id":265,"brand":"Louis Vuitton","name":"Symphony","gender":"u","notes":"Грейпфрут, Бергамот и Имбирь.","p5":30500,"p10":60500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":370000,"photo":"assets/img/products/265-mx7ir041.jpg"},
+  {"id":267,"brand":"Clive Christian","name":"Blonde Amber","gender":"u","notes":"Горький апельсин, Белый табак, Мускус","p5":35500,"p10":70500,"inStock":true,"hit":true,"isNew":false,"fullMl":50,"fullPrice":295000,"photo":"assets/img/products/267-mx8mrvn2.jpg"},
   {"id":263,"brand":"Amouage","name":"Beach hut","gender":"m","notes":"Ветивер, Цветок апельсина, Древесные ноты","p5":12500,"p10":24500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":150000,"photo":"assets/img/products/263-mx7imxuz.jpg"}
 ];
 
