@@ -153,6 +153,7 @@ window.PRODUCTS = [
   {"id":280,"brand":"Maison Crivelli","name":"Hibiscus Mahajad","gender":"u","notes":"Гибискус, Дамасская роза, Ваниль","p5":25500,"p10":50500,"inStock":true,"hit":true,"isNew":false,"fullMl":50,"fullPrice":145000,"photo":"assets/img/products/280-mx8rvpec.jpg"},
   {"id":282,"brand":"Kajal","name":"Almaz","gender":"u","notes":"Черная смородина Малина Мадагаскарская ваниль","p5":8000,"p10":15500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":85000,"photo":"assets/img/products/282-mx8s46yu.jpg"},
   {"id":283,"brand":"London","name":"Widian","gender":"u","notes":"Уд, Малина, Кожа","p5":16500,"p10":32500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":175000,"photo":"assets/img/products/283-mx8sbsc6.jpg"},
+  {"id":284,"brand":"Chopard","name":"Vetiver d'Haiti","gender":"u","notes":"Зеленый чай кедр Мускус","p5":13000,"p10":25500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":155000,"photo":"assets/img/products/284-mx8wya2m.jpg"},
   {"id":263,"brand":"Amouage","name":"Beach hut","gender":"m","notes":"Ветивер, Цветок апельсина, Древесные ноты","p5":12500,"p10":24500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":150000,"photo":"assets/img/products/263-mx7imxuz.jpg"},
   {"id":278,"brand":"Bvlgari","name":"Tygar","gender":"m","notes":"Грейпфрут Имбирь Мускус","p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":275000,"photo":"assets/img/products/278-mx8rgqh8.jpg"}
 ];
