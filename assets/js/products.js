@@ -148,7 +148,8 @@ window.PRODUCTS = [
   {"id":269,"brand":"Clive Christian","name":"Hedonistic","gender":"u","notes":"Табак, Амбра Пачули","p5":30500,"p10":60500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":220000,"photo":"assets/img/products/269-mx8n36pq.jpg"},
   {"id":270,"brand":"Clive Christian","name":"Matsukita","gender":"u","notes":"Бергамот Китайский жасмин Мускус","p5":30500,"p10":60500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":245000,"photo":"assets/img/products/270-mx8n7eo3.jpg"},
   {"id":271,"brand":"Clive Christian","name":"Red Tea Vetiver","gender":"u","notes":"Лимон Ветивер Сандал","p5":26500,"p10":52500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":205000,"photo":"assets/img/products/271-mx8nbifr.jpg"},
-  {"id":263,"brand":"Amouage","name":"Beach hut","gender":"m","notes":"Ветивер, Цветок апельсина, Древесные ноты","p5":12500,"p10":24500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":150000,"photo":"assets/img/products/263-mx7imxuz.jpg"}
+  {"id":263,"brand":"Amouage","name":"Beach hut","gender":"m","notes":"Ветивер, Цветок апельсина, Древесные ноты","p5":12500,"p10":24500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":150000,"photo":"assets/img/products/263-mx7imxuz.jpg"},
+  {"id":278,"brand":"Bvlgari","name":"Tygar","gender":"m","notes":"Грейпфрут Имбирь Мускус","p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":275000,"photo":"assets/img/products/278-mx8rgqh8.jpg"}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
