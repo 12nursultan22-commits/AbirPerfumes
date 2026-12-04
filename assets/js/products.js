@@ -138,6 +138,7 @@ window.PRODUCTS = [
   {"id":262,"brand":"Amouage","name":"Outlands","gender":"u","notes":"Кардамон, Пачули, Амбра","p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":215000,"photo":"assets/img/products/262-mx7f7ngv.jpg"},
   {"id":265,"brand":"Louis Vuitton","name":"Symphony","gender":"u","notes":"Грейпфрут, Бергамот и Имбирь.","p5":30500,"p10":60500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":370000,"photo":"assets/img/products/265-mx7ir041.jpg"},
   {"id":267,"brand":"Clive Christian","name":"Blonde Amber","gender":"u","notes":"Горький апельсин, Белый табак, Мускус","p5":35500,"p10":70500,"inStock":true,"hit":true,"isNew":false,"fullMl":50,"fullPrice":295000,"photo":"assets/img/products/267-mx8mrvn2.jpg"},
+  {"id":268,"brand":"Clive Christian","name":"Out Of The Blue","gender":"u","notes":"Карамель, Какао, Ваниль","p5":40500,"p10":80500,"inStock":true,"hit":true,"isNew":false,"fullMl":50,"fullPrice":275000,"photo":"assets/img/products/268-mx8n0fwz.jpg"},
   {"id":263,"brand":"Amouage","name":"Beach hut","gender":"m","notes":"Ветивер, Цветок апельсина, Древесные ноты","p5":12500,"p10":24500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":150000,"photo":"assets/img/products/263-mx7imxuz.jpg"}
 ];
 
