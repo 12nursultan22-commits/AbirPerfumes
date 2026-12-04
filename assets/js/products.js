@@ -149,6 +149,7 @@ window.PRODUCTS = [
   {"id":270,"brand":"Clive Christian","name":"Matsukita","gender":"u","notes":"Бергамот Китайский жасмин Мускус","p5":30500,"p10":60500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":245000,"photo":"assets/img/products/270-mx8n7eo3.jpg"},
   {"id":271,"brand":"Clive Christian","name":"Red Tea Vetiver","gender":"u","notes":"Лимон Ветивер Сандал","p5":26500,"p10":52500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":205000,"photo":"assets/img/products/271-mx8nbifr.jpg"},
   {"id":279,"brand":"Maison Crivelli","name":"Oud Maracuja","gender":"u","notes":"Маракуйя Уд Ваниль","p5":25500,"p10":50500,"inStock":true,"hit":false,"isNew":false,"fullMl":50,"fullPrice":140000,"photo":"assets/img/products/279-mx8rouau.jpg"},
+  {"id":280,"brand":"Maison Crivelli","name":"Hibiscus Mahajad","gender":"u","notes":"Гибискус, Дамасская роза, Ваниль","p5":25500,"p10":50500,"inStock":true,"hit":true,"isNew":false,"fullMl":50,"fullPrice":145000,"photo":"assets/img/products/280-mx8rvpec.jpg"},
   {"id":263,"brand":"Amouage","name":"Beach hut","gender":"m","notes":"Ветивер, Цветок апельсина, Древесные ноты","p5":12500,"p10":24500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":150000,"photo":"assets/img/products/263-mx7imxuz.jpg"},
   {"id":278,"brand":"Bvlgari","name":"Tygar","gender":"m","notes":"Грейпфрут Имбирь Мускус","p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":275000,"photo":"assets/img/products/278-mx8rgqh8.jpg"}
 ];
