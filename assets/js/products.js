@@ -177,7 +177,8 @@ window.PRODUCTS = [
   {"id":299,"brand":"Maison Francis Kurkdjian","name":"L'Homme À la Rose","gender":"m","notes":"Грейпфрут, Шалфей, Амбервуд","p5":15000,"p10":29500,"inStock":true,"hit":false,"isNew":false,"fullMl":70,"fullPrice":145000,"photo":"assets/img/products/299-mxoeb080.jpg"},
   {"id":302,"brand":"Louis Vuitton","name":"L’Immensité","gender":"m","notes":"Грейпфрут, Шалфей, Амбра","p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":250000,"photo":"assets/img/products/302-mxokubnl.jpg"},
   {"id":304,"brand":"Antonio Banderas","name":"Blue Seduction","gender":"m","notes":"Дыня, Морская вода, Мята","p5":3000,"p10":5500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":20000,"photo":"assets/img/products/304-mxolof1b.jpg"},
-  {"id":305,"brand":"French Avenue","name":"Liquid Brun","gender":"m","notes":"Корица, Бурбонская ваниль, Пралине","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":40000,"photo":"assets/img/products/305-mxolx4g8.jpg"}
+  {"id":305,"brand":"French Avenue","name":"Liquid Brun","gender":"m","notes":"Корица, Бурбонская ваниль, Пралине","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":40000,"photo":"assets/img/products/305-mxolx4g8.jpg"},
+  {"id":307,"brand":"Afnan","name":"Turathi Blue","gender":"m","notes":"Цитрусы, Амбра, Мускус","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":45000,"photo":"assets/img/products/307-mxom9xxw.jpg"}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
