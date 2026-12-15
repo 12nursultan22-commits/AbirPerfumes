@@ -169,7 +169,8 @@ window.PRODUCTS = [
   {"id":298,"brand":"Thomas Kosmala","name":"Nọ 4 - Après l’Amour Eau de Parfum","gender":"u","notes":"Цедра лимона, Мускус, Амбра","p5":7500,"p10":14500,"inStock":false,"hit":false,"isNew":false,"fullMl":100,"fullPrice":85000,"photo":"assets/img/products/298-mxodwe7h.jpg"},
   {"id":263,"brand":"Amouage","name":"Beach hut","gender":"m","notes":"Ветивер, Цветок апельсина, Древесные ноты","p5":12500,"p10":24500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":150000,"photo":"assets/img/products/263-mx7imxuz.jpg"},
   {"id":278,"brand":"Bvlgari","name":"Tygar","gender":"m","notes":"Грейпфрут Имбирь Мускус","p5":18000,"p10":35500,"inStock":true,"hit":false,"isNew":false,"fullMl":125,"fullPrice":275000,"photo":"assets/img/products/278-mx8rgqh8.jpg"},
-  {"id":286,"brand":"Arabian Oud","name":"Al-Fareed","gender":"m","notes":"Бергамот, Фиалка, Уд","p5":10500,"p10":20500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":120000,"photo":"assets/img/products/286-mxeoe7ht.png"}
+  {"id":286,"brand":"Arabian Oud","name":"Al-Fareed","gender":"m","notes":"Бергамот, Фиалка, Уд","p5":10500,"p10":20500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":120000,"photo":"assets/img/products/286-mxeoe7ht.png"},
+  {"id":299,"brand":"Maison Francis Kurkdjian","name":"L'Homme À la Rose","gender":"m","notes":"Грейпфрут, Шалфей, Амбервуд","p5":15000,"p10":29500,"inStock":true,"hit":false,"isNew":false,"fullMl":70,"fullPrice":145000,"photo":"assets/img/products/299-mxoeb080.jpg"}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
