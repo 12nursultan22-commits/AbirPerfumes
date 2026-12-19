@@ -181,7 +181,7 @@ window.PRODUCTS = [
   {"id":305,"brand":"French Avenue","name":"Liquid Brun","gender":"m","notes":"Корица, Бурбонская ваниль, Пралине","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":40000,"photo":"assets/img/products/305-mxolx4g8.jpg"},
   {"id":307,"brand":"Afnan","name":"Turathi Blue","gender":"m","notes":"Цитрусы, Амбра, Мускус","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":90,"fullPrice":45000,"photo":"assets/img/products/307-mxom9xxw.jpg"},
   {"id":309,"brand":"Afnan","name":"Supremacy Collector's Edition Pour Homme","gender":"m","notes":"Ананас, Береза, Мускус","p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":35000,"photo":"assets/img/products/309-mxon254i.jpg"},
-  {"id":310,"brand":"Arabian Oud","name":"Khaiyyal","gender":"m","notes":"Бергамот, Шафран, Кожа","p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":75,"fullPrice":65000,"photo":"assets/img/products/310-mxuck6ar.jpg"}
+  {"id":310,"brand":"Arabian Oud","name":"Khaiyyal","gender":"m","notes":"Бергамот, Шафран, Кожа","p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":75,"fullPrice":65000,"photo":"assets/img/products/310-mxucpr84.jpg"}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
