@@ -188,7 +188,8 @@ window.PRODUCTS = [
   {"id":309,"brand":"Afnan","name":"Supremacy Collector's Edition Pour Homme","gender":"m","notes":"Ананас, Береза, Мускус","p5":4500,"p10":8500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":35000,"photo":"assets/img/products/309-mxon254i.jpg"},
   {"id":310,"brand":"Arabian Oud","name":"Khaiyyal","gender":"m","notes":"Бергамот, Шафран, Кожа","p5":7500,"p10":14500,"inStock":true,"hit":false,"isNew":false,"fullMl":75,"fullPrice":65000,"photo":"assets/img/products/310-mxucpr84.jpg"},
   {"id":312,"brand":"Arabiyat Prestige","name":"Marwa","gender":"m","notes":"Имбирь, Чай, Гваяк","p5":5500,"p10":10500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":45000,"photo":"assets/img/products/312-mxucz61z.jpg"},
-  {"id":313,"brand":"Arabian Oud","name":"Sultani","gender":"m","notes":"Кардамон, Фрезия, Сандал","p5":9000,"p10":17500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":110000,"photo":"assets/img/products/313-mxud5pg1.jpg"}
+  {"id":313,"brand":"Arabian Oud","name":"Sultani","gender":"m","notes":"Кардамон, Фрезия, Сандал","p5":9000,"p10":17500,"inStock":true,"hit":false,"isNew":false,"fullMl":100,"fullPrice":110000,"photo":"assets/img/products/313-mxud5pg1.jpg"},
+  {"id":318,"brand":"Givenchy","name":"Gentleman Eau de Parfum","gender":"m","notes":"Лаванда, Корица, Пачули","p5":6500,"p10":12500,"inStock":true,"hit":true,"isNew":false,"fullMl":100,"fullPrice":60000,"photo":"assets/img/products/318-mxug8ivb.jpg"}
 ];
 
 /* Сет-наборы: items — id ароматов из списка выше, vol — объём каждого аромата в наборе,
